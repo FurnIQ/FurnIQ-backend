@@ -1,0 +1,24 @@
+{
+  "name": "furniq-backend",
+  "version": "1.0.0",
+  "description": "Backend API and server-side infrastructure for FurnIQ, powering furniture discovery, data management, authentication, and intelligent furniture-related features",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/FurnIQ/FurnIQ-backend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/FurnIQ/FurnIQ-backend/issues"
+  },
+  "homepage": "https://github.com/FurnIQ/FurnIQ-backend#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
