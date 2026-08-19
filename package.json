@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/FurnIQ/FurnIQ-backend#readme",
   "dependencies": {
+    "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "bcrypt": "^6.0.0",
     "express": "^5.2.1",
