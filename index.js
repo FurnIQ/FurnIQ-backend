@@ -2,6 +2,8 @@ require('dotenv').config()
 const express = require('express')
 const app = express()
 app.use(express.json());
+const cors = require('cors');
+app.use(cors());
 const authRoutes = require('./routers/authRouter');
 const userRoutes = require('./routers/userRouter');
 const projectRoutes = require('./routers/projectRouter')
@@ -17,6 +19,7 @@ app.get('/users', function(req, res){
 app.post('/users', function(req, res){
     res.send('User was created')
 })
-app.listen(3000, function(){
-    console.log('Server is running on port 3000')
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, function(){
+    console.log(`Server is running on port ${PORT}`);
 })
