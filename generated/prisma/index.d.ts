@@ -23,6 +23,11 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type Project = $Result.DefaultSelection<Prisma.$ProjectPayload>
+/**
+ * Model FurnitureType
+ * 
+ */
+export type FurnitureType = $Result.DefaultSelection<Prisma.$FurnitureTypePayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -164,6 +169,16 @@ export class PrismaClient<
     * ```
     */
   get project(): Prisma.ProjectDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.furnitureType`: Exposes CRUD operations for the **FurnitureType** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FurnitureTypes
+    * const furnitureTypes = await prisma.furnitureType.findMany()
+    * ```
+    */
+  get furnitureType(): Prisma.FurnitureTypeDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -612,7 +627,8 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
-    Project: 'Project'
+    Project: 'Project',
+    FurnitureType: 'FurnitureType'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -628,7 +644,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "project"
+      modelProps: "user" | "project" | "furnitureType"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -780,6 +796,80 @@ export namespace Prisma {
           }
         }
       }
+      FurnitureType: {
+        payload: Prisma.$FurnitureTypePayload<ExtArgs>
+        fields: Prisma.FurnitureTypeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FurnitureTypeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FurnitureTypeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>
+          }
+          findFirst: {
+            args: Prisma.FurnitureTypeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FurnitureTypeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>
+          }
+          findMany: {
+            args: Prisma.FurnitureTypeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>[]
+          }
+          create: {
+            args: Prisma.FurnitureTypeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>
+          }
+          createMany: {
+            args: Prisma.FurnitureTypeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FurnitureTypeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>[]
+          }
+          delete: {
+            args: Prisma.FurnitureTypeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>
+          }
+          update: {
+            args: Prisma.FurnitureTypeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>
+          }
+          deleteMany: {
+            args: Prisma.FurnitureTypeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FurnitureTypeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FurnitureTypeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>[]
+          }
+          upsert: {
+            args: Prisma.FurnitureTypeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FurnitureTypePayload>
+          }
+          aggregate: {
+            args: Prisma.FurnitureTypeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFurnitureType>
+          }
+          groupBy: {
+            args: Prisma.FurnitureTypeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FurnitureTypeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FurnitureTypeCountArgs<ExtArgs>
+            result: $Utils.Optional<FurnitureTypeCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -905,6 +995,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     user?: UserOmit
     project?: ProjectOmit
+    furnitureType?: FurnitureTypeOmit
   }
 
   /* Types for Logging */
@@ -3274,6 +3365,1108 @@ export namespace Prisma {
 
 
   /**
+   * Model FurnitureType
+   */
+
+  export type AggregateFurnitureType = {
+    _count: FurnitureTypeCountAggregateOutputType | null
+    _avg: FurnitureTypeAvgAggregateOutputType | null
+    _sum: FurnitureTypeSumAggregateOutputType | null
+    _min: FurnitureTypeMinAggregateOutputType | null
+    _max: FurnitureTypeMaxAggregateOutputType | null
+  }
+
+  export type FurnitureTypeAvgAggregateOutputType = {
+    minWidth: number | null
+    maxWidth: number | null
+    minHeight: number | null
+    maxHeight: number | null
+    minDepth: number | null
+    maxDepth: number | null
+  }
+
+  export type FurnitureTypeSumAggregateOutputType = {
+    minWidth: number | null
+    maxWidth: number | null
+    minHeight: number | null
+    maxHeight: number | null
+    minDepth: number | null
+    maxDepth: number | null
+  }
+
+  export type FurnitureTypeMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    minWidth: number | null
+    maxWidth: number | null
+    minHeight: number | null
+    maxHeight: number | null
+    minDepth: number | null
+    maxDepth: number | null
+  }
+
+  export type FurnitureTypeMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    minWidth: number | null
+    maxWidth: number | null
+    minHeight: number | null
+    maxHeight: number | null
+    minDepth: number | null
+    maxDepth: number | null
+  }
+
+  export type FurnitureTypeCountAggregateOutputType = {
+    id: number
+    name: number
+    validMaterials: number
+    minWidth: number
+    maxWidth: number
+    minHeight: number
+    maxHeight: number
+    minDepth: number
+    maxDepth: number
+    _all: number
+  }
+
+
+  export type FurnitureTypeAvgAggregateInputType = {
+    minWidth?: true
+    maxWidth?: true
+    minHeight?: true
+    maxHeight?: true
+    minDepth?: true
+    maxDepth?: true
+  }
+
+  export type FurnitureTypeSumAggregateInputType = {
+    minWidth?: true
+    maxWidth?: true
+    minHeight?: true
+    maxHeight?: true
+    minDepth?: true
+    maxDepth?: true
+  }
+
+  export type FurnitureTypeMinAggregateInputType = {
+    id?: true
+    name?: true
+    minWidth?: true
+    maxWidth?: true
+    minHeight?: true
+    maxHeight?: true
+    minDepth?: true
+    maxDepth?: true
+  }
+
+  export type FurnitureTypeMaxAggregateInputType = {
+    id?: true
+    name?: true
+    minWidth?: true
+    maxWidth?: true
+    minHeight?: true
+    maxHeight?: true
+    minDepth?: true
+    maxDepth?: true
+  }
+
+  export type FurnitureTypeCountAggregateInputType = {
+    id?: true
+    name?: true
+    validMaterials?: true
+    minWidth?: true
+    maxWidth?: true
+    minHeight?: true
+    maxHeight?: true
+    minDepth?: true
+    maxDepth?: true
+    _all?: true
+  }
+
+  export type FurnitureTypeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FurnitureType to aggregate.
+     */
+    where?: FurnitureTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FurnitureTypes to fetch.
+     */
+    orderBy?: FurnitureTypeOrderByWithRelationInput | FurnitureTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FurnitureTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FurnitureTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FurnitureTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FurnitureTypes
+    **/
+    _count?: true | FurnitureTypeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FurnitureTypeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FurnitureTypeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FurnitureTypeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FurnitureTypeMaxAggregateInputType
+  }
+
+  export type GetFurnitureTypeAggregateType<T extends FurnitureTypeAggregateArgs> = {
+        [P in keyof T & keyof AggregateFurnitureType]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFurnitureType[P]>
+      : GetScalarType<T[P], AggregateFurnitureType[P]>
+  }
+
+
+
+
+  export type FurnitureTypeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FurnitureTypeWhereInput
+    orderBy?: FurnitureTypeOrderByWithAggregationInput | FurnitureTypeOrderByWithAggregationInput[]
+    by: FurnitureTypeScalarFieldEnum[] | FurnitureTypeScalarFieldEnum
+    having?: FurnitureTypeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FurnitureTypeCountAggregateInputType | true
+    _avg?: FurnitureTypeAvgAggregateInputType
+    _sum?: FurnitureTypeSumAggregateInputType
+    _min?: FurnitureTypeMinAggregateInputType
+    _max?: FurnitureTypeMaxAggregateInputType
+  }
+
+  export type FurnitureTypeGroupByOutputType = {
+    id: string
+    name: string
+    validMaterials: string[]
+    minWidth: number | null
+    maxWidth: number | null
+    minHeight: number | null
+    maxHeight: number | null
+    minDepth: number | null
+    maxDepth: number | null
+    _count: FurnitureTypeCountAggregateOutputType | null
+    _avg: FurnitureTypeAvgAggregateOutputType | null
+    _sum: FurnitureTypeSumAggregateOutputType | null
+    _min: FurnitureTypeMinAggregateOutputType | null
+    _max: FurnitureTypeMaxAggregateOutputType | null
+  }
+
+  type GetFurnitureTypeGroupByPayload<T extends FurnitureTypeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FurnitureTypeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FurnitureTypeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FurnitureTypeGroupByOutputType[P]>
+            : GetScalarType<T[P], FurnitureTypeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FurnitureTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    validMaterials?: boolean
+    minWidth?: boolean
+    maxWidth?: boolean
+    minHeight?: boolean
+    maxHeight?: boolean
+    minDepth?: boolean
+    maxDepth?: boolean
+  }, ExtArgs["result"]["furnitureType"]>
+
+  export type FurnitureTypeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    validMaterials?: boolean
+    minWidth?: boolean
+    maxWidth?: boolean
+    minHeight?: boolean
+    maxHeight?: boolean
+    minDepth?: boolean
+    maxDepth?: boolean
+  }, ExtArgs["result"]["furnitureType"]>
+
+  export type FurnitureTypeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    validMaterials?: boolean
+    minWidth?: boolean
+    maxWidth?: boolean
+    minHeight?: boolean
+    maxHeight?: boolean
+    minDepth?: boolean
+    maxDepth?: boolean
+  }, ExtArgs["result"]["furnitureType"]>
+
+  export type FurnitureTypeSelectScalar = {
+    id?: boolean
+    name?: boolean
+    validMaterials?: boolean
+    minWidth?: boolean
+    maxWidth?: boolean
+    minHeight?: boolean
+    maxHeight?: boolean
+    minDepth?: boolean
+    maxDepth?: boolean
+  }
+
+  export type FurnitureTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "validMaterials" | "minWidth" | "maxWidth" | "minHeight" | "maxHeight" | "minDepth" | "maxDepth", ExtArgs["result"]["furnitureType"]>
+
+  export type $FurnitureTypePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FurnitureType"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      validMaterials: string[]
+      minWidth: number | null
+      maxWidth: number | null
+      minHeight: number | null
+      maxHeight: number | null
+      minDepth: number | null
+      maxDepth: number | null
+    }, ExtArgs["result"]["furnitureType"]>
+    composites: {}
+  }
+
+  type FurnitureTypeGetPayload<S extends boolean | null | undefined | FurnitureTypeDefaultArgs> = $Result.GetResult<Prisma.$FurnitureTypePayload, S>
+
+  type FurnitureTypeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FurnitureTypeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FurnitureTypeCountAggregateInputType | true
+    }
+
+  export interface FurnitureTypeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FurnitureType'], meta: { name: 'FurnitureType' } }
+    /**
+     * Find zero or one FurnitureType that matches the filter.
+     * @param {FurnitureTypeFindUniqueArgs} args - Arguments to find a FurnitureType
+     * @example
+     * // Get one FurnitureType
+     * const furnitureType = await prisma.furnitureType.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FurnitureTypeFindUniqueArgs>(args: SelectSubset<T, FurnitureTypeFindUniqueArgs<ExtArgs>>): Prisma__FurnitureTypeClient<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FurnitureType that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FurnitureTypeFindUniqueOrThrowArgs} args - Arguments to find a FurnitureType
+     * @example
+     * // Get one FurnitureType
+     * const furnitureType = await prisma.furnitureType.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FurnitureTypeFindUniqueOrThrowArgs>(args: SelectSubset<T, FurnitureTypeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FurnitureTypeClient<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FurnitureType that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FurnitureTypeFindFirstArgs} args - Arguments to find a FurnitureType
+     * @example
+     * // Get one FurnitureType
+     * const furnitureType = await prisma.furnitureType.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FurnitureTypeFindFirstArgs>(args?: SelectSubset<T, FurnitureTypeFindFirstArgs<ExtArgs>>): Prisma__FurnitureTypeClient<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FurnitureType that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FurnitureTypeFindFirstOrThrowArgs} args - Arguments to find a FurnitureType
+     * @example
+     * // Get one FurnitureType
+     * const furnitureType = await prisma.furnitureType.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FurnitureTypeFindFirstOrThrowArgs>(args?: SelectSubset<T, FurnitureTypeFindFirstOrThrowArgs<ExtArgs>>): Prisma__FurnitureTypeClient<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FurnitureTypes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FurnitureTypeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FurnitureTypes
+     * const furnitureTypes = await prisma.furnitureType.findMany()
+     * 
+     * // Get first 10 FurnitureTypes
+     * const furnitureTypes = await prisma.furnitureType.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const furnitureTypeWithIdOnly = await prisma.furnitureType.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FurnitureTypeFindManyArgs>(args?: SelectSubset<T, FurnitureTypeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FurnitureType.
+     * @param {FurnitureTypeCreateArgs} args - Arguments to create a FurnitureType.
+     * @example
+     * // Create one FurnitureType
+     * const FurnitureType = await prisma.furnitureType.create({
+     *   data: {
+     *     // ... data to create a FurnitureType
+     *   }
+     * })
+     * 
+     */
+    create<T extends FurnitureTypeCreateArgs>(args: SelectSubset<T, FurnitureTypeCreateArgs<ExtArgs>>): Prisma__FurnitureTypeClient<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FurnitureTypes.
+     * @param {FurnitureTypeCreateManyArgs} args - Arguments to create many FurnitureTypes.
+     * @example
+     * // Create many FurnitureTypes
+     * const furnitureType = await prisma.furnitureType.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FurnitureTypeCreateManyArgs>(args?: SelectSubset<T, FurnitureTypeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FurnitureTypes and returns the data saved in the database.
+     * @param {FurnitureTypeCreateManyAndReturnArgs} args - Arguments to create many FurnitureTypes.
+     * @example
+     * // Create many FurnitureTypes
+     * const furnitureType = await prisma.furnitureType.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FurnitureTypes and only return the `id`
+     * const furnitureTypeWithIdOnly = await prisma.furnitureType.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FurnitureTypeCreateManyAndReturnArgs>(args?: SelectSubset<T, FurnitureTypeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FurnitureType.
+     * @param {FurnitureTypeDeleteArgs} args - Arguments to delete one FurnitureType.
+     * @example
+     * // Delete one FurnitureType
+     * const FurnitureType = await prisma.furnitureType.delete({
+     *   where: {
+     *     // ... filter to delete one FurnitureType
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FurnitureTypeDeleteArgs>(args: SelectSubset<T, FurnitureTypeDeleteArgs<ExtArgs>>): Prisma__FurnitureTypeClient<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FurnitureType.
+     * @param {FurnitureTypeUpdateArgs} args - Arguments to update one FurnitureType.
+     * @example
+     * // Update one FurnitureType
+     * const furnitureType = await prisma.furnitureType.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FurnitureTypeUpdateArgs>(args: SelectSubset<T, FurnitureTypeUpdateArgs<ExtArgs>>): Prisma__FurnitureTypeClient<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FurnitureTypes.
+     * @param {FurnitureTypeDeleteManyArgs} args - Arguments to filter FurnitureTypes to delete.
+     * @example
+     * // Delete a few FurnitureTypes
+     * const { count } = await prisma.furnitureType.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FurnitureTypeDeleteManyArgs>(args?: SelectSubset<T, FurnitureTypeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FurnitureTypes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FurnitureTypeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FurnitureTypes
+     * const furnitureType = await prisma.furnitureType.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FurnitureTypeUpdateManyArgs>(args: SelectSubset<T, FurnitureTypeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FurnitureTypes and returns the data updated in the database.
+     * @param {FurnitureTypeUpdateManyAndReturnArgs} args - Arguments to update many FurnitureTypes.
+     * @example
+     * // Update many FurnitureTypes
+     * const furnitureType = await prisma.furnitureType.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FurnitureTypes and only return the `id`
+     * const furnitureTypeWithIdOnly = await prisma.furnitureType.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FurnitureTypeUpdateManyAndReturnArgs>(args: SelectSubset<T, FurnitureTypeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FurnitureType.
+     * @param {FurnitureTypeUpsertArgs} args - Arguments to update or create a FurnitureType.
+     * @example
+     * // Update or create a FurnitureType
+     * const furnitureType = await prisma.furnitureType.upsert({
+     *   create: {
+     *     // ... data to create a FurnitureType
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FurnitureType we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FurnitureTypeUpsertArgs>(args: SelectSubset<T, FurnitureTypeUpsertArgs<ExtArgs>>): Prisma__FurnitureTypeClient<$Result.GetResult<Prisma.$FurnitureTypePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FurnitureTypes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FurnitureTypeCountArgs} args - Arguments to filter FurnitureTypes to count.
+     * @example
+     * // Count the number of FurnitureTypes
+     * const count = await prisma.furnitureType.count({
+     *   where: {
+     *     // ... the filter for the FurnitureTypes we want to count
+     *   }
+     * })
+    **/
+    count<T extends FurnitureTypeCountArgs>(
+      args?: Subset<T, FurnitureTypeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FurnitureTypeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FurnitureType.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FurnitureTypeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FurnitureTypeAggregateArgs>(args: Subset<T, FurnitureTypeAggregateArgs>): Prisma.PrismaPromise<GetFurnitureTypeAggregateType<T>>
+
+    /**
+     * Group by FurnitureType.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FurnitureTypeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FurnitureTypeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FurnitureTypeGroupByArgs['orderBy'] }
+        : { orderBy?: FurnitureTypeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FurnitureTypeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFurnitureTypeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FurnitureType model
+   */
+  readonly fields: FurnitureTypeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FurnitureType.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FurnitureTypeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FurnitureType model
+   */
+  interface FurnitureTypeFieldRefs {
+    readonly id: FieldRef<"FurnitureType", 'String'>
+    readonly name: FieldRef<"FurnitureType", 'String'>
+    readonly validMaterials: FieldRef<"FurnitureType", 'String[]'>
+    readonly minWidth: FieldRef<"FurnitureType", 'Float'>
+    readonly maxWidth: FieldRef<"FurnitureType", 'Float'>
+    readonly minHeight: FieldRef<"FurnitureType", 'Float'>
+    readonly maxHeight: FieldRef<"FurnitureType", 'Float'>
+    readonly minDepth: FieldRef<"FurnitureType", 'Float'>
+    readonly maxDepth: FieldRef<"FurnitureType", 'Float'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FurnitureType findUnique
+   */
+  export type FurnitureTypeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * Filter, which FurnitureType to fetch.
+     */
+    where: FurnitureTypeWhereUniqueInput
+  }
+
+  /**
+   * FurnitureType findUniqueOrThrow
+   */
+  export type FurnitureTypeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * Filter, which FurnitureType to fetch.
+     */
+    where: FurnitureTypeWhereUniqueInput
+  }
+
+  /**
+   * FurnitureType findFirst
+   */
+  export type FurnitureTypeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * Filter, which FurnitureType to fetch.
+     */
+    where?: FurnitureTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FurnitureTypes to fetch.
+     */
+    orderBy?: FurnitureTypeOrderByWithRelationInput | FurnitureTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FurnitureTypes.
+     */
+    cursor?: FurnitureTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FurnitureTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FurnitureTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FurnitureTypes.
+     */
+    distinct?: FurnitureTypeScalarFieldEnum | FurnitureTypeScalarFieldEnum[]
+  }
+
+  /**
+   * FurnitureType findFirstOrThrow
+   */
+  export type FurnitureTypeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * Filter, which FurnitureType to fetch.
+     */
+    where?: FurnitureTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FurnitureTypes to fetch.
+     */
+    orderBy?: FurnitureTypeOrderByWithRelationInput | FurnitureTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FurnitureTypes.
+     */
+    cursor?: FurnitureTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FurnitureTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FurnitureTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FurnitureTypes.
+     */
+    distinct?: FurnitureTypeScalarFieldEnum | FurnitureTypeScalarFieldEnum[]
+  }
+
+  /**
+   * FurnitureType findMany
+   */
+  export type FurnitureTypeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * Filter, which FurnitureTypes to fetch.
+     */
+    where?: FurnitureTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FurnitureTypes to fetch.
+     */
+    orderBy?: FurnitureTypeOrderByWithRelationInput | FurnitureTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FurnitureTypes.
+     */
+    cursor?: FurnitureTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FurnitureTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FurnitureTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FurnitureTypes.
+     */
+    distinct?: FurnitureTypeScalarFieldEnum | FurnitureTypeScalarFieldEnum[]
+  }
+
+  /**
+   * FurnitureType create
+   */
+  export type FurnitureTypeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * The data needed to create a FurnitureType.
+     */
+    data: XOR<FurnitureTypeCreateInput, FurnitureTypeUncheckedCreateInput>
+  }
+
+  /**
+   * FurnitureType createMany
+   */
+  export type FurnitureTypeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FurnitureTypes.
+     */
+    data: FurnitureTypeCreateManyInput | FurnitureTypeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FurnitureType createManyAndReturn
+   */
+  export type FurnitureTypeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * The data used to create many FurnitureTypes.
+     */
+    data: FurnitureTypeCreateManyInput | FurnitureTypeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FurnitureType update
+   */
+  export type FurnitureTypeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * The data needed to update a FurnitureType.
+     */
+    data: XOR<FurnitureTypeUpdateInput, FurnitureTypeUncheckedUpdateInput>
+    /**
+     * Choose, which FurnitureType to update.
+     */
+    where: FurnitureTypeWhereUniqueInput
+  }
+
+  /**
+   * FurnitureType updateMany
+   */
+  export type FurnitureTypeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FurnitureTypes.
+     */
+    data: XOR<FurnitureTypeUpdateManyMutationInput, FurnitureTypeUncheckedUpdateManyInput>
+    /**
+     * Filter which FurnitureTypes to update
+     */
+    where?: FurnitureTypeWhereInput
+    /**
+     * Limit how many FurnitureTypes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FurnitureType updateManyAndReturn
+   */
+  export type FurnitureTypeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * The data used to update FurnitureTypes.
+     */
+    data: XOR<FurnitureTypeUpdateManyMutationInput, FurnitureTypeUncheckedUpdateManyInput>
+    /**
+     * Filter which FurnitureTypes to update
+     */
+    where?: FurnitureTypeWhereInput
+    /**
+     * Limit how many FurnitureTypes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FurnitureType upsert
+   */
+  export type FurnitureTypeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * The filter to search for the FurnitureType to update in case it exists.
+     */
+    where: FurnitureTypeWhereUniqueInput
+    /**
+     * In case the FurnitureType found by the `where` argument doesn't exist, create a new FurnitureType with this data.
+     */
+    create: XOR<FurnitureTypeCreateInput, FurnitureTypeUncheckedCreateInput>
+    /**
+     * In case the FurnitureType was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FurnitureTypeUpdateInput, FurnitureTypeUncheckedUpdateInput>
+  }
+
+  /**
+   * FurnitureType delete
+   */
+  export type FurnitureTypeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+    /**
+     * Filter which FurnitureType to delete.
+     */
+    where: FurnitureTypeWhereUniqueInput
+  }
+
+  /**
+   * FurnitureType deleteMany
+   */
+  export type FurnitureTypeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FurnitureTypes to delete
+     */
+    where?: FurnitureTypeWhereInput
+    /**
+     * Limit how many FurnitureTypes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FurnitureType without action
+   */
+  export type FurnitureTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FurnitureType
+     */
+    select?: FurnitureTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FurnitureType
+     */
+    omit?: FurnitureTypeOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -3313,6 +4506,21 @@ export namespace Prisma {
   };
 
   export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+  export const FurnitureTypeScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    validMaterials: 'validMaterials',
+    minWidth: 'minWidth',
+    maxWidth: 'maxWidth',
+    minHeight: 'minHeight',
+    maxHeight: 'maxHeight',
+    minDepth: 'minDepth',
+    maxDepth: 'maxDepth'
+  };
+
+  export type FurnitureTypeScalarFieldEnum = (typeof FurnitureTypeScalarFieldEnum)[keyof typeof FurnitureTypeScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -3545,6 +4753,80 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
   }
 
+  export type FurnitureTypeWhereInput = {
+    AND?: FurnitureTypeWhereInput | FurnitureTypeWhereInput[]
+    OR?: FurnitureTypeWhereInput[]
+    NOT?: FurnitureTypeWhereInput | FurnitureTypeWhereInput[]
+    id?: StringFilter<"FurnitureType"> | string
+    name?: StringFilter<"FurnitureType"> | string
+    validMaterials?: StringNullableListFilter<"FurnitureType">
+    minWidth?: FloatNullableFilter<"FurnitureType"> | number | null
+    maxWidth?: FloatNullableFilter<"FurnitureType"> | number | null
+    minHeight?: FloatNullableFilter<"FurnitureType"> | number | null
+    maxHeight?: FloatNullableFilter<"FurnitureType"> | number | null
+    minDepth?: FloatNullableFilter<"FurnitureType"> | number | null
+    maxDepth?: FloatNullableFilter<"FurnitureType"> | number | null
+  }
+
+  export type FurnitureTypeOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    validMaterials?: SortOrder
+    minWidth?: SortOrderInput | SortOrder
+    maxWidth?: SortOrderInput | SortOrder
+    minHeight?: SortOrderInput | SortOrder
+    maxHeight?: SortOrderInput | SortOrder
+    minDepth?: SortOrderInput | SortOrder
+    maxDepth?: SortOrderInput | SortOrder
+  }
+
+  export type FurnitureTypeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    name?: string
+    AND?: FurnitureTypeWhereInput | FurnitureTypeWhereInput[]
+    OR?: FurnitureTypeWhereInput[]
+    NOT?: FurnitureTypeWhereInput | FurnitureTypeWhereInput[]
+    validMaterials?: StringNullableListFilter<"FurnitureType">
+    minWidth?: FloatNullableFilter<"FurnitureType"> | number | null
+    maxWidth?: FloatNullableFilter<"FurnitureType"> | number | null
+    minHeight?: FloatNullableFilter<"FurnitureType"> | number | null
+    maxHeight?: FloatNullableFilter<"FurnitureType"> | number | null
+    minDepth?: FloatNullableFilter<"FurnitureType"> | number | null
+    maxDepth?: FloatNullableFilter<"FurnitureType"> | number | null
+  }, "id" | "name">
+
+  export type FurnitureTypeOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    validMaterials?: SortOrder
+    minWidth?: SortOrderInput | SortOrder
+    maxWidth?: SortOrderInput | SortOrder
+    minHeight?: SortOrderInput | SortOrder
+    maxHeight?: SortOrderInput | SortOrder
+    minDepth?: SortOrderInput | SortOrder
+    maxDepth?: SortOrderInput | SortOrder
+    _count?: FurnitureTypeCountOrderByAggregateInput
+    _avg?: FurnitureTypeAvgOrderByAggregateInput
+    _max?: FurnitureTypeMaxOrderByAggregateInput
+    _min?: FurnitureTypeMinOrderByAggregateInput
+    _sum?: FurnitureTypeSumOrderByAggregateInput
+  }
+
+  export type FurnitureTypeScalarWhereWithAggregatesInput = {
+    AND?: FurnitureTypeScalarWhereWithAggregatesInput | FurnitureTypeScalarWhereWithAggregatesInput[]
+    OR?: FurnitureTypeScalarWhereWithAggregatesInput[]
+    NOT?: FurnitureTypeScalarWhereWithAggregatesInput | FurnitureTypeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"FurnitureType"> | string
+    name?: StringWithAggregatesFilter<"FurnitureType"> | string
+    validMaterials?: StringNullableListFilter<"FurnitureType">
+    minWidth?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
+    maxWidth?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
+    minHeight?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
+    maxHeight?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
+    minDepth?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
+    maxDepth?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -3700,6 +4982,90 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FurnitureTypeCreateInput = {
+    id?: string
+    name: string
+    validMaterials?: FurnitureTypeCreatevalidMaterialsInput | string[]
+    minWidth?: number | null
+    maxWidth?: number | null
+    minHeight?: number | null
+    maxHeight?: number | null
+    minDepth?: number | null
+    maxDepth?: number | null
+  }
+
+  export type FurnitureTypeUncheckedCreateInput = {
+    id?: string
+    name: string
+    validMaterials?: FurnitureTypeCreatevalidMaterialsInput | string[]
+    minWidth?: number | null
+    maxWidth?: number | null
+    minHeight?: number | null
+    maxHeight?: number | null
+    minDepth?: number | null
+    maxDepth?: number | null
+  }
+
+  export type FurnitureTypeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    validMaterials?: FurnitureTypeUpdatevalidMaterialsInput | string[]
+    minWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    minHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    minDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type FurnitureTypeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    validMaterials?: FurnitureTypeUpdatevalidMaterialsInput | string[]
+    minWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    minHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    minDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type FurnitureTypeCreateManyInput = {
+    id?: string
+    name: string
+    validMaterials?: FurnitureTypeCreatevalidMaterialsInput | string[]
+    minWidth?: number | null
+    maxWidth?: number | null
+    minHeight?: number | null
+    maxHeight?: number | null
+    minDepth?: number | null
+    maxDepth?: number | null
+  }
+
+  export type FurnitureTypeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    validMaterials?: FurnitureTypeUpdatevalidMaterialsInput | string[]
+    minWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    minHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    minDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type FurnitureTypeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    validMaterials?: FurnitureTypeUpdatevalidMaterialsInput | string[]
+    minWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    minHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    minDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    maxDepth?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -3918,6 +5284,66 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type FurnitureTypeCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    validMaterials?: SortOrder
+    minWidth?: SortOrder
+    maxWidth?: SortOrder
+    minHeight?: SortOrder
+    maxHeight?: SortOrder
+    minDepth?: SortOrder
+    maxDepth?: SortOrder
+  }
+
+  export type FurnitureTypeAvgOrderByAggregateInput = {
+    minWidth?: SortOrder
+    maxWidth?: SortOrder
+    minHeight?: SortOrder
+    maxHeight?: SortOrder
+    minDepth?: SortOrder
+    maxDepth?: SortOrder
+  }
+
+  export type FurnitureTypeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    minWidth?: SortOrder
+    maxWidth?: SortOrder
+    minHeight?: SortOrder
+    maxHeight?: SortOrder
+    minDepth?: SortOrder
+    maxDepth?: SortOrder
+  }
+
+  export type FurnitureTypeMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    minWidth?: SortOrder
+    maxWidth?: SortOrder
+    minHeight?: SortOrder
+    maxHeight?: SortOrder
+    minDepth?: SortOrder
+    maxDepth?: SortOrder
+  }
+
+  export type FurnitureTypeSumOrderByAggregateInput = {
+    minWidth?: SortOrder
+    maxWidth?: SortOrder
+    minHeight?: SortOrder
+    maxHeight?: SortOrder
+    minDepth?: SortOrder
+    maxDepth?: SortOrder
+  }
+
   export type ProjectCreateNestedManyWithoutOwnerInput = {
     create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
@@ -3992,6 +5418,15 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutProjectsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProjectsInput, UserUpdateWithoutProjectsInput>, UserUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type FurnitureTypeCreatevalidMaterialsInput = {
+    set: string[]
+  }
+
+  export type FurnitureTypeUpdatevalidMaterialsInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {

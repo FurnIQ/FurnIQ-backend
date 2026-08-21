@@ -7,12 +7,14 @@ app.use(cors());
 const authRoutes = require('./routers/authRouter');
 const userRoutes = require('./routers/userRouter');
 const projectRoutes = require('./routers/projectRouter')
+const furnitureTypeRouter = require('./routers/furnitureTypeRouter');
 app.get('/', function(req, res) {
     res.send('Hello world')
 })
 app.use('/api/auth',authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/projects', projectRoutes);
+app.use('/api/furniture-types', furnitureTypeRouter);
 app.get('/users', function(req, res){
     res.send('Here are the list of users')
 })

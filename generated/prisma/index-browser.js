@@ -142,6 +142,18 @@ exports.Prisma.ProjectScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.FurnitureTypeScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  validMaterials: 'validMaterials',
+  minWidth: 'minWidth',
+  maxWidth: 'maxWidth',
+  minHeight: 'minHeight',
+  maxHeight: 'maxHeight',
+  minDepth: 'minDepth',
+  maxDepth: 'maxDepth'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -160,7 +172,8 @@ exports.Prisma.NullsOrder = {
 
 exports.Prisma.ModelName = {
   User: 'User',
-  Project: 'Project'
+  Project: 'Project',
+  FurnitureType: 'FurnitureType'
 };
 
 /**

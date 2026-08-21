@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Backend API and server-side infrastructure for FurnIQ, powering furniture discovery, data management, authentication, and intelligent furniture-related features",
   "main": "index.js",
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon index.js"
@@ -29,6 +32,7 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.14",
-    "prisma": "^7.9.1"
+    "prisma": "^7.9.1",
+    "tsx": "^4.23.12"
   }
 }

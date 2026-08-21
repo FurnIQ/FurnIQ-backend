@@ -36,3 +36,15 @@ model Project {
   updatedAt     DateTime @updatedAt
    @@index([ownerId])
 }
+
+model FurnitureType {
+  id             String   @id @default(uuid())
+  name           String   @unique
+  validMaterials String[]
+  minWidth       Float?
+  maxWidth       Float?
+  minHeight      Float?
+  maxHeight      Float?
+  minDepth       Float?
+  maxDepth       Float?
+}
