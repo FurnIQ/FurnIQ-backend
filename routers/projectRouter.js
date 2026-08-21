@@ -6,5 +6,5 @@ const {getMyProjects, createProject, getProjectById, updateProject} = require('.
 router.get('/', verifyToken, getMyProjects);
 router.post('/', verifyToken,createProject);
 router.get('/:id', verifyToken,getProjectById);
-router.path('/:id', verifyToken, updateProject);
+router.patch('/:id', verifyToken, updateProject);
 module.exports = router;
