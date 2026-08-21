@@ -28,13 +28,15 @@ model Project {
   owner         User     @relation(fields: [ownerId], references: [id])
   clientName    String?
   furnitureType String?
+  material      String?
   roomWidth     Float?
   roomHeight    Float?
   roomDepth     Float?
   status        String   @default("draft")
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
-   @@index([ownerId])
+  @@index([ownerId])
+  designs Design[]
 }
 
 model FurnitureType {
@@ -47,4 +49,14 @@ model FurnitureType {
   maxHeight      Float?
   minDepth       Float?
   maxDepth       Float?
+}
+
+model Design {
+  id            String   @id @default(uuid())
+  projectId     String
+  project       Project  @relation(fields: [projectId], references: [id])
+  componentJson Json
+  imageUrl      String?
+  isConfirmed   Boolean  @default(false)
+  createdAt     DateTime @default(now())
 }

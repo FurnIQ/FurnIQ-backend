@@ -11,12 +11,16 @@ const getMyProjects = async (req, res) => {
 
 const createProject = async (req, res) => {
     try{
-        const {clientName, furnitureType, roomWidth, roomHeight, roomDepth} = req.body;
+        const {clientName, furnitureType,material, roomWidth, roomHeight, roomDepth} = req.body;
+        if (!furnitureType || !material) {
+      return res.status(400).json({ message: 'furnitureType and material are required' });
+    }
         const newProject = await prisma.project.create({
             data: {
                 ownerId: req.userId,
                 clientName,
                 furnitureType,
+                material,
                 roomWidth,
                 roomHeight,
                 roomDepth,
@@ -57,11 +61,11 @@ const updateProject = async (req, res) => {
             return res.status(404).json({ message: 'Project not found' });
         }
 
-        const { clientName, furnitureType, roomWidth, roomHeight, roomDepth } = req.body;
+        const { clientName, furnitureType,material , roomWidth, roomHeight, roomDepth } = req.body;
 
         const updatedProject = await prisma.project.update({
             where: { id },
-            data: { clientName, furnitureType, roomWidth, roomHeight, roomDepth },
+            data: { clientName, furnitureType, material, roomWidth, roomHeight, roomDepth },
         });
 
         return res.status(200).json({ project: updatedProject });
