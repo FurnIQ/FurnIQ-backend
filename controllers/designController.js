@@ -2,6 +2,10 @@ const prisma = require('../prisma/client');
 const { buildDesignPrompt } = require('../services/promptBuilder');
 const { generateComponentJson } = require('../services/aiService');
 const { runAllChecks } = require('../services/validationService');
+const { buildDescription } = require('../services/descriptionBuilder');
+const { generateImage } = require('../services/imageGenService');
+const { uploadToCloudinary } = require('../services/imageService');
+
 
 const MAX_RETRIES = 2;
 
@@ -101,4 +105,45 @@ const generateDesign = async (req, res) => {
   }
 };
 
-module.exports = { generateDesign };
+const generateDesignImage = async (req, res) => {
+  try {
+    const { id } = req.params; // this is the projectId
+
+    const project = await prisma.project.findUnique({ where: { id } });
+
+    if (!project || project.ownerId !== req.userId) {
+      return res.status(404).json({ message: 'Project not found' });
+    }
+
+    // Get the most recent design for this project
+    const design = await prisma.design.findFirst({
+      where: { projectId: id },
+      orderBy: { createdAt: 'desc' },
+    });
+
+    if (!design) {
+      return res.status(404).json({ message: 'No design found for this project. Generate a design first.' });
+    }
+
+    const description = buildDescription(design.componentJson);
+    const base64Image = await generateImage(description);
+    const imageUrl = await uploadToCloudinary(base64Image);
+
+    const updatedDesign = await prisma.design.update({
+      where: { id: design.id },
+      data: { imageUrl },
+    });
+
+    return res.status(200).json({
+      message: 'Image generated successfully',
+      designId: updatedDesign.id,
+      imageUrl: updatedDesign.imageUrl,
+    });
+
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Something went wrong generating the image' });
+  }
+};
+
+module.exports = { generateDesign,generateDesignImage  };
