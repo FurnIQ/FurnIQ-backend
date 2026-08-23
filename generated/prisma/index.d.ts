@@ -28,6 +28,11 @@ export type Project = $Result.DefaultSelection<Prisma.$ProjectPayload>
  * 
  */
 export type FurnitureType = $Result.DefaultSelection<Prisma.$FurnitureTypePayload>
+/**
+ * Model Design
+ * 
+ */
+export type Design = $Result.DefaultSelection<Prisma.$DesignPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -179,6 +184,16 @@ export class PrismaClient<
     * ```
     */
   get furnitureType(): Prisma.FurnitureTypeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.design`: Exposes CRUD operations for the **Design** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Designs
+    * const designs = await prisma.design.findMany()
+    * ```
+    */
+  get design(): Prisma.DesignDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -628,7 +643,8 @@ export namespace Prisma {
   export const ModelName: {
     User: 'User',
     Project: 'Project',
-    FurnitureType: 'FurnitureType'
+    FurnitureType: 'FurnitureType',
+    Design: 'Design'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -644,7 +660,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "project" | "furnitureType"
+      modelProps: "user" | "project" | "furnitureType" | "design"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -870,6 +886,80 @@ export namespace Prisma {
           }
         }
       }
+      Design: {
+        payload: Prisma.$DesignPayload<ExtArgs>
+        fields: Prisma.DesignFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DesignFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DesignFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>
+          }
+          findFirst: {
+            args: Prisma.DesignFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DesignFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>
+          }
+          findMany: {
+            args: Prisma.DesignFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>[]
+          }
+          create: {
+            args: Prisma.DesignCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>
+          }
+          createMany: {
+            args: Prisma.DesignCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DesignCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>[]
+          }
+          delete: {
+            args: Prisma.DesignDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>
+          }
+          update: {
+            args: Prisma.DesignUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>
+          }
+          deleteMany: {
+            args: Prisma.DesignDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DesignUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DesignUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>[]
+          }
+          upsert: {
+            args: Prisma.DesignUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DesignPayload>
+          }
+          aggregate: {
+            args: Prisma.DesignAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDesign>
+          }
+          groupBy: {
+            args: Prisma.DesignGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DesignGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DesignCountArgs<ExtArgs>
+            result: $Utils.Optional<DesignCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -996,6 +1086,7 @@ export namespace Prisma {
     user?: UserOmit
     project?: ProjectOmit
     furnitureType?: FurnitureTypeOmit
+    design?: DesignOmit
   }
 
   /* Types for Logging */
@@ -1099,6 +1190,37 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountProjectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProjectWhereInput
+  }
+
+
+  /**
+   * Count Type ProjectCountOutputType
+   */
+
+  export type ProjectCountOutputType = {
+    designs: number
+  }
+
+  export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    designs?: boolean | ProjectCountOutputTypeCountDesignsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectCountOutputType
+     */
+    select?: ProjectCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountDesignsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DesignWhereInput
   }
 
 
@@ -2223,6 +2345,7 @@ export namespace Prisma {
     ownerId: string | null
     clientName: string | null
     furnitureType: string | null
+    material: string | null
     roomWidth: number | null
     roomHeight: number | null
     roomDepth: number | null
@@ -2236,6 +2359,7 @@ export namespace Prisma {
     ownerId: string | null
     clientName: string | null
     furnitureType: string | null
+    material: string | null
     roomWidth: number | null
     roomHeight: number | null
     roomDepth: number | null
@@ -2249,6 +2373,7 @@ export namespace Prisma {
     ownerId: number
     clientName: number
     furnitureType: number
+    material: number
     roomWidth: number
     roomHeight: number
     roomDepth: number
@@ -2276,6 +2401,7 @@ export namespace Prisma {
     ownerId?: true
     clientName?: true
     furnitureType?: true
+    material?: true
     roomWidth?: true
     roomHeight?: true
     roomDepth?: true
@@ -2289,6 +2415,7 @@ export namespace Prisma {
     ownerId?: true
     clientName?: true
     furnitureType?: true
+    material?: true
     roomWidth?: true
     roomHeight?: true
     roomDepth?: true
@@ -2302,6 +2429,7 @@ export namespace Prisma {
     ownerId?: true
     clientName?: true
     furnitureType?: true
+    material?: true
     roomWidth?: true
     roomHeight?: true
     roomDepth?: true
@@ -2402,6 +2530,7 @@ export namespace Prisma {
     ownerId: string
     clientName: string | null
     furnitureType: string | null
+    material: string | null
     roomWidth: number | null
     roomHeight: number | null
     roomDepth: number | null
@@ -2434,6 +2563,7 @@ export namespace Prisma {
     ownerId?: boolean
     clientName?: boolean
     furnitureType?: boolean
+    material?: boolean
     roomWidth?: boolean
     roomHeight?: boolean
     roomDepth?: boolean
@@ -2441,6 +2571,8 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     owner?: boolean | UserDefaultArgs<ExtArgs>
+    designs?: boolean | Project$designsArgs<ExtArgs>
+    _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
   export type ProjectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -2448,6 +2580,7 @@ export namespace Prisma {
     ownerId?: boolean
     clientName?: boolean
     furnitureType?: boolean
+    material?: boolean
     roomWidth?: boolean
     roomHeight?: boolean
     roomDepth?: boolean
@@ -2462,6 +2595,7 @@ export namespace Prisma {
     ownerId?: boolean
     clientName?: boolean
     furnitureType?: boolean
+    material?: boolean
     roomWidth?: boolean
     roomHeight?: boolean
     roomDepth?: boolean
@@ -2476,6 +2610,7 @@ export namespace Prisma {
     ownerId?: boolean
     clientName?: boolean
     furnitureType?: boolean
+    material?: boolean
     roomWidth?: boolean
     roomHeight?: boolean
     roomDepth?: boolean
@@ -2484,9 +2619,11 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerId" | "clientName" | "furnitureType" | "roomWidth" | "roomHeight" | "roomDepth" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerId" | "clientName" | "furnitureType" | "material" | "roomWidth" | "roomHeight" | "roomDepth" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
   export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     owner?: boolean | UserDefaultArgs<ExtArgs>
+    designs?: boolean | Project$designsArgs<ExtArgs>
+    _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     owner?: boolean | UserDefaultArgs<ExtArgs>
@@ -2499,12 +2636,14 @@ export namespace Prisma {
     name: "Project"
     objects: {
       owner: Prisma.$UserPayload<ExtArgs>
+      designs: Prisma.$DesignPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       ownerId: string
       clientName: string | null
       furnitureType: string | null
+      material: string | null
       roomWidth: number | null
       roomHeight: number | null
       roomDepth: number | null
@@ -2906,6 +3045,7 @@ export namespace Prisma {
   export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     owner<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    designs<T extends Project$designsArgs<ExtArgs> = {}>(args?: Subset<T, Project$designsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2939,6 +3079,7 @@ export namespace Prisma {
     readonly ownerId: FieldRef<"Project", 'String'>
     readonly clientName: FieldRef<"Project", 'String'>
     readonly furnitureType: FieldRef<"Project", 'String'>
+    readonly material: FieldRef<"Project", 'String'>
     readonly roomWidth: FieldRef<"Project", 'Float'>
     readonly roomHeight: FieldRef<"Project", 'Float'>
     readonly roomDepth: FieldRef<"Project", 'Float'>
@@ -3343,6 +3484,30 @@ export namespace Prisma {
      * Limit how many Projects to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Project.designs
+   */
+  export type Project$designsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    where?: DesignWhereInput
+    orderBy?: DesignOrderByWithRelationInput | DesignOrderByWithRelationInput[]
+    cursor?: DesignWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DesignScalarFieldEnum | DesignScalarFieldEnum[]
   }
 
   /**
@@ -4467,6 +4632,1078 @@ export namespace Prisma {
 
 
   /**
+   * Model Design
+   */
+
+  export type AggregateDesign = {
+    _count: DesignCountAggregateOutputType | null
+    _min: DesignMinAggregateOutputType | null
+    _max: DesignMaxAggregateOutputType | null
+  }
+
+  export type DesignMinAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    imageUrl: string | null
+    isConfirmed: boolean | null
+    createdAt: Date | null
+  }
+
+  export type DesignMaxAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    imageUrl: string | null
+    isConfirmed: boolean | null
+    createdAt: Date | null
+  }
+
+  export type DesignCountAggregateOutputType = {
+    id: number
+    projectId: number
+    componentJson: number
+    imageUrl: number
+    isConfirmed: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type DesignMinAggregateInputType = {
+    id?: true
+    projectId?: true
+    imageUrl?: true
+    isConfirmed?: true
+    createdAt?: true
+  }
+
+  export type DesignMaxAggregateInputType = {
+    id?: true
+    projectId?: true
+    imageUrl?: true
+    isConfirmed?: true
+    createdAt?: true
+  }
+
+  export type DesignCountAggregateInputType = {
+    id?: true
+    projectId?: true
+    componentJson?: true
+    imageUrl?: true
+    isConfirmed?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type DesignAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Design to aggregate.
+     */
+    where?: DesignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Designs to fetch.
+     */
+    orderBy?: DesignOrderByWithRelationInput | DesignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DesignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Designs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Designs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Designs
+    **/
+    _count?: true | DesignCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DesignMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DesignMaxAggregateInputType
+  }
+
+  export type GetDesignAggregateType<T extends DesignAggregateArgs> = {
+        [P in keyof T & keyof AggregateDesign]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDesign[P]>
+      : GetScalarType<T[P], AggregateDesign[P]>
+  }
+
+
+
+
+  export type DesignGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DesignWhereInput
+    orderBy?: DesignOrderByWithAggregationInput | DesignOrderByWithAggregationInput[]
+    by: DesignScalarFieldEnum[] | DesignScalarFieldEnum
+    having?: DesignScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DesignCountAggregateInputType | true
+    _min?: DesignMinAggregateInputType
+    _max?: DesignMaxAggregateInputType
+  }
+
+  export type DesignGroupByOutputType = {
+    id: string
+    projectId: string
+    componentJson: JsonValue
+    imageUrl: string | null
+    isConfirmed: boolean
+    createdAt: Date
+    _count: DesignCountAggregateOutputType | null
+    _min: DesignMinAggregateOutputType | null
+    _max: DesignMaxAggregateOutputType | null
+  }
+
+  type GetDesignGroupByPayload<T extends DesignGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DesignGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DesignGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DesignGroupByOutputType[P]>
+            : GetScalarType<T[P], DesignGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DesignSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    componentJson?: boolean
+    imageUrl?: boolean
+    isConfirmed?: boolean
+    createdAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["design"]>
+
+  export type DesignSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    componentJson?: boolean
+    imageUrl?: boolean
+    isConfirmed?: boolean
+    createdAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["design"]>
+
+  export type DesignSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    componentJson?: boolean
+    imageUrl?: boolean
+    isConfirmed?: boolean
+    createdAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["design"]>
+
+  export type DesignSelectScalar = {
+    id?: boolean
+    projectId?: boolean
+    componentJson?: boolean
+    imageUrl?: boolean
+    isConfirmed?: boolean
+    createdAt?: boolean
+  }
+
+  export type DesignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "componentJson" | "imageUrl" | "isConfirmed" | "createdAt", ExtArgs["result"]["design"]>
+  export type DesignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type DesignIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type DesignIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+
+  export type $DesignPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Design"
+    objects: {
+      project: Prisma.$ProjectPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      projectId: string
+      componentJson: Prisma.JsonValue
+      imageUrl: string | null
+      isConfirmed: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["design"]>
+    composites: {}
+  }
+
+  type DesignGetPayload<S extends boolean | null | undefined | DesignDefaultArgs> = $Result.GetResult<Prisma.$DesignPayload, S>
+
+  type DesignCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DesignFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DesignCountAggregateInputType | true
+    }
+
+  export interface DesignDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Design'], meta: { name: 'Design' } }
+    /**
+     * Find zero or one Design that matches the filter.
+     * @param {DesignFindUniqueArgs} args - Arguments to find a Design
+     * @example
+     * // Get one Design
+     * const design = await prisma.design.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DesignFindUniqueArgs>(args: SelectSubset<T, DesignFindUniqueArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Design that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DesignFindUniqueOrThrowArgs} args - Arguments to find a Design
+     * @example
+     * // Get one Design
+     * const design = await prisma.design.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DesignFindUniqueOrThrowArgs>(args: SelectSubset<T, DesignFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Design that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DesignFindFirstArgs} args - Arguments to find a Design
+     * @example
+     * // Get one Design
+     * const design = await prisma.design.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DesignFindFirstArgs>(args?: SelectSubset<T, DesignFindFirstArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Design that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DesignFindFirstOrThrowArgs} args - Arguments to find a Design
+     * @example
+     * // Get one Design
+     * const design = await prisma.design.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DesignFindFirstOrThrowArgs>(args?: SelectSubset<T, DesignFindFirstOrThrowArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Designs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DesignFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Designs
+     * const designs = await prisma.design.findMany()
+     * 
+     * // Get first 10 Designs
+     * const designs = await prisma.design.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const designWithIdOnly = await prisma.design.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DesignFindManyArgs>(args?: SelectSubset<T, DesignFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Design.
+     * @param {DesignCreateArgs} args - Arguments to create a Design.
+     * @example
+     * // Create one Design
+     * const Design = await prisma.design.create({
+     *   data: {
+     *     // ... data to create a Design
+     *   }
+     * })
+     * 
+     */
+    create<T extends DesignCreateArgs>(args: SelectSubset<T, DesignCreateArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Designs.
+     * @param {DesignCreateManyArgs} args - Arguments to create many Designs.
+     * @example
+     * // Create many Designs
+     * const design = await prisma.design.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DesignCreateManyArgs>(args?: SelectSubset<T, DesignCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Designs and returns the data saved in the database.
+     * @param {DesignCreateManyAndReturnArgs} args - Arguments to create many Designs.
+     * @example
+     * // Create many Designs
+     * const design = await prisma.design.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Designs and only return the `id`
+     * const designWithIdOnly = await prisma.design.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DesignCreateManyAndReturnArgs>(args?: SelectSubset<T, DesignCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Design.
+     * @param {DesignDeleteArgs} args - Arguments to delete one Design.
+     * @example
+     * // Delete one Design
+     * const Design = await prisma.design.delete({
+     *   where: {
+     *     // ... filter to delete one Design
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DesignDeleteArgs>(args: SelectSubset<T, DesignDeleteArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Design.
+     * @param {DesignUpdateArgs} args - Arguments to update one Design.
+     * @example
+     * // Update one Design
+     * const design = await prisma.design.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DesignUpdateArgs>(args: SelectSubset<T, DesignUpdateArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Designs.
+     * @param {DesignDeleteManyArgs} args - Arguments to filter Designs to delete.
+     * @example
+     * // Delete a few Designs
+     * const { count } = await prisma.design.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DesignDeleteManyArgs>(args?: SelectSubset<T, DesignDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Designs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DesignUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Designs
+     * const design = await prisma.design.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DesignUpdateManyArgs>(args: SelectSubset<T, DesignUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Designs and returns the data updated in the database.
+     * @param {DesignUpdateManyAndReturnArgs} args - Arguments to update many Designs.
+     * @example
+     * // Update many Designs
+     * const design = await prisma.design.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Designs and only return the `id`
+     * const designWithIdOnly = await prisma.design.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DesignUpdateManyAndReturnArgs>(args: SelectSubset<T, DesignUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Design.
+     * @param {DesignUpsertArgs} args - Arguments to update or create a Design.
+     * @example
+     * // Update or create a Design
+     * const design = await prisma.design.upsert({
+     *   create: {
+     *     // ... data to create a Design
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Design we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DesignUpsertArgs>(args: SelectSubset<T, DesignUpsertArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Designs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DesignCountArgs} args - Arguments to filter Designs to count.
+     * @example
+     * // Count the number of Designs
+     * const count = await prisma.design.count({
+     *   where: {
+     *     // ... the filter for the Designs we want to count
+     *   }
+     * })
+    **/
+    count<T extends DesignCountArgs>(
+      args?: Subset<T, DesignCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DesignCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Design.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DesignAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DesignAggregateArgs>(args: Subset<T, DesignAggregateArgs>): Prisma.PrismaPromise<GetDesignAggregateType<T>>
+
+    /**
+     * Group by Design.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DesignGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DesignGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DesignGroupByArgs['orderBy'] }
+        : { orderBy?: DesignGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DesignGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDesignGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Design model
+   */
+  readonly fields: DesignFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Design.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DesignClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Design model
+   */
+  interface DesignFieldRefs {
+    readonly id: FieldRef<"Design", 'String'>
+    readonly projectId: FieldRef<"Design", 'String'>
+    readonly componentJson: FieldRef<"Design", 'Json'>
+    readonly imageUrl: FieldRef<"Design", 'String'>
+    readonly isConfirmed: FieldRef<"Design", 'Boolean'>
+    readonly createdAt: FieldRef<"Design", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Design findUnique
+   */
+  export type DesignFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * Filter, which Design to fetch.
+     */
+    where: DesignWhereUniqueInput
+  }
+
+  /**
+   * Design findUniqueOrThrow
+   */
+  export type DesignFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * Filter, which Design to fetch.
+     */
+    where: DesignWhereUniqueInput
+  }
+
+  /**
+   * Design findFirst
+   */
+  export type DesignFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * Filter, which Design to fetch.
+     */
+    where?: DesignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Designs to fetch.
+     */
+    orderBy?: DesignOrderByWithRelationInput | DesignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Designs.
+     */
+    cursor?: DesignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Designs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Designs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Designs.
+     */
+    distinct?: DesignScalarFieldEnum | DesignScalarFieldEnum[]
+  }
+
+  /**
+   * Design findFirstOrThrow
+   */
+  export type DesignFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * Filter, which Design to fetch.
+     */
+    where?: DesignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Designs to fetch.
+     */
+    orderBy?: DesignOrderByWithRelationInput | DesignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Designs.
+     */
+    cursor?: DesignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Designs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Designs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Designs.
+     */
+    distinct?: DesignScalarFieldEnum | DesignScalarFieldEnum[]
+  }
+
+  /**
+   * Design findMany
+   */
+  export type DesignFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * Filter, which Designs to fetch.
+     */
+    where?: DesignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Designs to fetch.
+     */
+    orderBy?: DesignOrderByWithRelationInput | DesignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Designs.
+     */
+    cursor?: DesignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Designs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Designs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Designs.
+     */
+    distinct?: DesignScalarFieldEnum | DesignScalarFieldEnum[]
+  }
+
+  /**
+   * Design create
+   */
+  export type DesignCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Design.
+     */
+    data: XOR<DesignCreateInput, DesignUncheckedCreateInput>
+  }
+
+  /**
+   * Design createMany
+   */
+  export type DesignCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Designs.
+     */
+    data: DesignCreateManyInput | DesignCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Design createManyAndReturn
+   */
+  export type DesignCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * The data used to create many Designs.
+     */
+    data: DesignCreateManyInput | DesignCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Design update
+   */
+  export type DesignUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Design.
+     */
+    data: XOR<DesignUpdateInput, DesignUncheckedUpdateInput>
+    /**
+     * Choose, which Design to update.
+     */
+    where: DesignWhereUniqueInput
+  }
+
+  /**
+   * Design updateMany
+   */
+  export type DesignUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Designs.
+     */
+    data: XOR<DesignUpdateManyMutationInput, DesignUncheckedUpdateManyInput>
+    /**
+     * Filter which Designs to update
+     */
+    where?: DesignWhereInput
+    /**
+     * Limit how many Designs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Design updateManyAndReturn
+   */
+  export type DesignUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * The data used to update Designs.
+     */
+    data: XOR<DesignUpdateManyMutationInput, DesignUncheckedUpdateManyInput>
+    /**
+     * Filter which Designs to update
+     */
+    where?: DesignWhereInput
+    /**
+     * Limit how many Designs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Design upsert
+   */
+  export type DesignUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Design to update in case it exists.
+     */
+    where: DesignWhereUniqueInput
+    /**
+     * In case the Design found by the `where` argument doesn't exist, create a new Design with this data.
+     */
+    create: XOR<DesignCreateInput, DesignUncheckedCreateInput>
+    /**
+     * In case the Design was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DesignUpdateInput, DesignUncheckedUpdateInput>
+  }
+
+  /**
+   * Design delete
+   */
+  export type DesignDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+    /**
+     * Filter which Design to delete.
+     */
+    where: DesignWhereUniqueInput
+  }
+
+  /**
+   * Design deleteMany
+   */
+  export type DesignDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Designs to delete
+     */
+    where?: DesignWhereInput
+    /**
+     * Limit how many Designs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Design without action
+   */
+  export type DesignDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Design
+     */
+    select?: DesignSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Design
+     */
+    omit?: DesignOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DesignInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -4497,6 +5734,7 @@ export namespace Prisma {
     ownerId: 'ownerId',
     clientName: 'clientName',
     furnitureType: 'furnitureType',
+    material: 'material',
     roomWidth: 'roomWidth',
     roomHeight: 'roomHeight',
     roomDepth: 'roomDepth',
@@ -4523,12 +5761,31 @@ export namespace Prisma {
   export type FurnitureTypeScalarFieldEnum = (typeof FurnitureTypeScalarFieldEnum)[keyof typeof FurnitureTypeScalarFieldEnum]
 
 
+  export const DesignScalarFieldEnum: {
+    id: 'id',
+    projectId: 'projectId',
+    componentJson: 'componentJson',
+    imageUrl: 'imageUrl',
+    isConfirmed: 'isConfirmed',
+    createdAt: 'createdAt'
+  };
+
+  export type DesignScalarFieldEnum = (typeof DesignScalarFieldEnum)[keyof typeof DesignScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -4545,6 +5802,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -4591,6 +5857,27 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -4679,6 +5966,7 @@ export namespace Prisma {
     ownerId?: StringFilter<"Project"> | string
     clientName?: StringNullableFilter<"Project"> | string | null
     furnitureType?: StringNullableFilter<"Project"> | string | null
+    material?: StringNullableFilter<"Project"> | string | null
     roomWidth?: FloatNullableFilter<"Project"> | number | null
     roomHeight?: FloatNullableFilter<"Project"> | number | null
     roomDepth?: FloatNullableFilter<"Project"> | number | null
@@ -4686,6 +5974,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
     owner?: XOR<UserScalarRelationFilter, UserWhereInput>
+    designs?: DesignListRelationFilter
   }
 
   export type ProjectOrderByWithRelationInput = {
@@ -4693,6 +5982,7 @@ export namespace Prisma {
     ownerId?: SortOrder
     clientName?: SortOrderInput | SortOrder
     furnitureType?: SortOrderInput | SortOrder
+    material?: SortOrderInput | SortOrder
     roomWidth?: SortOrderInput | SortOrder
     roomHeight?: SortOrderInput | SortOrder
     roomDepth?: SortOrderInput | SortOrder
@@ -4700,6 +5990,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     owner?: UserOrderByWithRelationInput
+    designs?: DesignOrderByRelationAggregateInput
   }
 
   export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -4710,6 +6001,7 @@ export namespace Prisma {
     ownerId?: StringFilter<"Project"> | string
     clientName?: StringNullableFilter<"Project"> | string | null
     furnitureType?: StringNullableFilter<"Project"> | string | null
+    material?: StringNullableFilter<"Project"> | string | null
     roomWidth?: FloatNullableFilter<"Project"> | number | null
     roomHeight?: FloatNullableFilter<"Project"> | number | null
     roomDepth?: FloatNullableFilter<"Project"> | number | null
@@ -4717,6 +6009,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
     owner?: XOR<UserScalarRelationFilter, UserWhereInput>
+    designs?: DesignListRelationFilter
   }, "id">
 
   export type ProjectOrderByWithAggregationInput = {
@@ -4724,6 +6017,7 @@ export namespace Prisma {
     ownerId?: SortOrder
     clientName?: SortOrderInput | SortOrder
     furnitureType?: SortOrderInput | SortOrder
+    material?: SortOrderInput | SortOrder
     roomWidth?: SortOrderInput | SortOrder
     roomHeight?: SortOrderInput | SortOrder
     roomDepth?: SortOrderInput | SortOrder
@@ -4745,6 +6039,7 @@ export namespace Prisma {
     ownerId?: StringWithAggregatesFilter<"Project"> | string
     clientName?: StringNullableWithAggregatesFilter<"Project"> | string | null
     furnitureType?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    material?: StringNullableWithAggregatesFilter<"Project"> | string | null
     roomWidth?: FloatNullableWithAggregatesFilter<"Project"> | number | null
     roomHeight?: FloatNullableWithAggregatesFilter<"Project"> | number | null
     roomDepth?: FloatNullableWithAggregatesFilter<"Project"> | number | null
@@ -4827,6 +6122,66 @@ export namespace Prisma {
     maxDepth?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
   }
 
+  export type DesignWhereInput = {
+    AND?: DesignWhereInput | DesignWhereInput[]
+    OR?: DesignWhereInput[]
+    NOT?: DesignWhereInput | DesignWhereInput[]
+    id?: StringFilter<"Design"> | string
+    projectId?: StringFilter<"Design"> | string
+    componentJson?: JsonFilter<"Design">
+    imageUrl?: StringNullableFilter<"Design"> | string | null
+    isConfirmed?: BoolFilter<"Design"> | boolean
+    createdAt?: DateTimeFilter<"Design"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }
+
+  export type DesignOrderByWithRelationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    componentJson?: SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    isConfirmed?: SortOrder
+    createdAt?: SortOrder
+    project?: ProjectOrderByWithRelationInput
+  }
+
+  export type DesignWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DesignWhereInput | DesignWhereInput[]
+    OR?: DesignWhereInput[]
+    NOT?: DesignWhereInput | DesignWhereInput[]
+    projectId?: StringFilter<"Design"> | string
+    componentJson?: JsonFilter<"Design">
+    imageUrl?: StringNullableFilter<"Design"> | string | null
+    isConfirmed?: BoolFilter<"Design"> | boolean
+    createdAt?: DateTimeFilter<"Design"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }, "id">
+
+  export type DesignOrderByWithAggregationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    componentJson?: SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    isConfirmed?: SortOrder
+    createdAt?: SortOrder
+    _count?: DesignCountOrderByAggregateInput
+    _max?: DesignMaxOrderByAggregateInput
+    _min?: DesignMinOrderByAggregateInput
+  }
+
+  export type DesignScalarWhereWithAggregatesInput = {
+    AND?: DesignScalarWhereWithAggregatesInput | DesignScalarWhereWithAggregatesInput[]
+    OR?: DesignScalarWhereWithAggregatesInput[]
+    NOT?: DesignScalarWhereWithAggregatesInput | DesignScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Design"> | string
+    projectId?: StringWithAggregatesFilter<"Design"> | string
+    componentJson?: JsonWithAggregatesFilter<"Design">
+    imageUrl?: StringNullableWithAggregatesFilter<"Design"> | string | null
+    isConfirmed?: BoolWithAggregatesFilter<"Design"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Design"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -4898,6 +6253,7 @@ export namespace Prisma {
     id?: string
     clientName?: string | null
     furnitureType?: string | null
+    material?: string | null
     roomWidth?: number | null
     roomHeight?: number | null
     roomDepth?: number | null
@@ -4905,6 +6261,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     owner: UserCreateNestedOneWithoutProjectsInput
+    designs?: DesignCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateInput = {
@@ -4912,18 +6269,21 @@ export namespace Prisma {
     ownerId: string
     clientName?: string | null
     furnitureType?: string | null
+    material?: string | null
     roomWidth?: number | null
     roomHeight?: number | null
     roomDepth?: number | null
     status?: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    designs?: DesignUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
     roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -4931,6 +6291,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    designs?: DesignUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateInput = {
@@ -4938,12 +6299,14 @@ export namespace Prisma {
     ownerId?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
     roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    designs?: DesignUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateManyInput = {
@@ -4951,6 +6314,7 @@ export namespace Prisma {
     ownerId: string
     clientName?: string | null
     furnitureType?: string | null
+    material?: string | null
     roomWidth?: number | null
     roomHeight?: number | null
     roomDepth?: number | null
@@ -4963,6 +6327,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
     roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -4976,6 +6341,7 @@ export namespace Prisma {
     ownerId?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
     roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -5066,6 +6432,68 @@ export namespace Prisma {
     maxHeight?: NullableFloatFieldUpdateOperationsInput | number | null
     minDepth?: NullableFloatFieldUpdateOperationsInput | number | null
     maxDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type DesignCreateInput = {
+    id?: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+    project: ProjectCreateNestedOneWithoutDesignsInput
+  }
+
+  export type DesignUncheckedCreateInput = {
+    id?: string
+    projectId: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DesignUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
+  }
+
+  export type DesignUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DesignCreateManyInput = {
+    id?: string
+    projectId: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DesignUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DesignUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -5217,11 +6645,22 @@ export namespace Prisma {
     isNot?: UserWhereInput
   }
 
+  export type DesignListRelationFilter = {
+    every?: DesignWhereInput
+    some?: DesignWhereInput
+    none?: DesignWhereInput
+  }
+
+  export type DesignOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ProjectCountOrderByAggregateInput = {
     id?: SortOrder
     ownerId?: SortOrder
     clientName?: SortOrder
     furnitureType?: SortOrder
+    material?: SortOrder
     roomWidth?: SortOrder
     roomHeight?: SortOrder
     roomDepth?: SortOrder
@@ -5241,6 +6680,7 @@ export namespace Prisma {
     ownerId?: SortOrder
     clientName?: SortOrder
     furnitureType?: SortOrder
+    material?: SortOrder
     roomWidth?: SortOrder
     roomHeight?: SortOrder
     roomDepth?: SortOrder
@@ -5254,6 +6694,7 @@ export namespace Prisma {
     ownerId?: SortOrder
     clientName?: SortOrder
     furnitureType?: SortOrder
+    material?: SortOrder
     roomWidth?: SortOrder
     roomHeight?: SortOrder
     roomDepth?: SortOrder
@@ -5343,6 +6784,98 @@ export namespace Prisma {
     minDepth?: SortOrder
     maxDepth?: SortOrder
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type ProjectScalarRelationFilter = {
+    is?: ProjectWhereInput
+    isNot?: ProjectWhereInput
+  }
+
+  export type DesignCountOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    componentJson?: SortOrder
+    imageUrl?: SortOrder
+    isConfirmed?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DesignMaxOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    imageUrl?: SortOrder
+    isConfirmed?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DesignMinOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    imageUrl?: SortOrder
+    isConfirmed?: SortOrder
+    createdAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
 
   export type ProjectCreateNestedManyWithoutOwnerInput = {
     create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
@@ -5404,6 +6937,20 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type DesignCreateNestedManyWithoutProjectInput = {
+    create?: XOR<DesignCreateWithoutProjectInput, DesignUncheckedCreateWithoutProjectInput> | DesignCreateWithoutProjectInput[] | DesignUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: DesignCreateOrConnectWithoutProjectInput | DesignCreateOrConnectWithoutProjectInput[]
+    createMany?: DesignCreateManyProjectInputEnvelope
+    connect?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+  }
+
+  export type DesignUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<DesignCreateWithoutProjectInput, DesignUncheckedCreateWithoutProjectInput> | DesignCreateWithoutProjectInput[] | DesignUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: DesignCreateOrConnectWithoutProjectInput | DesignCreateOrConnectWithoutProjectInput[]
+    createMany?: DesignCreateManyProjectInputEnvelope
+    connect?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+  }
+
   export type NullableFloatFieldUpdateOperationsInput = {
     set?: number | null
     increment?: number
@@ -5420,6 +6967,34 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProjectsInput, UserUpdateWithoutProjectsInput>, UserUncheckedUpdateWithoutProjectsInput>
   }
 
+  export type DesignUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<DesignCreateWithoutProjectInput, DesignUncheckedCreateWithoutProjectInput> | DesignCreateWithoutProjectInput[] | DesignUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: DesignCreateOrConnectWithoutProjectInput | DesignCreateOrConnectWithoutProjectInput[]
+    upsert?: DesignUpsertWithWhereUniqueWithoutProjectInput | DesignUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: DesignCreateManyProjectInputEnvelope
+    set?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+    disconnect?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+    delete?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+    connect?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+    update?: DesignUpdateWithWhereUniqueWithoutProjectInput | DesignUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: DesignUpdateManyWithWhereWithoutProjectInput | DesignUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: DesignScalarWhereInput | DesignScalarWhereInput[]
+  }
+
+  export type DesignUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<DesignCreateWithoutProjectInput, DesignUncheckedCreateWithoutProjectInput> | DesignCreateWithoutProjectInput[] | DesignUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: DesignCreateOrConnectWithoutProjectInput | DesignCreateOrConnectWithoutProjectInput[]
+    upsert?: DesignUpsertWithWhereUniqueWithoutProjectInput | DesignUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: DesignCreateManyProjectInputEnvelope
+    set?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+    disconnect?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+    delete?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+    connect?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+    update?: DesignUpdateWithWhereUniqueWithoutProjectInput | DesignUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: DesignUpdateManyWithWhereWithoutProjectInput | DesignUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: DesignScalarWhereInput | DesignScalarWhereInput[]
+  }
+
   export type FurnitureTypeCreatevalidMaterialsInput = {
     set: string[]
   }
@@ -5427,6 +7002,24 @@ export namespace Prisma {
   export type FurnitureTypeUpdatevalidMaterialsInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type ProjectCreateNestedOneWithoutDesignsInput = {
+    create?: XOR<ProjectCreateWithoutDesignsInput, ProjectUncheckedCreateWithoutDesignsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutDesignsInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type ProjectUpdateOneRequiredWithoutDesignsNestedInput = {
+    create?: XOR<ProjectCreateWithoutDesignsInput, ProjectUncheckedCreateWithoutDesignsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutDesignsInput
+    upsert?: ProjectUpsertWithoutDesignsInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutDesignsInput, ProjectUpdateWithoutDesignsInput>, ProjectUncheckedUpdateWithoutDesignsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -5565,28 +7158,68 @@ export namespace Prisma {
     _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type ProjectCreateWithoutOwnerInput = {
     id?: string
     clientName?: string | null
     furnitureType?: string | null
+    material?: string | null
     roomWidth?: number | null
     roomHeight?: number | null
     roomDepth?: number | null
     status?: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    designs?: DesignCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutOwnerInput = {
     id?: string
     clientName?: string | null
     furnitureType?: string | null
+    material?: string | null
     roomWidth?: number | null
     roomHeight?: number | null
     roomDepth?: number | null
     status?: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    designs?: DesignUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutOwnerInput = {
@@ -5623,6 +7256,7 @@ export namespace Prisma {
     ownerId?: StringFilter<"Project"> | string
     clientName?: StringNullableFilter<"Project"> | string | null
     furnitureType?: StringNullableFilter<"Project"> | string | null
+    material?: StringNullableFilter<"Project"> | string | null
     roomWidth?: FloatNullableFilter<"Project"> | number | null
     roomHeight?: FloatNullableFilter<"Project"> | number | null
     roomDepth?: FloatNullableFilter<"Project"> | number | null
@@ -5654,6 +7288,32 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutProjectsInput, UserUncheckedCreateWithoutProjectsInput>
   }
 
+  export type DesignCreateWithoutProjectInput = {
+    id?: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DesignUncheckedCreateWithoutProjectInput = {
+    id?: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DesignCreateOrConnectWithoutProjectInput = {
+    where: DesignWhereUniqueInput
+    create: XOR<DesignCreateWithoutProjectInput, DesignUncheckedCreateWithoutProjectInput>
+  }
+
+  export type DesignCreateManyProjectInputEnvelope = {
+    data: DesignCreateManyProjectInput | DesignCreateManyProjectInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutProjectsInput = {
     update: XOR<UserUpdateWithoutProjectsInput, UserUncheckedUpdateWithoutProjectsInput>
     create: XOR<UserCreateWithoutProjectsInput, UserUncheckedCreateWithoutProjectsInput>
@@ -5683,10 +7343,111 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DesignUpsertWithWhereUniqueWithoutProjectInput = {
+    where: DesignWhereUniqueInput
+    update: XOR<DesignUpdateWithoutProjectInput, DesignUncheckedUpdateWithoutProjectInput>
+    create: XOR<DesignCreateWithoutProjectInput, DesignUncheckedCreateWithoutProjectInput>
+  }
+
+  export type DesignUpdateWithWhereUniqueWithoutProjectInput = {
+    where: DesignWhereUniqueInput
+    data: XOR<DesignUpdateWithoutProjectInput, DesignUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type DesignUpdateManyWithWhereWithoutProjectInput = {
+    where: DesignScalarWhereInput
+    data: XOR<DesignUpdateManyMutationInput, DesignUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type DesignScalarWhereInput = {
+    AND?: DesignScalarWhereInput | DesignScalarWhereInput[]
+    OR?: DesignScalarWhereInput[]
+    NOT?: DesignScalarWhereInput | DesignScalarWhereInput[]
+    id?: StringFilter<"Design"> | string
+    projectId?: StringFilter<"Design"> | string
+    componentJson?: JsonFilter<"Design">
+    imageUrl?: StringNullableFilter<"Design"> | string | null
+    isConfirmed?: BoolFilter<"Design"> | boolean
+    createdAt?: DateTimeFilter<"Design"> | Date | string
+  }
+
+  export type ProjectCreateWithoutDesignsInput = {
+    id?: string
+    clientName?: string | null
+    furnitureType?: string | null
+    material?: string | null
+    roomWidth?: number | null
+    roomHeight?: number | null
+    roomDepth?: number | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    owner: UserCreateNestedOneWithoutProjectsInput
+  }
+
+  export type ProjectUncheckedCreateWithoutDesignsInput = {
+    id?: string
+    ownerId: string
+    clientName?: string | null
+    furnitureType?: string | null
+    material?: string | null
+    roomWidth?: number | null
+    roomHeight?: number | null
+    roomDepth?: number | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProjectCreateOrConnectWithoutDesignsInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutDesignsInput, ProjectUncheckedCreateWithoutDesignsInput>
+  }
+
+  export type ProjectUpsertWithoutDesignsInput = {
+    update: XOR<ProjectUpdateWithoutDesignsInput, ProjectUncheckedUpdateWithoutDesignsInput>
+    create: XOR<ProjectCreateWithoutDesignsInput, ProjectUncheckedCreateWithoutDesignsInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutDesignsInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutDesignsInput, ProjectUncheckedUpdateWithoutDesignsInput>
+  }
+
+  export type ProjectUpdateWithoutDesignsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
+    roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutDesignsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
+    roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProjectCreateManyOwnerInput = {
     id?: string
     clientName?: string | null
     furnitureType?: string | null
+    material?: string | null
     roomWidth?: number | null
     roomHeight?: number | null
     roomDepth?: number | null
@@ -5699,18 +7460,35 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
     roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    designs?: DesignUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutOwnerInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
+    roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    designs?: DesignUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateManyWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
     roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -5719,16 +7497,36 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ProjectUncheckedUpdateManyWithoutOwnerInput = {
+  export type DesignCreateManyProjectInput = {
+    id?: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DesignUpdateWithoutProjectInput = {
     id?: StringFieldUpdateOperationsInput | string
-    clientName?: NullableStringFieldUpdateOperationsInput | string | null
-    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
-    roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
-    roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
-    roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
-    status?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DesignUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DesignUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

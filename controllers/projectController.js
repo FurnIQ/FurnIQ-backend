@@ -15,6 +15,19 @@ const createProject = async (req, res) => {
         if (!furnitureType || !material) {
       return res.status(400).json({ message: 'furnitureType and material are required' });
     }
+    const matchedFurnitureType = await prisma.furnitureType.findUnique({
+      where: { name: furnitureType },
+    });
+
+    if (!matchedFurnitureType) {
+      return res.status(400).json({ message: `"${furnitureType}" is not a valid furniture type` });
+    }
+
+    if (!matchedFurnitureType.validMaterials.includes(material)) {
+      return res.status(400).json({
+        message: `"${material}" is not a valid material for "${furnitureType}"`,
+      });
+    }
         const newProject = await prisma.project.create({
             data: {
                 ownerId: req.userId,
@@ -52,29 +65,63 @@ const getProjectById = async (req, res) => {
 }
 
 const updateProject = async (req, res) => {
-    try {
-        const { id } = req.params;
+  try {
+    const { id } = req.params;
 
-        const project = await prisma.project.findUnique({ where: { id } });
+    const project = await prisma.project.findUnique({ where: { id } });
 
-        if (!project || project.ownerId !== req.userId) {
-            return res.status(404).json({ message: 'Project not found' });
-        }
-
-        const { clientName, furnitureType,material , roomWidth, roomHeight, roomDepth } = req.body;
-
-        const updatedProject = await prisma.project.update({
-            where: { id },
-            data: { clientName, furnitureType, material, roomWidth, roomHeight, roomDepth },
-        });
-
-        return res.status(200).json({ project: updatedProject });
-
-    } catch (error) {
-        console.error(error);
-        return res.status(500).json({ message: 'Something went wrong' });
+    if (!project) {
+      return res.status(404).json({ message: 'Project not found' });
     }
-}
 
+    if (project.ownerId !== req.userId) {
+      return res.status(404).json({ message: 'Project not found' });
+    }
+
+    const { clientName, furnitureType, material, roomWidth, roomHeight, roomDepth } = req.body;
+
+    // Only run furnitureType/material validation if the request is actually
+    // trying to change one of them — no point checking fields that weren't sent
+    if (furnitureType) {
+      const matchedFurnitureType = await prisma.furnitureType.findUnique({
+        where: { name: furnitureType },
+      });
+
+      if (!matchedFurnitureType) {
+        return res.status(400).json({ message: `"${furnitureType}" is not a valid furniture type` });
+      }
+
+      // If material is also being updated, check it against the NEW furnitureType
+      // If material is NOT being updated, check it against the EXISTING furnitureType on the project
+      const materialToCheck = material || project.material;
+      if (materialToCheck && !matchedFurnitureType.validMaterials.includes(materialToCheck)) {
+        return res.status(400).json({
+          message: `"${materialToCheck}" is not a valid material for "${furnitureType}"`,
+        });
+      }
+    } else if (material) {
+      // furnitureType isn't changing, but material is — validate against the EXISTING furnitureType
+      const existingFurnitureType = await prisma.furnitureType.findUnique({
+        where: { name: project.furnitureType },
+      });
+
+      if (existingFurnitureType && !existingFurnitureType.validMaterials.includes(material)) {
+        return res.status(400).json({
+          message: `"${material}" is not a valid material for "${project.furnitureType}"`,
+        });
+      }
+    }
+
+    const updatedProject = await prisma.project.update({
+      where: { id },
+      data: { clientName, furnitureType, material, roomWidth, roomHeight, roomDepth },
+    });
+
+    return res.status(200).json(updatedProject);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Failed to update project' });
+  }
+};
 
 module.exports = {getMyProjects, createProject, getProjectById,updateProject}

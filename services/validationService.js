@@ -90,9 +90,126 @@ const checkComponentSum = (json) => {
   return { valid: true };
 };
 
+// Check 5: every component.material must exist in furnitureType.validMaterials
+const checkMaterialWhitelist = (json, furnitureType) => {
+  for (const component of json.components) {
+    if (!furnitureType.validMaterials.includes(component.material)) {
+      return {
+        valid: false,
+        failedCheck: `checkMaterialWhitelist: "${component.name}" uses invalid material "${component.material}"`,
+      };
+    }
+  }
+  return { valid: true };
+};
+
+// Check 6: positionX/Y/Z must place components within the room
+const checkPositionBounds = (json, roomDimensions) => {
+  const { roomWidth, roomHeight, roomDepth } = roomDimensions;
+
+  for (const component of json.components) {
+    const rightEdge = component.positionX + component.width;
+    const topEdge = component.positionY + component.height;
+    const frontEdge = component.positionZ + component.depth;
+
+    if (component.positionX < 0 || rightEdge > roomWidth) {
+      return { valid: false, failedCheck: `checkPositionBounds: "${component.name}" exceeds room width bounds` };
+    }
+    if (component.positionY < 0 || topEdge > roomHeight) {
+      return { valid: false, failedCheck: `checkPositionBounds: "${component.name}" exceeds room height bounds` };
+    }
+    if (component.positionZ < 0 || frontEdge > roomDepth) {
+      return { valid: false, failedCheck: `checkPositionBounds: "${component.name}" exceeds room depth bounds` };
+    }
+  }
+
+  return { valid: true };
+};
+
+// Check 7: rotationY must be exactly 0, 90, -90, or 180
+const checkRotationValues = (json) => {
+  const validRotations = [0, 90, -90, 180];
+
+  for (const component of json.components) {
+    if (!validRotations.includes(component.rotationY)) {
+      return {
+        valid: false,
+        failedCheck: `checkRotationValues: "${component.name}" has invalid rotationY "${component.rotationY}"`,
+      };
+    }
+  }
+
+  return { valid: true };
+};
+
+// Check 8: componentType must be one of the 8 valid values
+const VALID_COMPONENT_TYPES = [
+  'carcass', 'shelf', 'panel', 'door',
+  'drawer', 'top_panel', 'bottom_panel', 'divider',
+];
+
+const checkComponentTypeWhitelist = (json) => {
+  for (const component of json.components) {
+    if (!VALID_COMPONENT_TYPES.includes(component.componentType)) {
+      return {
+        valid: false,
+        failedCheck: `checkComponentTypeWhitelist: "${component.name}" has invalid componentType "${component.componentType}"`,
+      };
+    }
+  }
+
+  return { valid: true };
+};
+
+// Check 9: dimensions within furnitureType's min/max ranges
+const checkRealisticRange = (json, furnitureType) => {
+  const { minWidth, maxWidth, minHeight, maxHeight, minDepth, maxDepth } = furnitureType;
+
+  if (json.totalWidth < minWidth || json.totalWidth > maxWidth) {
+    return { valid: false, failedCheck: 'checkRealisticRange: totalWidth outside realistic range' };
+  }
+  if (json.totalHeight < minHeight || json.totalHeight > maxHeight) {
+    return { valid: false, failedCheck: 'checkRealisticRange: totalHeight outside realistic range' };
+  }
+  if (json.totalDepth < minDepth || json.totalDepth > maxDepth) {
+    return { valid: false, failedCheck: 'checkRealisticRange: totalDepth outside realistic range' };
+  }
+
+  return { valid: true };
+};
+
+const runAllChecks = (json, roomDimensions, furnitureType) => {
+  const checks = [
+    () => checkJsonStructure(json),
+    () => checkPositiveValues(json),
+    () => checkDimensionFit(json, roomDimensions),
+    () => checkComponentSum(json),
+    () => checkMaterialWhitelist(json, furnitureType),
+    () => checkPositionBounds(json, roomDimensions),
+    () => checkRotationValues(json),
+    () => checkComponentTypeWhitelist(json),
+    () => checkRealisticRange(json, furnitureType),
+  ];
+
+  for (const check of checks) {
+    const result = check();
+    if (!result.valid) {
+      return result; // stop at first failure, return which one failed
+    }
+  }
+
+  return { valid: true };
+};
+
 module.exports = {
   checkJsonStructure,
   checkPositiveValues,
   checkDimensionFit,
   checkComponentSum,
+  checkMaterialWhitelist,
+  checkPositionBounds,
+  checkRotationValues,
+  checkComponentTypeWhitelist,
+  checkRealisticRange,
+  runAllChecks,
 };
