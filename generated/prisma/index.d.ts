@@ -4645,6 +4645,7 @@ export namespace Prisma {
     id: string | null
     projectId: string | null
     imageUrl: string | null
+    furnitureType: string | null
     isConfirmed: boolean | null
     createdAt: Date | null
   }
@@ -4653,6 +4654,7 @@ export namespace Prisma {
     id: string | null
     projectId: string | null
     imageUrl: string | null
+    furnitureType: string | null
     isConfirmed: boolean | null
     createdAt: Date | null
   }
@@ -4662,6 +4664,7 @@ export namespace Prisma {
     projectId: number
     componentJson: number
     imageUrl: number
+    furnitureType: number
     isConfirmed: number
     createdAt: number
     _all: number
@@ -4672,6 +4675,7 @@ export namespace Prisma {
     id?: true
     projectId?: true
     imageUrl?: true
+    furnitureType?: true
     isConfirmed?: true
     createdAt?: true
   }
@@ -4680,6 +4684,7 @@ export namespace Prisma {
     id?: true
     projectId?: true
     imageUrl?: true
+    furnitureType?: true
     isConfirmed?: true
     createdAt?: true
   }
@@ -4689,6 +4694,7 @@ export namespace Prisma {
     projectId?: true
     componentJson?: true
     imageUrl?: true
+    furnitureType?: true
     isConfirmed?: true
     createdAt?: true
     _all?: true
@@ -4771,6 +4777,7 @@ export namespace Prisma {
     projectId: string
     componentJson: JsonValue
     imageUrl: string | null
+    furnitureType: string | null
     isConfirmed: boolean
     createdAt: Date
     _count: DesignCountAggregateOutputType | null
@@ -4797,6 +4804,7 @@ export namespace Prisma {
     projectId?: boolean
     componentJson?: boolean
     imageUrl?: boolean
+    furnitureType?: boolean
     isConfirmed?: boolean
     createdAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -4807,6 +4815,7 @@ export namespace Prisma {
     projectId?: boolean
     componentJson?: boolean
     imageUrl?: boolean
+    furnitureType?: boolean
     isConfirmed?: boolean
     createdAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -4817,6 +4826,7 @@ export namespace Prisma {
     projectId?: boolean
     componentJson?: boolean
     imageUrl?: boolean
+    furnitureType?: boolean
     isConfirmed?: boolean
     createdAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -4827,11 +4837,12 @@ export namespace Prisma {
     projectId?: boolean
     componentJson?: boolean
     imageUrl?: boolean
+    furnitureType?: boolean
     isConfirmed?: boolean
     createdAt?: boolean
   }
 
-  export type DesignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "componentJson" | "imageUrl" | "isConfirmed" | "createdAt", ExtArgs["result"]["design"]>
+  export type DesignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "componentJson" | "imageUrl" | "furnitureType" | "isConfirmed" | "createdAt", ExtArgs["result"]["design"]>
   export type DesignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }
@@ -4852,6 +4863,7 @@ export namespace Prisma {
       projectId: string
       componentJson: Prisma.JsonValue
       imageUrl: string | null
+      furnitureType: string | null
       isConfirmed: boolean
       createdAt: Date
     }, ExtArgs["result"]["design"]>
@@ -5282,6 +5294,7 @@ export namespace Prisma {
     readonly projectId: FieldRef<"Design", 'String'>
     readonly componentJson: FieldRef<"Design", 'Json'>
     readonly imageUrl: FieldRef<"Design", 'String'>
+    readonly furnitureType: FieldRef<"Design", 'String'>
     readonly isConfirmed: FieldRef<"Design", 'Boolean'>
     readonly createdAt: FieldRef<"Design", 'DateTime'>
   }
@@ -5766,6 +5779,7 @@ export namespace Prisma {
     projectId: 'projectId',
     componentJson: 'componentJson',
     imageUrl: 'imageUrl',
+    furnitureType: 'furnitureType',
     isConfirmed: 'isConfirmed',
     createdAt: 'createdAt'
   };
@@ -6130,6 +6144,7 @@ export namespace Prisma {
     projectId?: StringFilter<"Design"> | string
     componentJson?: JsonFilter<"Design">
     imageUrl?: StringNullableFilter<"Design"> | string | null
+    furnitureType?: StringNullableFilter<"Design"> | string | null
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
@@ -6140,6 +6155,7 @@ export namespace Prisma {
     projectId?: SortOrder
     componentJson?: SortOrder
     imageUrl?: SortOrderInput | SortOrder
+    furnitureType?: SortOrderInput | SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
     project?: ProjectOrderByWithRelationInput
@@ -6153,6 +6169,7 @@ export namespace Prisma {
     projectId?: StringFilter<"Design"> | string
     componentJson?: JsonFilter<"Design">
     imageUrl?: StringNullableFilter<"Design"> | string | null
+    furnitureType?: StringNullableFilter<"Design"> | string | null
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
@@ -6163,6 +6180,7 @@ export namespace Prisma {
     projectId?: SortOrder
     componentJson?: SortOrder
     imageUrl?: SortOrderInput | SortOrder
+    furnitureType?: SortOrderInput | SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
     _count?: DesignCountOrderByAggregateInput
@@ -6178,6 +6196,7 @@ export namespace Prisma {
     projectId?: StringWithAggregatesFilter<"Design"> | string
     componentJson?: JsonWithAggregatesFilter<"Design">
     imageUrl?: StringNullableWithAggregatesFilter<"Design"> | string | null
+    furnitureType?: StringNullableWithAggregatesFilter<"Design"> | string | null
     isConfirmed?: BoolWithAggregatesFilter<"Design"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Design"> | Date | string
   }
@@ -6438,6 +6457,7 @@ export namespace Prisma {
     id?: string
     componentJson: JsonNullValueInput | InputJsonValue
     imageUrl?: string | null
+    furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
     project: ProjectCreateNestedOneWithoutDesignsInput
@@ -6448,6 +6468,7 @@ export namespace Prisma {
     projectId: string
     componentJson: JsonNullValueInput | InputJsonValue
     imageUrl?: string | null
+    furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
   }
@@ -6456,6 +6477,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     componentJson?: JsonNullValueInput | InputJsonValue
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
@@ -6466,6 +6488,7 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
     componentJson?: JsonNullValueInput | InputJsonValue
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6475,6 +6498,7 @@ export namespace Prisma {
     projectId: string
     componentJson: JsonNullValueInput | InputJsonValue
     imageUrl?: string | null
+    furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
   }
@@ -6483,6 +6507,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     componentJson?: JsonNullValueInput | InputJsonValue
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6492,6 +6517,7 @@ export namespace Prisma {
     projectId?: StringFieldUpdateOperationsInput | string
     componentJson?: JsonNullValueInput | InputJsonValue
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -6823,6 +6849,7 @@ export namespace Prisma {
     projectId?: SortOrder
     componentJson?: SortOrder
     imageUrl?: SortOrder
+    furnitureType?: SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
   }
@@ -6831,6 +6858,7 @@ export namespace Prisma {
     id?: SortOrder
     projectId?: SortOrder
     imageUrl?: SortOrder
+    furnitureType?: SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
   }
@@ -6839,6 +6867,7 @@ export namespace Prisma {
     id?: SortOrder
     projectId?: SortOrder
     imageUrl?: SortOrder
+    furnitureType?: SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
   }
@@ -7292,6 +7321,7 @@ export namespace Prisma {
     id?: string
     componentJson: JsonNullValueInput | InputJsonValue
     imageUrl?: string | null
+    furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
   }
@@ -7300,6 +7330,7 @@ export namespace Prisma {
     id?: string
     componentJson: JsonNullValueInput | InputJsonValue
     imageUrl?: string | null
+    furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
   }
@@ -7367,6 +7398,7 @@ export namespace Prisma {
     projectId?: StringFilter<"Design"> | string
     componentJson?: JsonFilter<"Design">
     imageUrl?: StringNullableFilter<"Design"> | string | null
+    furnitureType?: StringNullableFilter<"Design"> | string | null
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
   }
@@ -7501,6 +7533,7 @@ export namespace Prisma {
     id?: string
     componentJson: JsonNullValueInput | InputJsonValue
     imageUrl?: string | null
+    furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
   }
@@ -7509,6 +7542,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     componentJson?: JsonNullValueInput | InputJsonValue
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7517,6 +7551,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     componentJson?: JsonNullValueInput | InputJsonValue
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7525,6 +7560,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     componentJson?: JsonNullValueInput | InputJsonValue
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

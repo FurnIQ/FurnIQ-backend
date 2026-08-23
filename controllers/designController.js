@@ -83,6 +83,7 @@ const generateDesign = async (req, res) => {
     const design = await prisma.design.create({
       data: {
         projectId: id,
+         furnitureType: project.furnitureType,
         componentJson: validatedJson,
       },
     });

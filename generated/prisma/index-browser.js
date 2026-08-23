@@ -160,6 +160,7 @@ exports.Prisma.DesignScalarFieldEnum = {
   projectId: 'projectId',
   componentJson: 'componentJson',
   imageUrl: 'imageUrl',
+  furnitureType: 'furnitureType',
   isConfirmed: 'isConfirmed',
   createdAt: 'createdAt'
 };
