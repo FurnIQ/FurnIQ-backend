@@ -8,24 +8,24 @@ const pluralize = (word, count) => {
 };
 
 const MATERIAL_TONES = {
-  Mahogany: ['deep rich mahogany brown', 'warm walnut-toned', 'espresso-dark wood finish'],
-  MDF: ['matte charcoal grey', 'soft sage green lacquer', 'warm terracotta finish'],
-  Plywood: ['natural light oak tone', 'Scandinavian blonde wood finish', 'honey-toned wood grain'],
-  Melamine: ['glossy white finish', 'deep navy blue lacquer', 'soft blush pink finish'],
-  Glass: ['smoked tempered glass', 'crystal-clear glass with brushed steel frame', 'frosted glass with matte black accents'],
-  Formica: ['bold black gloss finish', 'warm cream laminate', 'deep forest green finish'],
+  Mahogany: ['deep espresso-brown lacquer with visible wood grain', 'rich walnut-toned matte finish', 'dark chocolate wood veneer with a soft sheen'],
+  MDF: ['glossy off-white lacquer paired with a dark charcoal trim', 'matte taupe finish with black contrast accents', 'soft warm beige lacquer with bronze detailing'],
+  Plywood: ['natural light oak veneer with a satin finish', 'Scandinavian blonde wood tone with visible grain', 'honey-toned wood finish with a subtle sheen'],
+  Melamine: ['high-gloss white lacquer with gold trim accents', 'matte graphite finish with brushed metal handles', 'soft ivory lacquer with warm brass hardware'],
+  Glass: ['smoked tempered glass paired with a rich walnut frame', 'crystal-clear glass top with a brushed steel and wood base', 'frosted glass panel framed in matte black metal'],
+  Formica: ['deep bronze-toned laminate with a glossy finish', 'warm cream laminate with a dark wood base', 'matte black laminate with brass trim'],
 };
 
 const ROOM_STYLING = [
-  'a cozy reading nook with a plush accent chair, a warm throw blanket, and a small potted fern beside it',
-  'a stylish living room corner with a woven area rug, a stack of coffee table books, and a trailing pothos plant',
-  'an elegant bedroom setting with soft linen curtains, a folded throw blanket, and a scented candle on top',
-  'a chic home office corner with a small desk lamp, a neatly arranged stack of books, and a framed art print on the wall behind it',
-  'a warm dining area with a vase of fresh flowers nearby, woven wall art, and a patterned area rug underfoot',
+  'a luxurious walk-in closet with polished marble flooring, warm gold LED strip lighting tracing the ceiling edges, and soft ambient downlights',
+  'an elegant modern bedroom with a backlit full-length mirror, plush stools upholstered in soft grey fabric, and warm recessed ceiling lighting',
+  'a sophisticated living room with a large area rug, a low-profile beige sofa with tufted cushions, and a potted trailing plant in the corner',
+  'a refined entryway with a floating bench seat, designer shopping bags and handbags styled nearby, and a slatted wood accent wall lit from above',
+  'a chic family lounge with a large wall-mounted TV, floating display shelves holding curated decor pieces, and warm under-cabinet LED lighting',
 ];
 
 const pickTone = (material) => {
-  const options = MATERIAL_TONES[material] || ['a tasteful, on-trend finish'];
+  const options = MATERIAL_TONES[material] || ['a premium two-tone lacquer finish with metallic accent trim'];
   return options[Math.floor(Math.random() * options.length)];
 };
 
@@ -53,12 +53,21 @@ const buildDescription = (componentJson) => {
   const styledTone = pickTone(primaryMaterial);
   const roomStyling = pickRoomStyling();
 
-  return `A stunning, premium ${layoutName.toLowerCase()} finished in ${styledTone}, with ${featuresText}. ` +
+  return `A high-end, professionally manufactured ${layoutName.toLowerCase()}, custom-built with ${styledTone}, ` +
+    `featuring ${featuresText}. ` +
+    `Sleek, elongated bar-style handles in a matching or contrasting metallic tone (brushed gold, matte black, or chrome), ` +
+    `precisely aligned seams, and a flawless factory-grade finish with no visible imperfections. ` +
+    `Subtle integrated LED strip lighting along the edges or interior shelving, casting a warm, ` +
+    `inviting glow that highlights the craftsmanship and depth of the piece. ` +
     `Dimensions: approximately ${totalWidth}cm wide, ${totalHeight}cm tall, ${totalDepth}cm deep. ` +
-    `Styled within ${roomStyling}, set inside a luxurious, beautifully designed modern apartment. ` +
-    `Large windows let in dramatic golden-hour sunlight, casting deep, striking directional shadows across the floor for a bold, editorial look. ` +
-    `High-end interior design magazine cover photography, ultra-sharp detail, cinematic lighting, ` +
-    `luxury real estate showcase quality, absolutely eye-catching and impossible to ignore.`;
+    `Photographed inside ${roomStyling}, set within a luxurious, architecturally striking modern apartment interior. ` +
+    `Polished marble or high-gloss porcelain flooring reflecting soft ambient light. ` +
+    `Large windows or recessed ceiling lighting casting dramatic, directional shadows across the space for a bold, editorial mood. ` +
+    `Shot in the style of a premium furniture catalog or luxury interior design magazine cover — ` +
+    `crisp, ultra-sharp detail, rich color depth, cinematic yet naturalistic lighting, ` +
+    `flawless symmetry and proportion, high-end real estate showcase quality. ` +
+    `The overall composition should feel aspirational, expensive, and meticulously curated — ` +
+    `the kind of image that stops someone mid-scroll and makes them want this exact piece in their own home.`;
 };
 
 module.exports = { buildDescription };
