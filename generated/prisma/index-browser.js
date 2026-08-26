@@ -174,6 +174,13 @@ exports.Prisma.EditHistoryScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.MaterialBreakdownScalarFieldEnum = {
+  id: 'id',
+  designId: 'designId',
+  breakdown: 'breakdown',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -205,7 +212,8 @@ exports.Prisma.ModelName = {
   Project: 'Project',
   FurnitureType: 'FurnitureType',
   Design: 'Design',
-  EditHistory: 'EditHistory'
+  EditHistory: 'EditHistory',
+  MaterialBreakdown: 'MaterialBreakdown'
 };
 
 /**

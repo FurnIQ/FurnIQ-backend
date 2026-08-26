@@ -61,6 +61,7 @@ model Design {
   isConfirmed   Boolean  @default(false)
   createdAt     DateTime @default(now())
   editHistory   EditHistory[]
+   materialBreakdown MaterialBreakdown[]
 }
 
 model EditHistory {
@@ -71,4 +72,12 @@ model EditHistory {
   previousImageUrl       String?
   instruction            String
   createdAt              DateTime @default(now())
+}
+
+model MaterialBreakdown {
+  id         String   @id @default(uuid())
+  designId   String
+  design     Design   @relation(fields: [designId], references: [id])
+  breakdown  Json     // { material: { boardsNeeded, totalArea } }
+  createdAt  DateTime @default(now())
 }

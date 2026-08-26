@@ -38,6 +38,11 @@ export type Design = $Result.DefaultSelection<Prisma.$DesignPayload>
  * 
  */
 export type EditHistory = $Result.DefaultSelection<Prisma.$EditHistoryPayload>
+/**
+ * Model MaterialBreakdown
+ * 
+ */
+export type MaterialBreakdown = $Result.DefaultSelection<Prisma.$MaterialBreakdownPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -209,6 +214,16 @@ export class PrismaClient<
     * ```
     */
   get editHistory(): Prisma.EditHistoryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.materialBreakdown`: Exposes CRUD operations for the **MaterialBreakdown** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MaterialBreakdowns
+    * const materialBreakdowns = await prisma.materialBreakdown.findMany()
+    * ```
+    */
+  get materialBreakdown(): Prisma.MaterialBreakdownDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -660,7 +675,8 @@ export namespace Prisma {
     Project: 'Project',
     FurnitureType: 'FurnitureType',
     Design: 'Design',
-    EditHistory: 'EditHistory'
+    EditHistory: 'EditHistory',
+    MaterialBreakdown: 'MaterialBreakdown'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -676,7 +692,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "project" | "furnitureType" | "design" | "editHistory"
+      modelProps: "user" | "project" | "furnitureType" | "design" | "editHistory" | "materialBreakdown"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1050,6 +1066,80 @@ export namespace Prisma {
           }
         }
       }
+      MaterialBreakdown: {
+        payload: Prisma.$MaterialBreakdownPayload<ExtArgs>
+        fields: Prisma.MaterialBreakdownFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MaterialBreakdownFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MaterialBreakdownFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>
+          }
+          findFirst: {
+            args: Prisma.MaterialBreakdownFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MaterialBreakdownFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>
+          }
+          findMany: {
+            args: Prisma.MaterialBreakdownFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>[]
+          }
+          create: {
+            args: Prisma.MaterialBreakdownCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>
+          }
+          createMany: {
+            args: Prisma.MaterialBreakdownCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MaterialBreakdownCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>[]
+          }
+          delete: {
+            args: Prisma.MaterialBreakdownDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>
+          }
+          update: {
+            args: Prisma.MaterialBreakdownUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>
+          }
+          deleteMany: {
+            args: Prisma.MaterialBreakdownDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MaterialBreakdownUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MaterialBreakdownUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>[]
+          }
+          upsert: {
+            args: Prisma.MaterialBreakdownUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MaterialBreakdownPayload>
+          }
+          aggregate: {
+            args: Prisma.MaterialBreakdownAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMaterialBreakdown>
+          }
+          groupBy: {
+            args: Prisma.MaterialBreakdownGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MaterialBreakdownGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MaterialBreakdownCountArgs<ExtArgs>
+            result: $Utils.Optional<MaterialBreakdownCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1178,6 +1268,7 @@ export namespace Prisma {
     furnitureType?: FurnitureTypeOmit
     design?: DesignOmit
     editHistory?: EditHistoryOmit
+    materialBreakdown?: MaterialBreakdownOmit
   }
 
   /* Types for Logging */
@@ -1321,10 +1412,12 @@ export namespace Prisma {
 
   export type DesignCountOutputType = {
     editHistory: number
+    materialBreakdown: number
   }
 
   export type DesignCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     editHistory?: boolean | DesignCountOutputTypeCountEditHistoryArgs
+    materialBreakdown?: boolean | DesignCountOutputTypeCountMaterialBreakdownArgs
   }
 
   // Custom InputTypes
@@ -1343,6 +1436,13 @@ export namespace Prisma {
    */
   export type DesignCountOutputTypeCountEditHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EditHistoryWhereInput
+  }
+
+  /**
+   * DesignCountOutputType without action
+   */
+  export type DesignCountOutputTypeCountMaterialBreakdownArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MaterialBreakdownWhereInput
   }
 
 
@@ -4931,6 +5031,7 @@ export namespace Prisma {
     createdAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
     editHistory?: boolean | Design$editHistoryArgs<ExtArgs>
+    materialBreakdown?: boolean | Design$materialBreakdownArgs<ExtArgs>
     _count?: boolean | DesignCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["design"]>
 
@@ -4970,6 +5071,7 @@ export namespace Prisma {
   export type DesignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
     editHistory?: boolean | Design$editHistoryArgs<ExtArgs>
+    materialBreakdown?: boolean | Design$materialBreakdownArgs<ExtArgs>
     _count?: boolean | DesignCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DesignIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4984,6 +5086,7 @@ export namespace Prisma {
     objects: {
       project: Prisma.$ProjectPayload<ExtArgs>
       editHistory: Prisma.$EditHistoryPayload<ExtArgs>[]
+      materialBreakdown: Prisma.$MaterialBreakdownPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5389,6 +5492,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     editHistory<T extends Design$editHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Design$editHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    materialBreakdown<T extends Design$materialBreakdownArgs<ExtArgs> = {}>(args?: Subset<T, Design$materialBreakdownArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5847,6 +5951,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EditHistoryScalarFieldEnum | EditHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * Design.materialBreakdown
+   */
+  export type Design$materialBreakdownArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    where?: MaterialBreakdownWhereInput
+    orderBy?: MaterialBreakdownOrderByWithRelationInput | MaterialBreakdownOrderByWithRelationInput[]
+    cursor?: MaterialBreakdownWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MaterialBreakdownScalarFieldEnum | MaterialBreakdownScalarFieldEnum[]
   }
 
   /**
@@ -6941,6 +7069,1052 @@ export namespace Prisma {
 
 
   /**
+   * Model MaterialBreakdown
+   */
+
+  export type AggregateMaterialBreakdown = {
+    _count: MaterialBreakdownCountAggregateOutputType | null
+    _min: MaterialBreakdownMinAggregateOutputType | null
+    _max: MaterialBreakdownMaxAggregateOutputType | null
+  }
+
+  export type MaterialBreakdownMinAggregateOutputType = {
+    id: string | null
+    designId: string | null
+    createdAt: Date | null
+  }
+
+  export type MaterialBreakdownMaxAggregateOutputType = {
+    id: string | null
+    designId: string | null
+    createdAt: Date | null
+  }
+
+  export type MaterialBreakdownCountAggregateOutputType = {
+    id: number
+    designId: number
+    breakdown: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MaterialBreakdownMinAggregateInputType = {
+    id?: true
+    designId?: true
+    createdAt?: true
+  }
+
+  export type MaterialBreakdownMaxAggregateInputType = {
+    id?: true
+    designId?: true
+    createdAt?: true
+  }
+
+  export type MaterialBreakdownCountAggregateInputType = {
+    id?: true
+    designId?: true
+    breakdown?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MaterialBreakdownAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MaterialBreakdown to aggregate.
+     */
+    where?: MaterialBreakdownWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MaterialBreakdowns to fetch.
+     */
+    orderBy?: MaterialBreakdownOrderByWithRelationInput | MaterialBreakdownOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MaterialBreakdownWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MaterialBreakdowns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MaterialBreakdowns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MaterialBreakdowns
+    **/
+    _count?: true | MaterialBreakdownCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MaterialBreakdownMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MaterialBreakdownMaxAggregateInputType
+  }
+
+  export type GetMaterialBreakdownAggregateType<T extends MaterialBreakdownAggregateArgs> = {
+        [P in keyof T & keyof AggregateMaterialBreakdown]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMaterialBreakdown[P]>
+      : GetScalarType<T[P], AggregateMaterialBreakdown[P]>
+  }
+
+
+
+
+  export type MaterialBreakdownGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MaterialBreakdownWhereInput
+    orderBy?: MaterialBreakdownOrderByWithAggregationInput | MaterialBreakdownOrderByWithAggregationInput[]
+    by: MaterialBreakdownScalarFieldEnum[] | MaterialBreakdownScalarFieldEnum
+    having?: MaterialBreakdownScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MaterialBreakdownCountAggregateInputType | true
+    _min?: MaterialBreakdownMinAggregateInputType
+    _max?: MaterialBreakdownMaxAggregateInputType
+  }
+
+  export type MaterialBreakdownGroupByOutputType = {
+    id: string
+    designId: string
+    breakdown: JsonValue
+    createdAt: Date
+    _count: MaterialBreakdownCountAggregateOutputType | null
+    _min: MaterialBreakdownMinAggregateOutputType | null
+    _max: MaterialBreakdownMaxAggregateOutputType | null
+  }
+
+  type GetMaterialBreakdownGroupByPayload<T extends MaterialBreakdownGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MaterialBreakdownGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MaterialBreakdownGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MaterialBreakdownGroupByOutputType[P]>
+            : GetScalarType<T[P], MaterialBreakdownGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MaterialBreakdownSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    designId?: boolean
+    breakdown?: boolean
+    createdAt?: boolean
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["materialBreakdown"]>
+
+  export type MaterialBreakdownSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    designId?: boolean
+    breakdown?: boolean
+    createdAt?: boolean
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["materialBreakdown"]>
+
+  export type MaterialBreakdownSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    designId?: boolean
+    breakdown?: boolean
+    createdAt?: boolean
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["materialBreakdown"]>
+
+  export type MaterialBreakdownSelectScalar = {
+    id?: boolean
+    designId?: boolean
+    breakdown?: boolean
+    createdAt?: boolean
+  }
+
+  export type MaterialBreakdownOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "designId" | "breakdown" | "createdAt", ExtArgs["result"]["materialBreakdown"]>
+  export type MaterialBreakdownInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }
+  export type MaterialBreakdownIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }
+  export type MaterialBreakdownIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }
+
+  export type $MaterialBreakdownPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MaterialBreakdown"
+    objects: {
+      design: Prisma.$DesignPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      designId: string
+      breakdown: Prisma.JsonValue
+      createdAt: Date
+    }, ExtArgs["result"]["materialBreakdown"]>
+    composites: {}
+  }
+
+  type MaterialBreakdownGetPayload<S extends boolean | null | undefined | MaterialBreakdownDefaultArgs> = $Result.GetResult<Prisma.$MaterialBreakdownPayload, S>
+
+  type MaterialBreakdownCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MaterialBreakdownFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MaterialBreakdownCountAggregateInputType | true
+    }
+
+  export interface MaterialBreakdownDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MaterialBreakdown'], meta: { name: 'MaterialBreakdown' } }
+    /**
+     * Find zero or one MaterialBreakdown that matches the filter.
+     * @param {MaterialBreakdownFindUniqueArgs} args - Arguments to find a MaterialBreakdown
+     * @example
+     * // Get one MaterialBreakdown
+     * const materialBreakdown = await prisma.materialBreakdown.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MaterialBreakdownFindUniqueArgs>(args: SelectSubset<T, MaterialBreakdownFindUniqueArgs<ExtArgs>>): Prisma__MaterialBreakdownClient<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MaterialBreakdown that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MaterialBreakdownFindUniqueOrThrowArgs} args - Arguments to find a MaterialBreakdown
+     * @example
+     * // Get one MaterialBreakdown
+     * const materialBreakdown = await prisma.materialBreakdown.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MaterialBreakdownFindUniqueOrThrowArgs>(args: SelectSubset<T, MaterialBreakdownFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MaterialBreakdownClient<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MaterialBreakdown that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MaterialBreakdownFindFirstArgs} args - Arguments to find a MaterialBreakdown
+     * @example
+     * // Get one MaterialBreakdown
+     * const materialBreakdown = await prisma.materialBreakdown.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MaterialBreakdownFindFirstArgs>(args?: SelectSubset<T, MaterialBreakdownFindFirstArgs<ExtArgs>>): Prisma__MaterialBreakdownClient<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MaterialBreakdown that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MaterialBreakdownFindFirstOrThrowArgs} args - Arguments to find a MaterialBreakdown
+     * @example
+     * // Get one MaterialBreakdown
+     * const materialBreakdown = await prisma.materialBreakdown.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MaterialBreakdownFindFirstOrThrowArgs>(args?: SelectSubset<T, MaterialBreakdownFindFirstOrThrowArgs<ExtArgs>>): Prisma__MaterialBreakdownClient<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MaterialBreakdowns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MaterialBreakdownFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MaterialBreakdowns
+     * const materialBreakdowns = await prisma.materialBreakdown.findMany()
+     * 
+     * // Get first 10 MaterialBreakdowns
+     * const materialBreakdowns = await prisma.materialBreakdown.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const materialBreakdownWithIdOnly = await prisma.materialBreakdown.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MaterialBreakdownFindManyArgs>(args?: SelectSubset<T, MaterialBreakdownFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MaterialBreakdown.
+     * @param {MaterialBreakdownCreateArgs} args - Arguments to create a MaterialBreakdown.
+     * @example
+     * // Create one MaterialBreakdown
+     * const MaterialBreakdown = await prisma.materialBreakdown.create({
+     *   data: {
+     *     // ... data to create a MaterialBreakdown
+     *   }
+     * })
+     * 
+     */
+    create<T extends MaterialBreakdownCreateArgs>(args: SelectSubset<T, MaterialBreakdownCreateArgs<ExtArgs>>): Prisma__MaterialBreakdownClient<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MaterialBreakdowns.
+     * @param {MaterialBreakdownCreateManyArgs} args - Arguments to create many MaterialBreakdowns.
+     * @example
+     * // Create many MaterialBreakdowns
+     * const materialBreakdown = await prisma.materialBreakdown.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MaterialBreakdownCreateManyArgs>(args?: SelectSubset<T, MaterialBreakdownCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MaterialBreakdowns and returns the data saved in the database.
+     * @param {MaterialBreakdownCreateManyAndReturnArgs} args - Arguments to create many MaterialBreakdowns.
+     * @example
+     * // Create many MaterialBreakdowns
+     * const materialBreakdown = await prisma.materialBreakdown.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MaterialBreakdowns and only return the `id`
+     * const materialBreakdownWithIdOnly = await prisma.materialBreakdown.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MaterialBreakdownCreateManyAndReturnArgs>(args?: SelectSubset<T, MaterialBreakdownCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MaterialBreakdown.
+     * @param {MaterialBreakdownDeleteArgs} args - Arguments to delete one MaterialBreakdown.
+     * @example
+     * // Delete one MaterialBreakdown
+     * const MaterialBreakdown = await prisma.materialBreakdown.delete({
+     *   where: {
+     *     // ... filter to delete one MaterialBreakdown
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MaterialBreakdownDeleteArgs>(args: SelectSubset<T, MaterialBreakdownDeleteArgs<ExtArgs>>): Prisma__MaterialBreakdownClient<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MaterialBreakdown.
+     * @param {MaterialBreakdownUpdateArgs} args - Arguments to update one MaterialBreakdown.
+     * @example
+     * // Update one MaterialBreakdown
+     * const materialBreakdown = await prisma.materialBreakdown.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MaterialBreakdownUpdateArgs>(args: SelectSubset<T, MaterialBreakdownUpdateArgs<ExtArgs>>): Prisma__MaterialBreakdownClient<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MaterialBreakdowns.
+     * @param {MaterialBreakdownDeleteManyArgs} args - Arguments to filter MaterialBreakdowns to delete.
+     * @example
+     * // Delete a few MaterialBreakdowns
+     * const { count } = await prisma.materialBreakdown.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MaterialBreakdownDeleteManyArgs>(args?: SelectSubset<T, MaterialBreakdownDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MaterialBreakdowns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MaterialBreakdownUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MaterialBreakdowns
+     * const materialBreakdown = await prisma.materialBreakdown.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MaterialBreakdownUpdateManyArgs>(args: SelectSubset<T, MaterialBreakdownUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MaterialBreakdowns and returns the data updated in the database.
+     * @param {MaterialBreakdownUpdateManyAndReturnArgs} args - Arguments to update many MaterialBreakdowns.
+     * @example
+     * // Update many MaterialBreakdowns
+     * const materialBreakdown = await prisma.materialBreakdown.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MaterialBreakdowns and only return the `id`
+     * const materialBreakdownWithIdOnly = await prisma.materialBreakdown.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MaterialBreakdownUpdateManyAndReturnArgs>(args: SelectSubset<T, MaterialBreakdownUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MaterialBreakdown.
+     * @param {MaterialBreakdownUpsertArgs} args - Arguments to update or create a MaterialBreakdown.
+     * @example
+     * // Update or create a MaterialBreakdown
+     * const materialBreakdown = await prisma.materialBreakdown.upsert({
+     *   create: {
+     *     // ... data to create a MaterialBreakdown
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MaterialBreakdown we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MaterialBreakdownUpsertArgs>(args: SelectSubset<T, MaterialBreakdownUpsertArgs<ExtArgs>>): Prisma__MaterialBreakdownClient<$Result.GetResult<Prisma.$MaterialBreakdownPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MaterialBreakdowns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MaterialBreakdownCountArgs} args - Arguments to filter MaterialBreakdowns to count.
+     * @example
+     * // Count the number of MaterialBreakdowns
+     * const count = await prisma.materialBreakdown.count({
+     *   where: {
+     *     // ... the filter for the MaterialBreakdowns we want to count
+     *   }
+     * })
+    **/
+    count<T extends MaterialBreakdownCountArgs>(
+      args?: Subset<T, MaterialBreakdownCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MaterialBreakdownCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MaterialBreakdown.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MaterialBreakdownAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MaterialBreakdownAggregateArgs>(args: Subset<T, MaterialBreakdownAggregateArgs>): Prisma.PrismaPromise<GetMaterialBreakdownAggregateType<T>>
+
+    /**
+     * Group by MaterialBreakdown.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MaterialBreakdownGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MaterialBreakdownGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MaterialBreakdownGroupByArgs['orderBy'] }
+        : { orderBy?: MaterialBreakdownGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MaterialBreakdownGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMaterialBreakdownGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MaterialBreakdown model
+   */
+  readonly fields: MaterialBreakdownFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MaterialBreakdown.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MaterialBreakdownClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    design<T extends DesignDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DesignDefaultArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MaterialBreakdown model
+   */
+  interface MaterialBreakdownFieldRefs {
+    readonly id: FieldRef<"MaterialBreakdown", 'String'>
+    readonly designId: FieldRef<"MaterialBreakdown", 'String'>
+    readonly breakdown: FieldRef<"MaterialBreakdown", 'Json'>
+    readonly createdAt: FieldRef<"MaterialBreakdown", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MaterialBreakdown findUnique
+   */
+  export type MaterialBreakdownFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * Filter, which MaterialBreakdown to fetch.
+     */
+    where: MaterialBreakdownWhereUniqueInput
+  }
+
+  /**
+   * MaterialBreakdown findUniqueOrThrow
+   */
+  export type MaterialBreakdownFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * Filter, which MaterialBreakdown to fetch.
+     */
+    where: MaterialBreakdownWhereUniqueInput
+  }
+
+  /**
+   * MaterialBreakdown findFirst
+   */
+  export type MaterialBreakdownFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * Filter, which MaterialBreakdown to fetch.
+     */
+    where?: MaterialBreakdownWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MaterialBreakdowns to fetch.
+     */
+    orderBy?: MaterialBreakdownOrderByWithRelationInput | MaterialBreakdownOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MaterialBreakdowns.
+     */
+    cursor?: MaterialBreakdownWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MaterialBreakdowns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MaterialBreakdowns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MaterialBreakdowns.
+     */
+    distinct?: MaterialBreakdownScalarFieldEnum | MaterialBreakdownScalarFieldEnum[]
+  }
+
+  /**
+   * MaterialBreakdown findFirstOrThrow
+   */
+  export type MaterialBreakdownFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * Filter, which MaterialBreakdown to fetch.
+     */
+    where?: MaterialBreakdownWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MaterialBreakdowns to fetch.
+     */
+    orderBy?: MaterialBreakdownOrderByWithRelationInput | MaterialBreakdownOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MaterialBreakdowns.
+     */
+    cursor?: MaterialBreakdownWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MaterialBreakdowns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MaterialBreakdowns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MaterialBreakdowns.
+     */
+    distinct?: MaterialBreakdownScalarFieldEnum | MaterialBreakdownScalarFieldEnum[]
+  }
+
+  /**
+   * MaterialBreakdown findMany
+   */
+  export type MaterialBreakdownFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * Filter, which MaterialBreakdowns to fetch.
+     */
+    where?: MaterialBreakdownWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MaterialBreakdowns to fetch.
+     */
+    orderBy?: MaterialBreakdownOrderByWithRelationInput | MaterialBreakdownOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MaterialBreakdowns.
+     */
+    cursor?: MaterialBreakdownWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MaterialBreakdowns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MaterialBreakdowns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MaterialBreakdowns.
+     */
+    distinct?: MaterialBreakdownScalarFieldEnum | MaterialBreakdownScalarFieldEnum[]
+  }
+
+  /**
+   * MaterialBreakdown create
+   */
+  export type MaterialBreakdownCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MaterialBreakdown.
+     */
+    data: XOR<MaterialBreakdownCreateInput, MaterialBreakdownUncheckedCreateInput>
+  }
+
+  /**
+   * MaterialBreakdown createMany
+   */
+  export type MaterialBreakdownCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MaterialBreakdowns.
+     */
+    data: MaterialBreakdownCreateManyInput | MaterialBreakdownCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MaterialBreakdown createManyAndReturn
+   */
+  export type MaterialBreakdownCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * The data used to create many MaterialBreakdowns.
+     */
+    data: MaterialBreakdownCreateManyInput | MaterialBreakdownCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MaterialBreakdown update
+   */
+  export type MaterialBreakdownUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MaterialBreakdown.
+     */
+    data: XOR<MaterialBreakdownUpdateInput, MaterialBreakdownUncheckedUpdateInput>
+    /**
+     * Choose, which MaterialBreakdown to update.
+     */
+    where: MaterialBreakdownWhereUniqueInput
+  }
+
+  /**
+   * MaterialBreakdown updateMany
+   */
+  export type MaterialBreakdownUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MaterialBreakdowns.
+     */
+    data: XOR<MaterialBreakdownUpdateManyMutationInput, MaterialBreakdownUncheckedUpdateManyInput>
+    /**
+     * Filter which MaterialBreakdowns to update
+     */
+    where?: MaterialBreakdownWhereInput
+    /**
+     * Limit how many MaterialBreakdowns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MaterialBreakdown updateManyAndReturn
+   */
+  export type MaterialBreakdownUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * The data used to update MaterialBreakdowns.
+     */
+    data: XOR<MaterialBreakdownUpdateManyMutationInput, MaterialBreakdownUncheckedUpdateManyInput>
+    /**
+     * Filter which MaterialBreakdowns to update
+     */
+    where?: MaterialBreakdownWhereInput
+    /**
+     * Limit how many MaterialBreakdowns to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MaterialBreakdown upsert
+   */
+  export type MaterialBreakdownUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MaterialBreakdown to update in case it exists.
+     */
+    where: MaterialBreakdownWhereUniqueInput
+    /**
+     * In case the MaterialBreakdown found by the `where` argument doesn't exist, create a new MaterialBreakdown with this data.
+     */
+    create: XOR<MaterialBreakdownCreateInput, MaterialBreakdownUncheckedCreateInput>
+    /**
+     * In case the MaterialBreakdown was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MaterialBreakdownUpdateInput, MaterialBreakdownUncheckedUpdateInput>
+  }
+
+  /**
+   * MaterialBreakdown delete
+   */
+  export type MaterialBreakdownDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+    /**
+     * Filter which MaterialBreakdown to delete.
+     */
+    where: MaterialBreakdownWhereUniqueInput
+  }
+
+  /**
+   * MaterialBreakdown deleteMany
+   */
+  export type MaterialBreakdownDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MaterialBreakdowns to delete
+     */
+    where?: MaterialBreakdownWhereInput
+    /**
+     * Limit how many MaterialBreakdowns to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MaterialBreakdown without action
+   */
+  export type MaterialBreakdownDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MaterialBreakdown
+     */
+    select?: MaterialBreakdownSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MaterialBreakdown
+     */
+    omit?: MaterialBreakdownOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MaterialBreakdownInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -7021,6 +8195,16 @@ export namespace Prisma {
   };
 
   export type EditHistoryScalarFieldEnum = (typeof EditHistoryScalarFieldEnum)[keyof typeof EditHistoryScalarFieldEnum]
+
+
+  export const MaterialBreakdownScalarFieldEnum: {
+    id: 'id',
+    designId: 'designId',
+    breakdown: 'breakdown',
+    createdAt: 'createdAt'
+  };
+
+  export type MaterialBreakdownScalarFieldEnum = (typeof MaterialBreakdownScalarFieldEnum)[keyof typeof MaterialBreakdownScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -7385,6 +8569,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Design"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     editHistory?: EditHistoryListRelationFilter
+    materialBreakdown?: MaterialBreakdownListRelationFilter
   }
 
   export type DesignOrderByWithRelationInput = {
@@ -7397,6 +8582,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     project?: ProjectOrderByWithRelationInput
     editHistory?: EditHistoryOrderByRelationAggregateInput
+    materialBreakdown?: MaterialBreakdownOrderByRelationAggregateInput
   }
 
   export type DesignWhereUniqueInput = Prisma.AtLeast<{
@@ -7412,6 +8598,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Design"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     editHistory?: EditHistoryListRelationFilter
+    materialBreakdown?: MaterialBreakdownListRelationFilter
   }, "id">
 
   export type DesignOrderByWithAggregationInput = {
@@ -7498,6 +8685,56 @@ export namespace Prisma {
     previousImageUrl?: StringNullableWithAggregatesFilter<"EditHistory"> | string | null
     instruction?: StringWithAggregatesFilter<"EditHistory"> | string
     createdAt?: DateTimeWithAggregatesFilter<"EditHistory"> | Date | string
+  }
+
+  export type MaterialBreakdownWhereInput = {
+    AND?: MaterialBreakdownWhereInput | MaterialBreakdownWhereInput[]
+    OR?: MaterialBreakdownWhereInput[]
+    NOT?: MaterialBreakdownWhereInput | MaterialBreakdownWhereInput[]
+    id?: StringFilter<"MaterialBreakdown"> | string
+    designId?: StringFilter<"MaterialBreakdown"> | string
+    breakdown?: JsonFilter<"MaterialBreakdown">
+    createdAt?: DateTimeFilter<"MaterialBreakdown"> | Date | string
+    design?: XOR<DesignScalarRelationFilter, DesignWhereInput>
+  }
+
+  export type MaterialBreakdownOrderByWithRelationInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    breakdown?: SortOrder
+    createdAt?: SortOrder
+    design?: DesignOrderByWithRelationInput
+  }
+
+  export type MaterialBreakdownWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MaterialBreakdownWhereInput | MaterialBreakdownWhereInput[]
+    OR?: MaterialBreakdownWhereInput[]
+    NOT?: MaterialBreakdownWhereInput | MaterialBreakdownWhereInput[]
+    designId?: StringFilter<"MaterialBreakdown"> | string
+    breakdown?: JsonFilter<"MaterialBreakdown">
+    createdAt?: DateTimeFilter<"MaterialBreakdown"> | Date | string
+    design?: XOR<DesignScalarRelationFilter, DesignWhereInput>
+  }, "id">
+
+  export type MaterialBreakdownOrderByWithAggregationInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    breakdown?: SortOrder
+    createdAt?: SortOrder
+    _count?: MaterialBreakdownCountOrderByAggregateInput
+    _max?: MaterialBreakdownMaxOrderByAggregateInput
+    _min?: MaterialBreakdownMinOrderByAggregateInput
+  }
+
+  export type MaterialBreakdownScalarWhereWithAggregatesInput = {
+    AND?: MaterialBreakdownScalarWhereWithAggregatesInput | MaterialBreakdownScalarWhereWithAggregatesInput[]
+    OR?: MaterialBreakdownScalarWhereWithAggregatesInput[]
+    NOT?: MaterialBreakdownScalarWhereWithAggregatesInput | MaterialBreakdownScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MaterialBreakdown"> | string
+    designId?: StringWithAggregatesFilter<"MaterialBreakdown"> | string
+    breakdown?: JsonWithAggregatesFilter<"MaterialBreakdown">
+    createdAt?: DateTimeWithAggregatesFilter<"MaterialBreakdown"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -7761,6 +8998,7 @@ export namespace Prisma {
     createdAt?: Date | string
     project: ProjectCreateNestedOneWithoutDesignsInput
     editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
+    materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
   }
 
   export type DesignUncheckedCreateInput = {
@@ -7772,6 +9010,7 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
+    materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
 
   export type DesignUpdateInput = {
@@ -7783,6 +9022,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
     editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
+    materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignUncheckedUpdateInput = {
@@ -7794,6 +9034,7 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
+    materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignCreateManyInput = {
@@ -7884,6 +9125,54 @@ export namespace Prisma {
     previousComponentJson?: JsonNullValueInput | InputJsonValue
     previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     instruction?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MaterialBreakdownCreateInput = {
+    id?: string
+    breakdown: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    design: DesignCreateNestedOneWithoutMaterialBreakdownInput
+  }
+
+  export type MaterialBreakdownUncheckedCreateInput = {
+    id?: string
+    designId: string
+    breakdown: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type MaterialBreakdownUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    breakdown?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    design?: DesignUpdateOneRequiredWithoutMaterialBreakdownNestedInput
+  }
+
+  export type MaterialBreakdownUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    designId?: StringFieldUpdateOperationsInput | string
+    breakdown?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MaterialBreakdownCreateManyInput = {
+    id?: string
+    designId: string
+    breakdown: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type MaterialBreakdownUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    breakdown?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MaterialBreakdownUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    designId?: StringFieldUpdateOperationsInput | string
+    breakdown?: JsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8215,7 +9504,17 @@ export namespace Prisma {
     none?: EditHistoryWhereInput
   }
 
+  export type MaterialBreakdownListRelationFilter = {
+    every?: MaterialBreakdownWhereInput
+    some?: MaterialBreakdownWhereInput
+    none?: MaterialBreakdownWhereInput
+  }
+
   export type EditHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MaterialBreakdownOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -8308,6 +9607,25 @@ export namespace Prisma {
     designId?: SortOrder
     previousImageUrl?: SortOrder
     instruction?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MaterialBreakdownCountOrderByAggregateInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    breakdown?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MaterialBreakdownMaxOrderByAggregateInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MaterialBreakdownMinOrderByAggregateInput = {
+    id?: SortOrder
+    designId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -8451,11 +9769,25 @@ export namespace Prisma {
     connect?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
   }
 
+  export type MaterialBreakdownCreateNestedManyWithoutDesignInput = {
+    create?: XOR<MaterialBreakdownCreateWithoutDesignInput, MaterialBreakdownUncheckedCreateWithoutDesignInput> | MaterialBreakdownCreateWithoutDesignInput[] | MaterialBreakdownUncheckedCreateWithoutDesignInput[]
+    connectOrCreate?: MaterialBreakdownCreateOrConnectWithoutDesignInput | MaterialBreakdownCreateOrConnectWithoutDesignInput[]
+    createMany?: MaterialBreakdownCreateManyDesignInputEnvelope
+    connect?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+  }
+
   export type EditHistoryUncheckedCreateNestedManyWithoutDesignInput = {
     create?: XOR<EditHistoryCreateWithoutDesignInput, EditHistoryUncheckedCreateWithoutDesignInput> | EditHistoryCreateWithoutDesignInput[] | EditHistoryUncheckedCreateWithoutDesignInput[]
     connectOrCreate?: EditHistoryCreateOrConnectWithoutDesignInput | EditHistoryCreateOrConnectWithoutDesignInput[]
     createMany?: EditHistoryCreateManyDesignInputEnvelope
     connect?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+  }
+
+  export type MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput = {
+    create?: XOR<MaterialBreakdownCreateWithoutDesignInput, MaterialBreakdownUncheckedCreateWithoutDesignInput> | MaterialBreakdownCreateWithoutDesignInput[] | MaterialBreakdownUncheckedCreateWithoutDesignInput[]
+    connectOrCreate?: MaterialBreakdownCreateOrConnectWithoutDesignInput | MaterialBreakdownCreateOrConnectWithoutDesignInput[]
+    createMany?: MaterialBreakdownCreateManyDesignInputEnvelope
+    connect?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -8484,6 +9816,20 @@ export namespace Prisma {
     deleteMany?: EditHistoryScalarWhereInput | EditHistoryScalarWhereInput[]
   }
 
+  export type MaterialBreakdownUpdateManyWithoutDesignNestedInput = {
+    create?: XOR<MaterialBreakdownCreateWithoutDesignInput, MaterialBreakdownUncheckedCreateWithoutDesignInput> | MaterialBreakdownCreateWithoutDesignInput[] | MaterialBreakdownUncheckedCreateWithoutDesignInput[]
+    connectOrCreate?: MaterialBreakdownCreateOrConnectWithoutDesignInput | MaterialBreakdownCreateOrConnectWithoutDesignInput[]
+    upsert?: MaterialBreakdownUpsertWithWhereUniqueWithoutDesignInput | MaterialBreakdownUpsertWithWhereUniqueWithoutDesignInput[]
+    createMany?: MaterialBreakdownCreateManyDesignInputEnvelope
+    set?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+    disconnect?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+    delete?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+    connect?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+    update?: MaterialBreakdownUpdateWithWhereUniqueWithoutDesignInput | MaterialBreakdownUpdateWithWhereUniqueWithoutDesignInput[]
+    updateMany?: MaterialBreakdownUpdateManyWithWhereWithoutDesignInput | MaterialBreakdownUpdateManyWithWhereWithoutDesignInput[]
+    deleteMany?: MaterialBreakdownScalarWhereInput | MaterialBreakdownScalarWhereInput[]
+  }
+
   export type EditHistoryUncheckedUpdateManyWithoutDesignNestedInput = {
     create?: XOR<EditHistoryCreateWithoutDesignInput, EditHistoryUncheckedCreateWithoutDesignInput> | EditHistoryCreateWithoutDesignInput[] | EditHistoryUncheckedCreateWithoutDesignInput[]
     connectOrCreate?: EditHistoryCreateOrConnectWithoutDesignInput | EditHistoryCreateOrConnectWithoutDesignInput[]
@@ -8498,6 +9844,20 @@ export namespace Prisma {
     deleteMany?: EditHistoryScalarWhereInput | EditHistoryScalarWhereInput[]
   }
 
+  export type MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput = {
+    create?: XOR<MaterialBreakdownCreateWithoutDesignInput, MaterialBreakdownUncheckedCreateWithoutDesignInput> | MaterialBreakdownCreateWithoutDesignInput[] | MaterialBreakdownUncheckedCreateWithoutDesignInput[]
+    connectOrCreate?: MaterialBreakdownCreateOrConnectWithoutDesignInput | MaterialBreakdownCreateOrConnectWithoutDesignInput[]
+    upsert?: MaterialBreakdownUpsertWithWhereUniqueWithoutDesignInput | MaterialBreakdownUpsertWithWhereUniqueWithoutDesignInput[]
+    createMany?: MaterialBreakdownCreateManyDesignInputEnvelope
+    set?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+    disconnect?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+    delete?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+    connect?: MaterialBreakdownWhereUniqueInput | MaterialBreakdownWhereUniqueInput[]
+    update?: MaterialBreakdownUpdateWithWhereUniqueWithoutDesignInput | MaterialBreakdownUpdateWithWhereUniqueWithoutDesignInput[]
+    updateMany?: MaterialBreakdownUpdateManyWithWhereWithoutDesignInput | MaterialBreakdownUpdateManyWithWhereWithoutDesignInput[]
+    deleteMany?: MaterialBreakdownScalarWhereInput | MaterialBreakdownScalarWhereInput[]
+  }
+
   export type DesignCreateNestedOneWithoutEditHistoryInput = {
     create?: XOR<DesignCreateWithoutEditHistoryInput, DesignUncheckedCreateWithoutEditHistoryInput>
     connectOrCreate?: DesignCreateOrConnectWithoutEditHistoryInput
@@ -8510,6 +9870,20 @@ export namespace Prisma {
     upsert?: DesignUpsertWithoutEditHistoryInput
     connect?: DesignWhereUniqueInput
     update?: XOR<XOR<DesignUpdateToOneWithWhereWithoutEditHistoryInput, DesignUpdateWithoutEditHistoryInput>, DesignUncheckedUpdateWithoutEditHistoryInput>
+  }
+
+  export type DesignCreateNestedOneWithoutMaterialBreakdownInput = {
+    create?: XOR<DesignCreateWithoutMaterialBreakdownInput, DesignUncheckedCreateWithoutMaterialBreakdownInput>
+    connectOrCreate?: DesignCreateOrConnectWithoutMaterialBreakdownInput
+    connect?: DesignWhereUniqueInput
+  }
+
+  export type DesignUpdateOneRequiredWithoutMaterialBreakdownNestedInput = {
+    create?: XOR<DesignCreateWithoutMaterialBreakdownInput, DesignUncheckedCreateWithoutMaterialBreakdownInput>
+    connectOrCreate?: DesignCreateOrConnectWithoutMaterialBreakdownInput
+    upsert?: DesignUpsertWithoutMaterialBreakdownInput
+    connect?: DesignWhereUniqueInput
+    update?: XOR<XOR<DesignUpdateToOneWithWhereWithoutMaterialBreakdownInput, DesignUpdateWithoutMaterialBreakdownInput>, DesignUncheckedUpdateWithoutMaterialBreakdownInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -8786,6 +10160,7 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
+    materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
   }
 
   export type DesignUncheckedCreateWithoutProjectInput = {
@@ -8796,6 +10171,7 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
+    materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
 
   export type DesignCreateOrConnectWithoutProjectInput = {
@@ -8925,6 +10301,28 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MaterialBreakdownCreateWithoutDesignInput = {
+    id?: string
+    breakdown: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type MaterialBreakdownUncheckedCreateWithoutDesignInput = {
+    id?: string
+    breakdown: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type MaterialBreakdownCreateOrConnectWithoutDesignInput = {
+    where: MaterialBreakdownWhereUniqueInput
+    create: XOR<MaterialBreakdownCreateWithoutDesignInput, MaterialBreakdownUncheckedCreateWithoutDesignInput>
+  }
+
+  export type MaterialBreakdownCreateManyDesignInputEnvelope = {
+    data: MaterialBreakdownCreateManyDesignInput | MaterialBreakdownCreateManyDesignInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProjectUpsertWithoutDesignsInput = {
     update: XOR<ProjectUpdateWithoutDesignsInput, ProjectUncheckedUpdateWithoutDesignsInput>
     create: XOR<ProjectCreateWithoutDesignsInput, ProjectUncheckedCreateWithoutDesignsInput>
@@ -8992,6 +10390,32 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"EditHistory"> | Date | string
   }
 
+  export type MaterialBreakdownUpsertWithWhereUniqueWithoutDesignInput = {
+    where: MaterialBreakdownWhereUniqueInput
+    update: XOR<MaterialBreakdownUpdateWithoutDesignInput, MaterialBreakdownUncheckedUpdateWithoutDesignInput>
+    create: XOR<MaterialBreakdownCreateWithoutDesignInput, MaterialBreakdownUncheckedCreateWithoutDesignInput>
+  }
+
+  export type MaterialBreakdownUpdateWithWhereUniqueWithoutDesignInput = {
+    where: MaterialBreakdownWhereUniqueInput
+    data: XOR<MaterialBreakdownUpdateWithoutDesignInput, MaterialBreakdownUncheckedUpdateWithoutDesignInput>
+  }
+
+  export type MaterialBreakdownUpdateManyWithWhereWithoutDesignInput = {
+    where: MaterialBreakdownScalarWhereInput
+    data: XOR<MaterialBreakdownUpdateManyMutationInput, MaterialBreakdownUncheckedUpdateManyWithoutDesignInput>
+  }
+
+  export type MaterialBreakdownScalarWhereInput = {
+    AND?: MaterialBreakdownScalarWhereInput | MaterialBreakdownScalarWhereInput[]
+    OR?: MaterialBreakdownScalarWhereInput[]
+    NOT?: MaterialBreakdownScalarWhereInput | MaterialBreakdownScalarWhereInput[]
+    id?: StringFilter<"MaterialBreakdown"> | string
+    designId?: StringFilter<"MaterialBreakdown"> | string
+    breakdown?: JsonFilter<"MaterialBreakdown">
+    createdAt?: DateTimeFilter<"MaterialBreakdown"> | Date | string
+  }
+
   export type DesignCreateWithoutEditHistoryInput = {
     id?: string
     componentJson: JsonNullValueInput | InputJsonValue
@@ -9000,6 +10424,7 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     project: ProjectCreateNestedOneWithoutDesignsInput
+    materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
   }
 
   export type DesignUncheckedCreateWithoutEditHistoryInput = {
@@ -9010,6 +10435,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
 
   export type DesignCreateOrConnectWithoutEditHistoryInput = {
@@ -9036,6 +10462,7 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
+    materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignUncheckedUpdateWithoutEditHistoryInput = {
@@ -9046,6 +10473,67 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
+  }
+
+  export type DesignCreateWithoutMaterialBreakdownInput = {
+    id?: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    furnitureType?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+    project: ProjectCreateNestedOneWithoutDesignsInput
+    editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
+  }
+
+  export type DesignUncheckedCreateWithoutMaterialBreakdownInput = {
+    id?: string
+    projectId: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    furnitureType?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+    editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
+  }
+
+  export type DesignCreateOrConnectWithoutMaterialBreakdownInput = {
+    where: DesignWhereUniqueInput
+    create: XOR<DesignCreateWithoutMaterialBreakdownInput, DesignUncheckedCreateWithoutMaterialBreakdownInput>
+  }
+
+  export type DesignUpsertWithoutMaterialBreakdownInput = {
+    update: XOR<DesignUpdateWithoutMaterialBreakdownInput, DesignUncheckedUpdateWithoutMaterialBreakdownInput>
+    create: XOR<DesignCreateWithoutMaterialBreakdownInput, DesignUncheckedCreateWithoutMaterialBreakdownInput>
+    where?: DesignWhereInput
+  }
+
+  export type DesignUpdateToOneWithWhereWithoutMaterialBreakdownInput = {
+    where?: DesignWhereInput
+    data: XOR<DesignUpdateWithoutMaterialBreakdownInput, DesignUncheckedUpdateWithoutMaterialBreakdownInput>
+  }
+
+  export type DesignUpdateWithoutMaterialBreakdownInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
+    editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
+  }
+
+  export type DesignUncheckedUpdateWithoutMaterialBreakdownInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
   }
 
   export type ProjectCreateManyOwnerInput = {
@@ -9119,6 +10607,7 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
+    materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignUncheckedUpdateWithoutProjectInput = {
@@ -9129,6 +10618,7 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
+    materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignUncheckedUpdateManyWithoutProjectInput = {
@@ -9145,6 +10635,12 @@ export namespace Prisma {
     previousComponentJson: JsonNullValueInput | InputJsonValue
     previousImageUrl?: string | null
     instruction: string
+    createdAt?: Date | string
+  }
+
+  export type MaterialBreakdownCreateManyDesignInput = {
+    id?: string
+    breakdown: JsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -9169,6 +10665,24 @@ export namespace Prisma {
     previousComponentJson?: JsonNullValueInput | InputJsonValue
     previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     instruction?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MaterialBreakdownUpdateWithoutDesignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    breakdown?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MaterialBreakdownUncheckedUpdateWithoutDesignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    breakdown?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MaterialBreakdownUncheckedUpdateManyWithoutDesignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    breakdown?: JsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
