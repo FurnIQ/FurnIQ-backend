@@ -33,6 +33,11 @@ export type FurnitureType = $Result.DefaultSelection<Prisma.$FurnitureTypePayloa
  * 
  */
 export type Design = $Result.DefaultSelection<Prisma.$DesignPayload>
+/**
+ * Model EditHistory
+ * 
+ */
+export type EditHistory = $Result.DefaultSelection<Prisma.$EditHistoryPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -194,6 +199,16 @@ export class PrismaClient<
     * ```
     */
   get design(): Prisma.DesignDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.editHistory`: Exposes CRUD operations for the **EditHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EditHistories
+    * const editHistories = await prisma.editHistory.findMany()
+    * ```
+    */
+  get editHistory(): Prisma.EditHistoryDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -644,7 +659,8 @@ export namespace Prisma {
     User: 'User',
     Project: 'Project',
     FurnitureType: 'FurnitureType',
-    Design: 'Design'
+    Design: 'Design',
+    EditHistory: 'EditHistory'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -660,7 +676,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "project" | "furnitureType" | "design"
+      modelProps: "user" | "project" | "furnitureType" | "design" | "editHistory"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -960,6 +976,80 @@ export namespace Prisma {
           }
         }
       }
+      EditHistory: {
+        payload: Prisma.$EditHistoryPayload<ExtArgs>
+        fields: Prisma.EditHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EditHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EditHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.EditHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EditHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.EditHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.EditHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.EditHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EditHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.EditHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>
+          }
+          update: {
+            args: Prisma.EditHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.EditHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EditHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EditHistoryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>[]
+          }
+          upsert: {
+            args: Prisma.EditHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EditHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.EditHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEditHistory>
+          }
+          groupBy: {
+            args: Prisma.EditHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EditHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EditHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<EditHistoryCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1087,6 +1177,7 @@ export namespace Prisma {
     project?: ProjectOmit
     furnitureType?: FurnitureTypeOmit
     design?: DesignOmit
+    editHistory?: EditHistoryOmit
   }
 
   /* Types for Logging */
@@ -1221,6 +1312,37 @@ export namespace Prisma {
    */
   export type ProjectCountOutputTypeCountDesignsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DesignWhereInput
+  }
+
+
+  /**
+   * Count Type DesignCountOutputType
+   */
+
+  export type DesignCountOutputType = {
+    editHistory: number
+  }
+
+  export type DesignCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    editHistory?: boolean | DesignCountOutputTypeCountEditHistoryArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * DesignCountOutputType without action
+   */
+  export type DesignCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DesignCountOutputType
+     */
+    select?: DesignCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * DesignCountOutputType without action
+   */
+  export type DesignCountOutputTypeCountEditHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EditHistoryWhereInput
   }
 
 
@@ -4808,6 +4930,8 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
+    editHistory?: boolean | Design$editHistoryArgs<ExtArgs>
+    _count?: boolean | DesignCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["design"]>
 
   export type DesignSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4845,6 +4969,8 @@ export namespace Prisma {
   export type DesignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "componentJson" | "imageUrl" | "furnitureType" | "isConfirmed" | "createdAt", ExtArgs["result"]["design"]>
   export type DesignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
+    editHistory?: boolean | Design$editHistoryArgs<ExtArgs>
+    _count?: boolean | DesignCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type DesignIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
@@ -4857,6 +4983,7 @@ export namespace Prisma {
     name: "Design"
     objects: {
       project: Prisma.$ProjectPayload<ExtArgs>
+      editHistory: Prisma.$EditHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5261,6 +5388,7 @@ export namespace Prisma {
   export interface Prisma__DesignClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    editHistory<T extends Design$editHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Design$editHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5698,6 +5826,30 @@ export namespace Prisma {
   }
 
   /**
+   * Design.editHistory
+   */
+  export type Design$editHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    where?: EditHistoryWhereInput
+    orderBy?: EditHistoryOrderByWithRelationInput | EditHistoryOrderByWithRelationInput[]
+    cursor?: EditHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EditHistoryScalarFieldEnum | EditHistoryScalarFieldEnum[]
+  }
+
+  /**
    * Design without action
    */
   export type DesignDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5713,6 +5865,1078 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: DesignInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EditHistory
+   */
+
+  export type AggregateEditHistory = {
+    _count: EditHistoryCountAggregateOutputType | null
+    _min: EditHistoryMinAggregateOutputType | null
+    _max: EditHistoryMaxAggregateOutputType | null
+  }
+
+  export type EditHistoryMinAggregateOutputType = {
+    id: string | null
+    designId: string | null
+    previousImageUrl: string | null
+    instruction: string | null
+    createdAt: Date | null
+  }
+
+  export type EditHistoryMaxAggregateOutputType = {
+    id: string | null
+    designId: string | null
+    previousImageUrl: string | null
+    instruction: string | null
+    createdAt: Date | null
+  }
+
+  export type EditHistoryCountAggregateOutputType = {
+    id: number
+    designId: number
+    previousComponentJson: number
+    previousImageUrl: number
+    instruction: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type EditHistoryMinAggregateInputType = {
+    id?: true
+    designId?: true
+    previousImageUrl?: true
+    instruction?: true
+    createdAt?: true
+  }
+
+  export type EditHistoryMaxAggregateInputType = {
+    id?: true
+    designId?: true
+    previousImageUrl?: true
+    instruction?: true
+    createdAt?: true
+  }
+
+  export type EditHistoryCountAggregateInputType = {
+    id?: true
+    designId?: true
+    previousComponentJson?: true
+    previousImageUrl?: true
+    instruction?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type EditHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EditHistory to aggregate.
+     */
+    where?: EditHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EditHistories to fetch.
+     */
+    orderBy?: EditHistoryOrderByWithRelationInput | EditHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EditHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EditHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EditHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EditHistories
+    **/
+    _count?: true | EditHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EditHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EditHistoryMaxAggregateInputType
+  }
+
+  export type GetEditHistoryAggregateType<T extends EditHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateEditHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEditHistory[P]>
+      : GetScalarType<T[P], AggregateEditHistory[P]>
+  }
+
+
+
+
+  export type EditHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EditHistoryWhereInput
+    orderBy?: EditHistoryOrderByWithAggregationInput | EditHistoryOrderByWithAggregationInput[]
+    by: EditHistoryScalarFieldEnum[] | EditHistoryScalarFieldEnum
+    having?: EditHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EditHistoryCountAggregateInputType | true
+    _min?: EditHistoryMinAggregateInputType
+    _max?: EditHistoryMaxAggregateInputType
+  }
+
+  export type EditHistoryGroupByOutputType = {
+    id: string
+    designId: string
+    previousComponentJson: JsonValue
+    previousImageUrl: string | null
+    instruction: string
+    createdAt: Date
+    _count: EditHistoryCountAggregateOutputType | null
+    _min: EditHistoryMinAggregateOutputType | null
+    _max: EditHistoryMaxAggregateOutputType | null
+  }
+
+  type GetEditHistoryGroupByPayload<T extends EditHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EditHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EditHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EditHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], EditHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EditHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    designId?: boolean
+    previousComponentJson?: boolean
+    previousImageUrl?: boolean
+    instruction?: boolean
+    createdAt?: boolean
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["editHistory"]>
+
+  export type EditHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    designId?: boolean
+    previousComponentJson?: boolean
+    previousImageUrl?: boolean
+    instruction?: boolean
+    createdAt?: boolean
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["editHistory"]>
+
+  export type EditHistorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    designId?: boolean
+    previousComponentJson?: boolean
+    previousImageUrl?: boolean
+    instruction?: boolean
+    createdAt?: boolean
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["editHistory"]>
+
+  export type EditHistorySelectScalar = {
+    id?: boolean
+    designId?: boolean
+    previousComponentJson?: boolean
+    previousImageUrl?: boolean
+    instruction?: boolean
+    createdAt?: boolean
+  }
+
+  export type EditHistoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "designId" | "previousComponentJson" | "previousImageUrl" | "instruction" | "createdAt", ExtArgs["result"]["editHistory"]>
+  export type EditHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }
+  export type EditHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }
+  export type EditHistoryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    design?: boolean | DesignDefaultArgs<ExtArgs>
+  }
+
+  export type $EditHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EditHistory"
+    objects: {
+      design: Prisma.$DesignPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      designId: string
+      previousComponentJson: Prisma.JsonValue
+      previousImageUrl: string | null
+      instruction: string
+      createdAt: Date
+    }, ExtArgs["result"]["editHistory"]>
+    composites: {}
+  }
+
+  type EditHistoryGetPayload<S extends boolean | null | undefined | EditHistoryDefaultArgs> = $Result.GetResult<Prisma.$EditHistoryPayload, S>
+
+  type EditHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EditHistoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EditHistoryCountAggregateInputType | true
+    }
+
+  export interface EditHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EditHistory'], meta: { name: 'EditHistory' } }
+    /**
+     * Find zero or one EditHistory that matches the filter.
+     * @param {EditHistoryFindUniqueArgs} args - Arguments to find a EditHistory
+     * @example
+     * // Get one EditHistory
+     * const editHistory = await prisma.editHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EditHistoryFindUniqueArgs>(args: SelectSubset<T, EditHistoryFindUniqueArgs<ExtArgs>>): Prisma__EditHistoryClient<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EditHistory that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EditHistoryFindUniqueOrThrowArgs} args - Arguments to find a EditHistory
+     * @example
+     * // Get one EditHistory
+     * const editHistory = await prisma.editHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EditHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, EditHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EditHistoryClient<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EditHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditHistoryFindFirstArgs} args - Arguments to find a EditHistory
+     * @example
+     * // Get one EditHistory
+     * const editHistory = await prisma.editHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EditHistoryFindFirstArgs>(args?: SelectSubset<T, EditHistoryFindFirstArgs<ExtArgs>>): Prisma__EditHistoryClient<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EditHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditHistoryFindFirstOrThrowArgs} args - Arguments to find a EditHistory
+     * @example
+     * // Get one EditHistory
+     * const editHistory = await prisma.editHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EditHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, EditHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__EditHistoryClient<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EditHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EditHistories
+     * const editHistories = await prisma.editHistory.findMany()
+     * 
+     * // Get first 10 EditHistories
+     * const editHistories = await prisma.editHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const editHistoryWithIdOnly = await prisma.editHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EditHistoryFindManyArgs>(args?: SelectSubset<T, EditHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EditHistory.
+     * @param {EditHistoryCreateArgs} args - Arguments to create a EditHistory.
+     * @example
+     * // Create one EditHistory
+     * const EditHistory = await prisma.editHistory.create({
+     *   data: {
+     *     // ... data to create a EditHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends EditHistoryCreateArgs>(args: SelectSubset<T, EditHistoryCreateArgs<ExtArgs>>): Prisma__EditHistoryClient<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EditHistories.
+     * @param {EditHistoryCreateManyArgs} args - Arguments to create many EditHistories.
+     * @example
+     * // Create many EditHistories
+     * const editHistory = await prisma.editHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EditHistoryCreateManyArgs>(args?: SelectSubset<T, EditHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EditHistories and returns the data saved in the database.
+     * @param {EditHistoryCreateManyAndReturnArgs} args - Arguments to create many EditHistories.
+     * @example
+     * // Create many EditHistories
+     * const editHistory = await prisma.editHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EditHistories and only return the `id`
+     * const editHistoryWithIdOnly = await prisma.editHistory.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EditHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, EditHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EditHistory.
+     * @param {EditHistoryDeleteArgs} args - Arguments to delete one EditHistory.
+     * @example
+     * // Delete one EditHistory
+     * const EditHistory = await prisma.editHistory.delete({
+     *   where: {
+     *     // ... filter to delete one EditHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EditHistoryDeleteArgs>(args: SelectSubset<T, EditHistoryDeleteArgs<ExtArgs>>): Prisma__EditHistoryClient<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EditHistory.
+     * @param {EditHistoryUpdateArgs} args - Arguments to update one EditHistory.
+     * @example
+     * // Update one EditHistory
+     * const editHistory = await prisma.editHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EditHistoryUpdateArgs>(args: SelectSubset<T, EditHistoryUpdateArgs<ExtArgs>>): Prisma__EditHistoryClient<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EditHistories.
+     * @param {EditHistoryDeleteManyArgs} args - Arguments to filter EditHistories to delete.
+     * @example
+     * // Delete a few EditHistories
+     * const { count } = await prisma.editHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EditHistoryDeleteManyArgs>(args?: SelectSubset<T, EditHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EditHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EditHistories
+     * const editHistory = await prisma.editHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EditHistoryUpdateManyArgs>(args: SelectSubset<T, EditHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EditHistories and returns the data updated in the database.
+     * @param {EditHistoryUpdateManyAndReturnArgs} args - Arguments to update many EditHistories.
+     * @example
+     * // Update many EditHistories
+     * const editHistory = await prisma.editHistory.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EditHistories and only return the `id`
+     * const editHistoryWithIdOnly = await prisma.editHistory.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EditHistoryUpdateManyAndReturnArgs>(args: SelectSubset<T, EditHistoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EditHistory.
+     * @param {EditHistoryUpsertArgs} args - Arguments to update or create a EditHistory.
+     * @example
+     * // Update or create a EditHistory
+     * const editHistory = await prisma.editHistory.upsert({
+     *   create: {
+     *     // ... data to create a EditHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EditHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EditHistoryUpsertArgs>(args: SelectSubset<T, EditHistoryUpsertArgs<ExtArgs>>): Prisma__EditHistoryClient<$Result.GetResult<Prisma.$EditHistoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EditHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditHistoryCountArgs} args - Arguments to filter EditHistories to count.
+     * @example
+     * // Count the number of EditHistories
+     * const count = await prisma.editHistory.count({
+     *   where: {
+     *     // ... the filter for the EditHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends EditHistoryCountArgs>(
+      args?: Subset<T, EditHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EditHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EditHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EditHistoryAggregateArgs>(args: Subset<T, EditHistoryAggregateArgs>): Prisma.PrismaPromise<GetEditHistoryAggregateType<T>>
+
+    /**
+     * Group by EditHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EditHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EditHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EditHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: EditHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EditHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEditHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EditHistory model
+   */
+  readonly fields: EditHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EditHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EditHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    design<T extends DesignDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DesignDefaultArgs<ExtArgs>>): Prisma__DesignClient<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EditHistory model
+   */
+  interface EditHistoryFieldRefs {
+    readonly id: FieldRef<"EditHistory", 'String'>
+    readonly designId: FieldRef<"EditHistory", 'String'>
+    readonly previousComponentJson: FieldRef<"EditHistory", 'Json'>
+    readonly previousImageUrl: FieldRef<"EditHistory", 'String'>
+    readonly instruction: FieldRef<"EditHistory", 'String'>
+    readonly createdAt: FieldRef<"EditHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EditHistory findUnique
+   */
+  export type EditHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EditHistory to fetch.
+     */
+    where: EditHistoryWhereUniqueInput
+  }
+
+  /**
+   * EditHistory findUniqueOrThrow
+   */
+  export type EditHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EditHistory to fetch.
+     */
+    where: EditHistoryWhereUniqueInput
+  }
+
+  /**
+   * EditHistory findFirst
+   */
+  export type EditHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EditHistory to fetch.
+     */
+    where?: EditHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EditHistories to fetch.
+     */
+    orderBy?: EditHistoryOrderByWithRelationInput | EditHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EditHistories.
+     */
+    cursor?: EditHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EditHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EditHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EditHistories.
+     */
+    distinct?: EditHistoryScalarFieldEnum | EditHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * EditHistory findFirstOrThrow
+   */
+  export type EditHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EditHistory to fetch.
+     */
+    where?: EditHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EditHistories to fetch.
+     */
+    orderBy?: EditHistoryOrderByWithRelationInput | EditHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EditHistories.
+     */
+    cursor?: EditHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EditHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EditHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EditHistories.
+     */
+    distinct?: EditHistoryScalarFieldEnum | EditHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * EditHistory findMany
+   */
+  export type EditHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EditHistories to fetch.
+     */
+    where?: EditHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EditHistories to fetch.
+     */
+    orderBy?: EditHistoryOrderByWithRelationInput | EditHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EditHistories.
+     */
+    cursor?: EditHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EditHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EditHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EditHistories.
+     */
+    distinct?: EditHistoryScalarFieldEnum | EditHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * EditHistory create
+   */
+  export type EditHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EditHistory.
+     */
+    data: XOR<EditHistoryCreateInput, EditHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * EditHistory createMany
+   */
+  export type EditHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EditHistories.
+     */
+    data: EditHistoryCreateManyInput | EditHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EditHistory createManyAndReturn
+   */
+  export type EditHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * The data used to create many EditHistories.
+     */
+    data: EditHistoryCreateManyInput | EditHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EditHistory update
+   */
+  export type EditHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EditHistory.
+     */
+    data: XOR<EditHistoryUpdateInput, EditHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which EditHistory to update.
+     */
+    where: EditHistoryWhereUniqueInput
+  }
+
+  /**
+   * EditHistory updateMany
+   */
+  export type EditHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EditHistories.
+     */
+    data: XOR<EditHistoryUpdateManyMutationInput, EditHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which EditHistories to update
+     */
+    where?: EditHistoryWhereInput
+    /**
+     * Limit how many EditHistories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EditHistory updateManyAndReturn
+   */
+  export type EditHistoryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * The data used to update EditHistories.
+     */
+    data: XOR<EditHistoryUpdateManyMutationInput, EditHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which EditHistories to update
+     */
+    where?: EditHistoryWhereInput
+    /**
+     * Limit how many EditHistories to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EditHistory upsert
+   */
+  export type EditHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EditHistory to update in case it exists.
+     */
+    where: EditHistoryWhereUniqueInput
+    /**
+     * In case the EditHistory found by the `where` argument doesn't exist, create a new EditHistory with this data.
+     */
+    create: XOR<EditHistoryCreateInput, EditHistoryUncheckedCreateInput>
+    /**
+     * In case the EditHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EditHistoryUpdateInput, EditHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * EditHistory delete
+   */
+  export type EditHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which EditHistory to delete.
+     */
+    where: EditHistoryWhereUniqueInput
+  }
+
+  /**
+   * EditHistory deleteMany
+   */
+  export type EditHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EditHistories to delete
+     */
+    where?: EditHistoryWhereInput
+    /**
+     * Limit how many EditHistories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EditHistory without action
+   */
+  export type EditHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EditHistory
+     */
+    select?: EditHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EditHistory
+     */
+    omit?: EditHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EditHistoryInclude<ExtArgs> | null
   }
 
 
@@ -5785,6 +7009,18 @@ export namespace Prisma {
   };
 
   export type DesignScalarFieldEnum = (typeof DesignScalarFieldEnum)[keyof typeof DesignScalarFieldEnum]
+
+
+  export const EditHistoryScalarFieldEnum: {
+    id: 'id',
+    designId: 'designId',
+    previousComponentJson: 'previousComponentJson',
+    previousImageUrl: 'previousImageUrl',
+    instruction: 'instruction',
+    createdAt: 'createdAt'
+  };
+
+  export type EditHistoryScalarFieldEnum = (typeof EditHistoryScalarFieldEnum)[keyof typeof EditHistoryScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -6148,6 +7384,7 @@ export namespace Prisma {
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    editHistory?: EditHistoryListRelationFilter
   }
 
   export type DesignOrderByWithRelationInput = {
@@ -6159,6 +7396,7 @@ export namespace Prisma {
     isConfirmed?: SortOrder
     createdAt?: SortOrder
     project?: ProjectOrderByWithRelationInput
+    editHistory?: EditHistoryOrderByRelationAggregateInput
   }
 
   export type DesignWhereUniqueInput = Prisma.AtLeast<{
@@ -6173,6 +7411,7 @@ export namespace Prisma {
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+    editHistory?: EditHistoryListRelationFilter
   }, "id">
 
   export type DesignOrderByWithAggregationInput = {
@@ -6199,6 +7438,66 @@ export namespace Prisma {
     furnitureType?: StringNullableWithAggregatesFilter<"Design"> | string | null
     isConfirmed?: BoolWithAggregatesFilter<"Design"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Design"> | Date | string
+  }
+
+  export type EditHistoryWhereInput = {
+    AND?: EditHistoryWhereInput | EditHistoryWhereInput[]
+    OR?: EditHistoryWhereInput[]
+    NOT?: EditHistoryWhereInput | EditHistoryWhereInput[]
+    id?: StringFilter<"EditHistory"> | string
+    designId?: StringFilter<"EditHistory"> | string
+    previousComponentJson?: JsonFilter<"EditHistory">
+    previousImageUrl?: StringNullableFilter<"EditHistory"> | string | null
+    instruction?: StringFilter<"EditHistory"> | string
+    createdAt?: DateTimeFilter<"EditHistory"> | Date | string
+    design?: XOR<DesignScalarRelationFilter, DesignWhereInput>
+  }
+
+  export type EditHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    previousComponentJson?: SortOrder
+    previousImageUrl?: SortOrderInput | SortOrder
+    instruction?: SortOrder
+    createdAt?: SortOrder
+    design?: DesignOrderByWithRelationInput
+  }
+
+  export type EditHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: EditHistoryWhereInput | EditHistoryWhereInput[]
+    OR?: EditHistoryWhereInput[]
+    NOT?: EditHistoryWhereInput | EditHistoryWhereInput[]
+    designId?: StringFilter<"EditHistory"> | string
+    previousComponentJson?: JsonFilter<"EditHistory">
+    previousImageUrl?: StringNullableFilter<"EditHistory"> | string | null
+    instruction?: StringFilter<"EditHistory"> | string
+    createdAt?: DateTimeFilter<"EditHistory"> | Date | string
+    design?: XOR<DesignScalarRelationFilter, DesignWhereInput>
+  }, "id">
+
+  export type EditHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    previousComponentJson?: SortOrder
+    previousImageUrl?: SortOrderInput | SortOrder
+    instruction?: SortOrder
+    createdAt?: SortOrder
+    _count?: EditHistoryCountOrderByAggregateInput
+    _max?: EditHistoryMaxOrderByAggregateInput
+    _min?: EditHistoryMinOrderByAggregateInput
+  }
+
+  export type EditHistoryScalarWhereWithAggregatesInput = {
+    AND?: EditHistoryScalarWhereWithAggregatesInput | EditHistoryScalarWhereWithAggregatesInput[]
+    OR?: EditHistoryScalarWhereWithAggregatesInput[]
+    NOT?: EditHistoryScalarWhereWithAggregatesInput | EditHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EditHistory"> | string
+    designId?: StringWithAggregatesFilter<"EditHistory"> | string
+    previousComponentJson?: JsonWithAggregatesFilter<"EditHistory">
+    previousImageUrl?: StringNullableWithAggregatesFilter<"EditHistory"> | string | null
+    instruction?: StringWithAggregatesFilter<"EditHistory"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"EditHistory"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -6461,6 +7760,7 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     project: ProjectCreateNestedOneWithoutDesignsInput
+    editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
   }
 
   export type DesignUncheckedCreateInput = {
@@ -6471,6 +7771,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
   }
 
   export type DesignUpdateInput = {
@@ -6481,6 +7782,7 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
+    editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignUncheckedUpdateInput = {
@@ -6491,6 +7793,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignCreateManyInput = {
@@ -6519,6 +7822,68 @@ export namespace Prisma {
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditHistoryCreateInput = {
+    id?: string
+    previousComponentJson: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: string | null
+    instruction: string
+    createdAt?: Date | string
+    design: DesignCreateNestedOneWithoutEditHistoryInput
+  }
+
+  export type EditHistoryUncheckedCreateInput = {
+    id?: string
+    designId: string
+    previousComponentJson: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: string | null
+    instruction: string
+    createdAt?: Date | string
+  }
+
+  export type EditHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousComponentJson?: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instruction?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    design?: DesignUpdateOneRequiredWithoutEditHistoryNestedInput
+  }
+
+  export type EditHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    designId?: StringFieldUpdateOperationsInput | string
+    previousComponentJson?: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instruction?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditHistoryCreateManyInput = {
+    id?: string
+    designId: string
+    previousComponentJson: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: string | null
+    instruction: string
+    createdAt?: Date | string
+  }
+
+  export type EditHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousComponentJson?: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instruction?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    designId?: StringFieldUpdateOperationsInput | string
+    previousComponentJson?: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instruction?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -6844,6 +8209,16 @@ export namespace Prisma {
     isNot?: ProjectWhereInput
   }
 
+  export type EditHistoryListRelationFilter = {
+    every?: EditHistoryWhereInput
+    some?: EditHistoryWhereInput
+    none?: EditHistoryWhereInput
+  }
+
+  export type EditHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type DesignCountOrderByAggregateInput = {
     id?: SortOrder
     projectId?: SortOrder
@@ -6904,6 +8279,36 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type DesignScalarRelationFilter = {
+    is?: DesignWhereInput
+    isNot?: DesignWhereInput
+  }
+
+  export type EditHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    previousComponentJson?: SortOrder
+    previousImageUrl?: SortOrder
+    instruction?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EditHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    previousImageUrl?: SortOrder
+    instruction?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EditHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    designId?: SortOrder
+    previousImageUrl?: SortOrder
+    instruction?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type ProjectCreateNestedManyWithoutOwnerInput = {
@@ -7039,6 +8444,20 @@ export namespace Prisma {
     connect?: ProjectWhereUniqueInput
   }
 
+  export type EditHistoryCreateNestedManyWithoutDesignInput = {
+    create?: XOR<EditHistoryCreateWithoutDesignInput, EditHistoryUncheckedCreateWithoutDesignInput> | EditHistoryCreateWithoutDesignInput[] | EditHistoryUncheckedCreateWithoutDesignInput[]
+    connectOrCreate?: EditHistoryCreateOrConnectWithoutDesignInput | EditHistoryCreateOrConnectWithoutDesignInput[]
+    createMany?: EditHistoryCreateManyDesignInputEnvelope
+    connect?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+  }
+
+  export type EditHistoryUncheckedCreateNestedManyWithoutDesignInput = {
+    create?: XOR<EditHistoryCreateWithoutDesignInput, EditHistoryUncheckedCreateWithoutDesignInput> | EditHistoryCreateWithoutDesignInput[] | EditHistoryUncheckedCreateWithoutDesignInput[]
+    connectOrCreate?: EditHistoryCreateOrConnectWithoutDesignInput | EditHistoryCreateOrConnectWithoutDesignInput[]
+    createMany?: EditHistoryCreateManyDesignInputEnvelope
+    connect?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+  }
+
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
   }
@@ -7049,6 +8468,48 @@ export namespace Prisma {
     upsert?: ProjectUpsertWithoutDesignsInput
     connect?: ProjectWhereUniqueInput
     update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutDesignsInput, ProjectUpdateWithoutDesignsInput>, ProjectUncheckedUpdateWithoutDesignsInput>
+  }
+
+  export type EditHistoryUpdateManyWithoutDesignNestedInput = {
+    create?: XOR<EditHistoryCreateWithoutDesignInput, EditHistoryUncheckedCreateWithoutDesignInput> | EditHistoryCreateWithoutDesignInput[] | EditHistoryUncheckedCreateWithoutDesignInput[]
+    connectOrCreate?: EditHistoryCreateOrConnectWithoutDesignInput | EditHistoryCreateOrConnectWithoutDesignInput[]
+    upsert?: EditHistoryUpsertWithWhereUniqueWithoutDesignInput | EditHistoryUpsertWithWhereUniqueWithoutDesignInput[]
+    createMany?: EditHistoryCreateManyDesignInputEnvelope
+    set?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+    disconnect?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+    delete?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+    connect?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+    update?: EditHistoryUpdateWithWhereUniqueWithoutDesignInput | EditHistoryUpdateWithWhereUniqueWithoutDesignInput[]
+    updateMany?: EditHistoryUpdateManyWithWhereWithoutDesignInput | EditHistoryUpdateManyWithWhereWithoutDesignInput[]
+    deleteMany?: EditHistoryScalarWhereInput | EditHistoryScalarWhereInput[]
+  }
+
+  export type EditHistoryUncheckedUpdateManyWithoutDesignNestedInput = {
+    create?: XOR<EditHistoryCreateWithoutDesignInput, EditHistoryUncheckedCreateWithoutDesignInput> | EditHistoryCreateWithoutDesignInput[] | EditHistoryUncheckedCreateWithoutDesignInput[]
+    connectOrCreate?: EditHistoryCreateOrConnectWithoutDesignInput | EditHistoryCreateOrConnectWithoutDesignInput[]
+    upsert?: EditHistoryUpsertWithWhereUniqueWithoutDesignInput | EditHistoryUpsertWithWhereUniqueWithoutDesignInput[]
+    createMany?: EditHistoryCreateManyDesignInputEnvelope
+    set?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+    disconnect?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+    delete?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+    connect?: EditHistoryWhereUniqueInput | EditHistoryWhereUniqueInput[]
+    update?: EditHistoryUpdateWithWhereUniqueWithoutDesignInput | EditHistoryUpdateWithWhereUniqueWithoutDesignInput[]
+    updateMany?: EditHistoryUpdateManyWithWhereWithoutDesignInput | EditHistoryUpdateManyWithWhereWithoutDesignInput[]
+    deleteMany?: EditHistoryScalarWhereInput | EditHistoryScalarWhereInput[]
+  }
+
+  export type DesignCreateNestedOneWithoutEditHistoryInput = {
+    create?: XOR<DesignCreateWithoutEditHistoryInput, DesignUncheckedCreateWithoutEditHistoryInput>
+    connectOrCreate?: DesignCreateOrConnectWithoutEditHistoryInput
+    connect?: DesignWhereUniqueInput
+  }
+
+  export type DesignUpdateOneRequiredWithoutEditHistoryNestedInput = {
+    create?: XOR<DesignCreateWithoutEditHistoryInput, DesignUncheckedCreateWithoutEditHistoryInput>
+    connectOrCreate?: DesignCreateOrConnectWithoutEditHistoryInput
+    upsert?: DesignUpsertWithoutEditHistoryInput
+    connect?: DesignWhereUniqueInput
+    update?: XOR<XOR<DesignUpdateToOneWithWhereWithoutEditHistoryInput, DesignUpdateWithoutEditHistoryInput>, DesignUncheckedUpdateWithoutEditHistoryInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -7324,6 +8785,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
   }
 
   export type DesignUncheckedCreateWithoutProjectInput = {
@@ -7333,6 +8795,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
   }
 
   export type DesignCreateOrConnectWithoutProjectInput = {
@@ -7436,6 +8899,32 @@ export namespace Prisma {
     create: XOR<ProjectCreateWithoutDesignsInput, ProjectUncheckedCreateWithoutDesignsInput>
   }
 
+  export type EditHistoryCreateWithoutDesignInput = {
+    id?: string
+    previousComponentJson: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: string | null
+    instruction: string
+    createdAt?: Date | string
+  }
+
+  export type EditHistoryUncheckedCreateWithoutDesignInput = {
+    id?: string
+    previousComponentJson: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: string | null
+    instruction: string
+    createdAt?: Date | string
+  }
+
+  export type EditHistoryCreateOrConnectWithoutDesignInput = {
+    where: EditHistoryWhereUniqueInput
+    create: XOR<EditHistoryCreateWithoutDesignInput, EditHistoryUncheckedCreateWithoutDesignInput>
+  }
+
+  export type EditHistoryCreateManyDesignInputEnvelope = {
+    data: EditHistoryCreateManyDesignInput | EditHistoryCreateManyDesignInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProjectUpsertWithoutDesignsInput = {
     update: XOR<ProjectUpdateWithoutDesignsInput, ProjectUncheckedUpdateWithoutDesignsInput>
     create: XOR<ProjectCreateWithoutDesignsInput, ProjectUncheckedCreateWithoutDesignsInput>
@@ -7473,6 +8962,90 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditHistoryUpsertWithWhereUniqueWithoutDesignInput = {
+    where: EditHistoryWhereUniqueInput
+    update: XOR<EditHistoryUpdateWithoutDesignInput, EditHistoryUncheckedUpdateWithoutDesignInput>
+    create: XOR<EditHistoryCreateWithoutDesignInput, EditHistoryUncheckedCreateWithoutDesignInput>
+  }
+
+  export type EditHistoryUpdateWithWhereUniqueWithoutDesignInput = {
+    where: EditHistoryWhereUniqueInput
+    data: XOR<EditHistoryUpdateWithoutDesignInput, EditHistoryUncheckedUpdateWithoutDesignInput>
+  }
+
+  export type EditHistoryUpdateManyWithWhereWithoutDesignInput = {
+    where: EditHistoryScalarWhereInput
+    data: XOR<EditHistoryUpdateManyMutationInput, EditHistoryUncheckedUpdateManyWithoutDesignInput>
+  }
+
+  export type EditHistoryScalarWhereInput = {
+    AND?: EditHistoryScalarWhereInput | EditHistoryScalarWhereInput[]
+    OR?: EditHistoryScalarWhereInput[]
+    NOT?: EditHistoryScalarWhereInput | EditHistoryScalarWhereInput[]
+    id?: StringFilter<"EditHistory"> | string
+    designId?: StringFilter<"EditHistory"> | string
+    previousComponentJson?: JsonFilter<"EditHistory">
+    previousImageUrl?: StringNullableFilter<"EditHistory"> | string | null
+    instruction?: StringFilter<"EditHistory"> | string
+    createdAt?: DateTimeFilter<"EditHistory"> | Date | string
+  }
+
+  export type DesignCreateWithoutEditHistoryInput = {
+    id?: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    furnitureType?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+    project: ProjectCreateNestedOneWithoutDesignsInput
+  }
+
+  export type DesignUncheckedCreateWithoutEditHistoryInput = {
+    id?: string
+    projectId: string
+    componentJson: JsonNullValueInput | InputJsonValue
+    imageUrl?: string | null
+    furnitureType?: string | null
+    isConfirmed?: boolean
+    createdAt?: Date | string
+  }
+
+  export type DesignCreateOrConnectWithoutEditHistoryInput = {
+    where: DesignWhereUniqueInput
+    create: XOR<DesignCreateWithoutEditHistoryInput, DesignUncheckedCreateWithoutEditHistoryInput>
+  }
+
+  export type DesignUpsertWithoutEditHistoryInput = {
+    update: XOR<DesignUpdateWithoutEditHistoryInput, DesignUncheckedUpdateWithoutEditHistoryInput>
+    create: XOR<DesignCreateWithoutEditHistoryInput, DesignUncheckedCreateWithoutEditHistoryInput>
+    where?: DesignWhereInput
+  }
+
+  export type DesignUpdateToOneWithWhereWithoutEditHistoryInput = {
+    where?: DesignWhereInput
+    data: XOR<DesignUpdateWithoutEditHistoryInput, DesignUncheckedUpdateWithoutEditHistoryInput>
+  }
+
+  export type DesignUpdateWithoutEditHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
+  }
+
+  export type DesignUncheckedUpdateWithoutEditHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    componentJson?: JsonNullValueInput | InputJsonValue
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ProjectCreateManyOwnerInput = {
@@ -7545,6 +9118,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignUncheckedUpdateWithoutProjectInput = {
@@ -7554,6 +9128,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
   }
 
   export type DesignUncheckedUpdateManyWithoutProjectInput = {
@@ -7562,6 +9137,38 @@ export namespace Prisma {
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditHistoryCreateManyDesignInput = {
+    id?: string
+    previousComponentJson: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: string | null
+    instruction: string
+    createdAt?: Date | string
+  }
+
+  export type EditHistoryUpdateWithoutDesignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousComponentJson?: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instruction?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditHistoryUncheckedUpdateWithoutDesignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousComponentJson?: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instruction?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EditHistoryUncheckedUpdateManyWithoutDesignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousComponentJson?: JsonNullValueInput | InputJsonValue
+    previousImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instruction?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

@@ -53,12 +53,23 @@ model FurnitureType {
 }
 
 model Design {
-  id            String   @id @default(uuid())
+  id            String        @id @default(uuid())
   projectId     String
-  project       Project  @relation(fields: [projectId], references: [id])
+  project       Project       @relation(fields: [projectId], references: [id])
   componentJson Json
   imageUrl      String?
   furnitureType String?
-  isConfirmed   Boolean  @default(false)
-  createdAt     DateTime @default(now())
+  isConfirmed   Boolean       @default(false)
+  createdAt     DateTime      @default(now())
+  editHistory   EditHistory[]
+}
+
+model EditHistory {
+  id                    String   @id @default(uuid())
+  designId              String
+  design                Design   @relation(fields: [designId], references: [id])
+  previousComponentJson Json
+  previousImageUrl      String?
+  instruction           String
+  createdAt             DateTime @default(now())
 }

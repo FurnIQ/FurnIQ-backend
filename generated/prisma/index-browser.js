@@ -165,6 +165,15 @@ exports.Prisma.DesignScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.EditHistoryScalarFieldEnum = {
+  id: 'id',
+  designId: 'designId',
+  previousComponentJson: 'previousComponentJson',
+  previousImageUrl: 'previousImageUrl',
+  instruction: 'instruction',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -195,7 +204,8 @@ exports.Prisma.ModelName = {
   User: 'User',
   Project: 'Project',
   FurnitureType: 'FurnitureType',
-  Design: 'Design'
+  Design: 'Design',
+  EditHistory: 'EditHistory'
 };
 
 /**

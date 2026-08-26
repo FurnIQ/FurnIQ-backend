@@ -60,4 +60,15 @@ model Design {
   furnitureType String?
   isConfirmed   Boolean  @default(false)
   createdAt     DateTime @default(now())
+  editHistory   EditHistory[]
+}
+
+model EditHistory {
+  id                     String   @id @default(uuid())
+  designId               String
+  design                 Design   @relation(fields: [designId], references: [id])
+  previousComponentJson  Json
+  previousImageUrl       String?
+  instruction            String
+  createdAt              DateTime @default(now())
 }
