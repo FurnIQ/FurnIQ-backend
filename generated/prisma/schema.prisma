@@ -23,19 +23,20 @@ model User {
 }
 
 model Project {
-  id            String   @id @default(uuid())
+  id            String         @id @default(uuid())
   ownerId       String
-  owner         User     @relation(fields: [ownerId], references: [id])
+  owner         User           @relation(fields: [ownerId], references: [id])
   clientName    String?
   furnitureType String?
   material      String?
   roomWidth     Float?
   roomHeight    Float?
   roomDepth     Float?
-  status        String   @default("draft")
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  status        String         @default("draft")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
   designs       Design[]
+  costEstimates CostEstimate[]
 
   @@index([ownerId])
 }
@@ -81,4 +82,19 @@ model MaterialBreakdown {
   design    Design   @relation(fields: [designId], references: [id])
   breakdown Json // { material: { boardsNeeded, totalArea } }
   createdAt DateTime @default(now())
+}
+
+model CostEstimate {
+  id                  String   @id @default(uuid())
+  projectId           String
+  project             Project  @relation(fields: [projectId], references: [id])
+  materialCost        Float
+  labourCost          Float
+  deliveryCost        Float
+  overhead            Float
+  subtotal            Float
+  profitMarginPercent Float
+  profitAmount        Float
+  grandTotal          Float
+  createdAt           DateTime @default(now())
 }

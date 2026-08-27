@@ -5,6 +5,7 @@ const { getMyProjects, createProject, getProjectById, updateProject } = require(
 const { generateDesign, generateDesignImage } = require('../controllers/designController');
 const editRouter = require('./editRouter');
 const { confirmDesign, getMaterials } = require('../controllers/materialController');
+const { estimateCost } = require('../controllers/costController');
 
 router.get('/', verifyToken, getMyProjects);
 router.post('/', verifyToken, createProject);
@@ -15,5 +16,6 @@ router.post('/:id/generate-image', verifyToken, generateDesignImage);
 router.use('/:id', editRouter);
 router.post('/:id/confirm', verifyToken, confirmDesign);
 router.get('/:id/materials', verifyToken, getMaterials);
+router.post('/:id/estimate', verifyToken, estimateCost);
 
 module.exports = router;

@@ -46,23 +46,44 @@ const createProject = async (req, res) => {
     }
 }
 
+// in controllers/projectController.js — replace getProjectById
+
 const getProjectById = async (req, res) => {
-    try {
-        const { id } = req.params;
+  try {
+    const { id } = req.params;
 
-        const project = await prisma.project.findUnique({ where: { id } });
+    const project = await prisma.project.findUnique({
+      where: { id },
+      include: {
+        designs: {
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+          include: {
+            materialBreakdown: {
+              orderBy: { createdAt: 'desc' },
+              take: 1,
+            },
+          },
+        },
+        costEstimates: {
+          orderBy: { createdAt: 'desc' },
+          take: 1,
+        },
+      },
+    });
 
-        if (!project || project.ownerId !== req.userId) {
-            return res.status(404).json({ message: 'Project not found' });
-        }
-
-        return res.status(200).json({ project });
-
-    } catch (error) {
-        console.error(error);
-        return res.status(500).json({ message: 'Something went wrong' });
+    if (!project || project.ownerId !== req.userId) {
+      return res.status(404).json({ message: 'Project not found' });
     }
-}
+
+    return res.status(200).json({ project });
+
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Something went wrong fetching the project' });
+  }
+};
+
 
 const updateProject = async (req, res) => {
   try {

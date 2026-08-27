@@ -181,6 +181,20 @@ exports.Prisma.MaterialBreakdownScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.CostEstimateScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  materialCost: 'materialCost',
+  labourCost: 'labourCost',
+  deliveryCost: 'deliveryCost',
+  overhead: 'overhead',
+  subtotal: 'subtotal',
+  profitMarginPercent: 'profitMarginPercent',
+  profitAmount: 'profitAmount',
+  grandTotal: 'grandTotal',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -213,7 +227,8 @@ exports.Prisma.ModelName = {
   FurnitureType: 'FurnitureType',
   Design: 'Design',
   EditHistory: 'EditHistory',
-  MaterialBreakdown: 'MaterialBreakdown'
+  MaterialBreakdown: 'MaterialBreakdown',
+  CostEstimate: 'CostEstimate'
 };
 
 /**

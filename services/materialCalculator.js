@@ -1,6 +1,6 @@
 const { BOARD_SIZES } = require('../config/boardSizes');
 
-const WASTE_FACTOR = 1.15; // 15% waste allowance
+const WASTE_FACTOR = 2.20; // 15% waste allowance
 
 const calculateMaterials = (componentJson) => {
   // group components by material

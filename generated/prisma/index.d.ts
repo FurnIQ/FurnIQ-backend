@@ -43,6 +43,11 @@ export type EditHistory = $Result.DefaultSelection<Prisma.$EditHistoryPayload>
  * 
  */
 export type MaterialBreakdown = $Result.DefaultSelection<Prisma.$MaterialBreakdownPayload>
+/**
+ * Model CostEstimate
+ * 
+ */
+export type CostEstimate = $Result.DefaultSelection<Prisma.$CostEstimatePayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -224,6 +229,16 @@ export class PrismaClient<
     * ```
     */
   get materialBreakdown(): Prisma.MaterialBreakdownDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.costEstimate`: Exposes CRUD operations for the **CostEstimate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CostEstimates
+    * const costEstimates = await prisma.costEstimate.findMany()
+    * ```
+    */
+  get costEstimate(): Prisma.CostEstimateDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -676,7 +691,8 @@ export namespace Prisma {
     FurnitureType: 'FurnitureType',
     Design: 'Design',
     EditHistory: 'EditHistory',
-    MaterialBreakdown: 'MaterialBreakdown'
+    MaterialBreakdown: 'MaterialBreakdown',
+    CostEstimate: 'CostEstimate'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -692,7 +708,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "project" | "furnitureType" | "design" | "editHistory" | "materialBreakdown"
+      modelProps: "user" | "project" | "furnitureType" | "design" | "editHistory" | "materialBreakdown" | "costEstimate"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1140,6 +1156,80 @@ export namespace Prisma {
           }
         }
       }
+      CostEstimate: {
+        payload: Prisma.$CostEstimatePayload<ExtArgs>
+        fields: Prisma.CostEstimateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CostEstimateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CostEstimateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>
+          }
+          findFirst: {
+            args: Prisma.CostEstimateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CostEstimateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>
+          }
+          findMany: {
+            args: Prisma.CostEstimateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>[]
+          }
+          create: {
+            args: Prisma.CostEstimateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>
+          }
+          createMany: {
+            args: Prisma.CostEstimateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CostEstimateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>[]
+          }
+          delete: {
+            args: Prisma.CostEstimateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>
+          }
+          update: {
+            args: Prisma.CostEstimateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>
+          }
+          deleteMany: {
+            args: Prisma.CostEstimateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CostEstimateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CostEstimateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>[]
+          }
+          upsert: {
+            args: Prisma.CostEstimateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CostEstimatePayload>
+          }
+          aggregate: {
+            args: Prisma.CostEstimateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCostEstimate>
+          }
+          groupBy: {
+            args: Prisma.CostEstimateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CostEstimateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CostEstimateCountArgs<ExtArgs>
+            result: $Utils.Optional<CostEstimateCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1269,6 +1359,7 @@ export namespace Prisma {
     design?: DesignOmit
     editHistory?: EditHistoryOmit
     materialBreakdown?: MaterialBreakdownOmit
+    costEstimate?: CostEstimateOmit
   }
 
   /* Types for Logging */
@@ -1381,10 +1472,12 @@ export namespace Prisma {
 
   export type ProjectCountOutputType = {
     designs: number
+    costEstimates: number
   }
 
   export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     designs?: boolean | ProjectCountOutputTypeCountDesignsArgs
+    costEstimates?: boolean | ProjectCountOutputTypeCountCostEstimatesArgs
   }
 
   // Custom InputTypes
@@ -1403,6 +1496,13 @@ export namespace Prisma {
    */
   export type ProjectCountOutputTypeCountDesignsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DesignWhereInput
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountCostEstimatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CostEstimateWhereInput
   }
 
 
@@ -2794,6 +2894,7 @@ export namespace Prisma {
     updatedAt?: boolean
     owner?: boolean | UserDefaultArgs<ExtArgs>
     designs?: boolean | Project$designsArgs<ExtArgs>
+    costEstimates?: boolean | Project$costEstimatesArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
@@ -2845,6 +2946,7 @@ export namespace Prisma {
   export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     owner?: boolean | UserDefaultArgs<ExtArgs>
     designs?: boolean | Project$designsArgs<ExtArgs>
+    costEstimates?: boolean | Project$costEstimatesArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2859,6 +2961,7 @@ export namespace Prisma {
     objects: {
       owner: Prisma.$UserPayload<ExtArgs>
       designs: Prisma.$DesignPayload<ExtArgs>[]
+      costEstimates: Prisma.$CostEstimatePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3268,6 +3371,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     owner<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     designs<T extends Project$designsArgs<ExtArgs> = {}>(args?: Subset<T, Project$designsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DesignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    costEstimates<T extends Project$costEstimatesArgs<ExtArgs> = {}>(args?: Subset<T, Project$costEstimatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3730,6 +3834,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DesignScalarFieldEnum | DesignScalarFieldEnum[]
+  }
+
+  /**
+   * Project.costEstimates
+   */
+  export type Project$costEstimatesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    where?: CostEstimateWhereInput
+    orderBy?: CostEstimateOrderByWithRelationInput | CostEstimateOrderByWithRelationInput[]
+    cursor?: CostEstimateWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CostEstimateScalarFieldEnum | CostEstimateScalarFieldEnum[]
   }
 
   /**
@@ -8115,6 +8243,1209 @@ export namespace Prisma {
 
 
   /**
+   * Model CostEstimate
+   */
+
+  export type AggregateCostEstimate = {
+    _count: CostEstimateCountAggregateOutputType | null
+    _avg: CostEstimateAvgAggregateOutputType | null
+    _sum: CostEstimateSumAggregateOutputType | null
+    _min: CostEstimateMinAggregateOutputType | null
+    _max: CostEstimateMaxAggregateOutputType | null
+  }
+
+  export type CostEstimateAvgAggregateOutputType = {
+    materialCost: number | null
+    labourCost: number | null
+    deliveryCost: number | null
+    overhead: number | null
+    subtotal: number | null
+    profitMarginPercent: number | null
+    profitAmount: number | null
+    grandTotal: number | null
+  }
+
+  export type CostEstimateSumAggregateOutputType = {
+    materialCost: number | null
+    labourCost: number | null
+    deliveryCost: number | null
+    overhead: number | null
+    subtotal: number | null
+    profitMarginPercent: number | null
+    profitAmount: number | null
+    grandTotal: number | null
+  }
+
+  export type CostEstimateMinAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    materialCost: number | null
+    labourCost: number | null
+    deliveryCost: number | null
+    overhead: number | null
+    subtotal: number | null
+    profitMarginPercent: number | null
+    profitAmount: number | null
+    grandTotal: number | null
+    createdAt: Date | null
+  }
+
+  export type CostEstimateMaxAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    materialCost: number | null
+    labourCost: number | null
+    deliveryCost: number | null
+    overhead: number | null
+    subtotal: number | null
+    profitMarginPercent: number | null
+    profitAmount: number | null
+    grandTotal: number | null
+    createdAt: Date | null
+  }
+
+  export type CostEstimateCountAggregateOutputType = {
+    id: number
+    projectId: number
+    materialCost: number
+    labourCost: number
+    deliveryCost: number
+    overhead: number
+    subtotal: number
+    profitMarginPercent: number
+    profitAmount: number
+    grandTotal: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CostEstimateAvgAggregateInputType = {
+    materialCost?: true
+    labourCost?: true
+    deliveryCost?: true
+    overhead?: true
+    subtotal?: true
+    profitMarginPercent?: true
+    profitAmount?: true
+    grandTotal?: true
+  }
+
+  export type CostEstimateSumAggregateInputType = {
+    materialCost?: true
+    labourCost?: true
+    deliveryCost?: true
+    overhead?: true
+    subtotal?: true
+    profitMarginPercent?: true
+    profitAmount?: true
+    grandTotal?: true
+  }
+
+  export type CostEstimateMinAggregateInputType = {
+    id?: true
+    projectId?: true
+    materialCost?: true
+    labourCost?: true
+    deliveryCost?: true
+    overhead?: true
+    subtotal?: true
+    profitMarginPercent?: true
+    profitAmount?: true
+    grandTotal?: true
+    createdAt?: true
+  }
+
+  export type CostEstimateMaxAggregateInputType = {
+    id?: true
+    projectId?: true
+    materialCost?: true
+    labourCost?: true
+    deliveryCost?: true
+    overhead?: true
+    subtotal?: true
+    profitMarginPercent?: true
+    profitAmount?: true
+    grandTotal?: true
+    createdAt?: true
+  }
+
+  export type CostEstimateCountAggregateInputType = {
+    id?: true
+    projectId?: true
+    materialCost?: true
+    labourCost?: true
+    deliveryCost?: true
+    overhead?: true
+    subtotal?: true
+    profitMarginPercent?: true
+    profitAmount?: true
+    grandTotal?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CostEstimateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CostEstimate to aggregate.
+     */
+    where?: CostEstimateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CostEstimates to fetch.
+     */
+    orderBy?: CostEstimateOrderByWithRelationInput | CostEstimateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CostEstimateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CostEstimates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CostEstimates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CostEstimates
+    **/
+    _count?: true | CostEstimateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CostEstimateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CostEstimateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CostEstimateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CostEstimateMaxAggregateInputType
+  }
+
+  export type GetCostEstimateAggregateType<T extends CostEstimateAggregateArgs> = {
+        [P in keyof T & keyof AggregateCostEstimate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCostEstimate[P]>
+      : GetScalarType<T[P], AggregateCostEstimate[P]>
+  }
+
+
+
+
+  export type CostEstimateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CostEstimateWhereInput
+    orderBy?: CostEstimateOrderByWithAggregationInput | CostEstimateOrderByWithAggregationInput[]
+    by: CostEstimateScalarFieldEnum[] | CostEstimateScalarFieldEnum
+    having?: CostEstimateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CostEstimateCountAggregateInputType | true
+    _avg?: CostEstimateAvgAggregateInputType
+    _sum?: CostEstimateSumAggregateInputType
+    _min?: CostEstimateMinAggregateInputType
+    _max?: CostEstimateMaxAggregateInputType
+  }
+
+  export type CostEstimateGroupByOutputType = {
+    id: string
+    projectId: string
+    materialCost: number
+    labourCost: number
+    deliveryCost: number
+    overhead: number
+    subtotal: number
+    profitMarginPercent: number
+    profitAmount: number
+    grandTotal: number
+    createdAt: Date
+    _count: CostEstimateCountAggregateOutputType | null
+    _avg: CostEstimateAvgAggregateOutputType | null
+    _sum: CostEstimateSumAggregateOutputType | null
+    _min: CostEstimateMinAggregateOutputType | null
+    _max: CostEstimateMaxAggregateOutputType | null
+  }
+
+  type GetCostEstimateGroupByPayload<T extends CostEstimateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CostEstimateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CostEstimateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CostEstimateGroupByOutputType[P]>
+            : GetScalarType<T[P], CostEstimateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CostEstimateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    materialCost?: boolean
+    labourCost?: boolean
+    deliveryCost?: boolean
+    overhead?: boolean
+    subtotal?: boolean
+    profitMarginPercent?: boolean
+    profitAmount?: boolean
+    grandTotal?: boolean
+    createdAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["costEstimate"]>
+
+  export type CostEstimateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    materialCost?: boolean
+    labourCost?: boolean
+    deliveryCost?: boolean
+    overhead?: boolean
+    subtotal?: boolean
+    profitMarginPercent?: boolean
+    profitAmount?: boolean
+    grandTotal?: boolean
+    createdAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["costEstimate"]>
+
+  export type CostEstimateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    materialCost?: boolean
+    labourCost?: boolean
+    deliveryCost?: boolean
+    overhead?: boolean
+    subtotal?: boolean
+    profitMarginPercent?: boolean
+    profitAmount?: boolean
+    grandTotal?: boolean
+    createdAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["costEstimate"]>
+
+  export type CostEstimateSelectScalar = {
+    id?: boolean
+    projectId?: boolean
+    materialCost?: boolean
+    labourCost?: boolean
+    deliveryCost?: boolean
+    overhead?: boolean
+    subtotal?: boolean
+    profitMarginPercent?: boolean
+    profitAmount?: boolean
+    grandTotal?: boolean
+    createdAt?: boolean
+  }
+
+  export type CostEstimateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "materialCost" | "labourCost" | "deliveryCost" | "overhead" | "subtotal" | "profitMarginPercent" | "profitAmount" | "grandTotal" | "createdAt", ExtArgs["result"]["costEstimate"]>
+  export type CostEstimateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type CostEstimateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type CostEstimateIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+
+  export type $CostEstimatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CostEstimate"
+    objects: {
+      project: Prisma.$ProjectPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      projectId: string
+      materialCost: number
+      labourCost: number
+      deliveryCost: number
+      overhead: number
+      subtotal: number
+      profitMarginPercent: number
+      profitAmount: number
+      grandTotal: number
+      createdAt: Date
+    }, ExtArgs["result"]["costEstimate"]>
+    composites: {}
+  }
+
+  type CostEstimateGetPayload<S extends boolean | null | undefined | CostEstimateDefaultArgs> = $Result.GetResult<Prisma.$CostEstimatePayload, S>
+
+  type CostEstimateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CostEstimateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CostEstimateCountAggregateInputType | true
+    }
+
+  export interface CostEstimateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CostEstimate'], meta: { name: 'CostEstimate' } }
+    /**
+     * Find zero or one CostEstimate that matches the filter.
+     * @param {CostEstimateFindUniqueArgs} args - Arguments to find a CostEstimate
+     * @example
+     * // Get one CostEstimate
+     * const costEstimate = await prisma.costEstimate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CostEstimateFindUniqueArgs>(args: SelectSubset<T, CostEstimateFindUniqueArgs<ExtArgs>>): Prisma__CostEstimateClient<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CostEstimate that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CostEstimateFindUniqueOrThrowArgs} args - Arguments to find a CostEstimate
+     * @example
+     * // Get one CostEstimate
+     * const costEstimate = await prisma.costEstimate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CostEstimateFindUniqueOrThrowArgs>(args: SelectSubset<T, CostEstimateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CostEstimateClient<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CostEstimate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CostEstimateFindFirstArgs} args - Arguments to find a CostEstimate
+     * @example
+     * // Get one CostEstimate
+     * const costEstimate = await prisma.costEstimate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CostEstimateFindFirstArgs>(args?: SelectSubset<T, CostEstimateFindFirstArgs<ExtArgs>>): Prisma__CostEstimateClient<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CostEstimate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CostEstimateFindFirstOrThrowArgs} args - Arguments to find a CostEstimate
+     * @example
+     * // Get one CostEstimate
+     * const costEstimate = await prisma.costEstimate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CostEstimateFindFirstOrThrowArgs>(args?: SelectSubset<T, CostEstimateFindFirstOrThrowArgs<ExtArgs>>): Prisma__CostEstimateClient<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CostEstimates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CostEstimateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CostEstimates
+     * const costEstimates = await prisma.costEstimate.findMany()
+     * 
+     * // Get first 10 CostEstimates
+     * const costEstimates = await prisma.costEstimate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const costEstimateWithIdOnly = await prisma.costEstimate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CostEstimateFindManyArgs>(args?: SelectSubset<T, CostEstimateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CostEstimate.
+     * @param {CostEstimateCreateArgs} args - Arguments to create a CostEstimate.
+     * @example
+     * // Create one CostEstimate
+     * const CostEstimate = await prisma.costEstimate.create({
+     *   data: {
+     *     // ... data to create a CostEstimate
+     *   }
+     * })
+     * 
+     */
+    create<T extends CostEstimateCreateArgs>(args: SelectSubset<T, CostEstimateCreateArgs<ExtArgs>>): Prisma__CostEstimateClient<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CostEstimates.
+     * @param {CostEstimateCreateManyArgs} args - Arguments to create many CostEstimates.
+     * @example
+     * // Create many CostEstimates
+     * const costEstimate = await prisma.costEstimate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CostEstimateCreateManyArgs>(args?: SelectSubset<T, CostEstimateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CostEstimates and returns the data saved in the database.
+     * @param {CostEstimateCreateManyAndReturnArgs} args - Arguments to create many CostEstimates.
+     * @example
+     * // Create many CostEstimates
+     * const costEstimate = await prisma.costEstimate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CostEstimates and only return the `id`
+     * const costEstimateWithIdOnly = await prisma.costEstimate.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CostEstimateCreateManyAndReturnArgs>(args?: SelectSubset<T, CostEstimateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CostEstimate.
+     * @param {CostEstimateDeleteArgs} args - Arguments to delete one CostEstimate.
+     * @example
+     * // Delete one CostEstimate
+     * const CostEstimate = await prisma.costEstimate.delete({
+     *   where: {
+     *     // ... filter to delete one CostEstimate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CostEstimateDeleteArgs>(args: SelectSubset<T, CostEstimateDeleteArgs<ExtArgs>>): Prisma__CostEstimateClient<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CostEstimate.
+     * @param {CostEstimateUpdateArgs} args - Arguments to update one CostEstimate.
+     * @example
+     * // Update one CostEstimate
+     * const costEstimate = await prisma.costEstimate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CostEstimateUpdateArgs>(args: SelectSubset<T, CostEstimateUpdateArgs<ExtArgs>>): Prisma__CostEstimateClient<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CostEstimates.
+     * @param {CostEstimateDeleteManyArgs} args - Arguments to filter CostEstimates to delete.
+     * @example
+     * // Delete a few CostEstimates
+     * const { count } = await prisma.costEstimate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CostEstimateDeleteManyArgs>(args?: SelectSubset<T, CostEstimateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CostEstimates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CostEstimateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CostEstimates
+     * const costEstimate = await prisma.costEstimate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CostEstimateUpdateManyArgs>(args: SelectSubset<T, CostEstimateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CostEstimates and returns the data updated in the database.
+     * @param {CostEstimateUpdateManyAndReturnArgs} args - Arguments to update many CostEstimates.
+     * @example
+     * // Update many CostEstimates
+     * const costEstimate = await prisma.costEstimate.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CostEstimates and only return the `id`
+     * const costEstimateWithIdOnly = await prisma.costEstimate.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CostEstimateUpdateManyAndReturnArgs>(args: SelectSubset<T, CostEstimateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CostEstimate.
+     * @param {CostEstimateUpsertArgs} args - Arguments to update or create a CostEstimate.
+     * @example
+     * // Update or create a CostEstimate
+     * const costEstimate = await prisma.costEstimate.upsert({
+     *   create: {
+     *     // ... data to create a CostEstimate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CostEstimate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CostEstimateUpsertArgs>(args: SelectSubset<T, CostEstimateUpsertArgs<ExtArgs>>): Prisma__CostEstimateClient<$Result.GetResult<Prisma.$CostEstimatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CostEstimates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CostEstimateCountArgs} args - Arguments to filter CostEstimates to count.
+     * @example
+     * // Count the number of CostEstimates
+     * const count = await prisma.costEstimate.count({
+     *   where: {
+     *     // ... the filter for the CostEstimates we want to count
+     *   }
+     * })
+    **/
+    count<T extends CostEstimateCountArgs>(
+      args?: Subset<T, CostEstimateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CostEstimateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CostEstimate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CostEstimateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CostEstimateAggregateArgs>(args: Subset<T, CostEstimateAggregateArgs>): Prisma.PrismaPromise<GetCostEstimateAggregateType<T>>
+
+    /**
+     * Group by CostEstimate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CostEstimateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CostEstimateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CostEstimateGroupByArgs['orderBy'] }
+        : { orderBy?: CostEstimateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CostEstimateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCostEstimateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CostEstimate model
+   */
+  readonly fields: CostEstimateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CostEstimate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CostEstimateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CostEstimate model
+   */
+  interface CostEstimateFieldRefs {
+    readonly id: FieldRef<"CostEstimate", 'String'>
+    readonly projectId: FieldRef<"CostEstimate", 'String'>
+    readonly materialCost: FieldRef<"CostEstimate", 'Float'>
+    readonly labourCost: FieldRef<"CostEstimate", 'Float'>
+    readonly deliveryCost: FieldRef<"CostEstimate", 'Float'>
+    readonly overhead: FieldRef<"CostEstimate", 'Float'>
+    readonly subtotal: FieldRef<"CostEstimate", 'Float'>
+    readonly profitMarginPercent: FieldRef<"CostEstimate", 'Float'>
+    readonly profitAmount: FieldRef<"CostEstimate", 'Float'>
+    readonly grandTotal: FieldRef<"CostEstimate", 'Float'>
+    readonly createdAt: FieldRef<"CostEstimate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CostEstimate findUnique
+   */
+  export type CostEstimateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which CostEstimate to fetch.
+     */
+    where: CostEstimateWhereUniqueInput
+  }
+
+  /**
+   * CostEstimate findUniqueOrThrow
+   */
+  export type CostEstimateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which CostEstimate to fetch.
+     */
+    where: CostEstimateWhereUniqueInput
+  }
+
+  /**
+   * CostEstimate findFirst
+   */
+  export type CostEstimateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which CostEstimate to fetch.
+     */
+    where?: CostEstimateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CostEstimates to fetch.
+     */
+    orderBy?: CostEstimateOrderByWithRelationInput | CostEstimateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CostEstimates.
+     */
+    cursor?: CostEstimateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CostEstimates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CostEstimates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CostEstimates.
+     */
+    distinct?: CostEstimateScalarFieldEnum | CostEstimateScalarFieldEnum[]
+  }
+
+  /**
+   * CostEstimate findFirstOrThrow
+   */
+  export type CostEstimateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which CostEstimate to fetch.
+     */
+    where?: CostEstimateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CostEstimates to fetch.
+     */
+    orderBy?: CostEstimateOrderByWithRelationInput | CostEstimateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CostEstimates.
+     */
+    cursor?: CostEstimateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CostEstimates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CostEstimates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CostEstimates.
+     */
+    distinct?: CostEstimateScalarFieldEnum | CostEstimateScalarFieldEnum[]
+  }
+
+  /**
+   * CostEstimate findMany
+   */
+  export type CostEstimateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * Filter, which CostEstimates to fetch.
+     */
+    where?: CostEstimateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CostEstimates to fetch.
+     */
+    orderBy?: CostEstimateOrderByWithRelationInput | CostEstimateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CostEstimates.
+     */
+    cursor?: CostEstimateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CostEstimates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CostEstimates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CostEstimates.
+     */
+    distinct?: CostEstimateScalarFieldEnum | CostEstimateScalarFieldEnum[]
+  }
+
+  /**
+   * CostEstimate create
+   */
+  export type CostEstimateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CostEstimate.
+     */
+    data: XOR<CostEstimateCreateInput, CostEstimateUncheckedCreateInput>
+  }
+
+  /**
+   * CostEstimate createMany
+   */
+  export type CostEstimateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CostEstimates.
+     */
+    data: CostEstimateCreateManyInput | CostEstimateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CostEstimate createManyAndReturn
+   */
+  export type CostEstimateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * The data used to create many CostEstimates.
+     */
+    data: CostEstimateCreateManyInput | CostEstimateCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CostEstimate update
+   */
+  export type CostEstimateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CostEstimate.
+     */
+    data: XOR<CostEstimateUpdateInput, CostEstimateUncheckedUpdateInput>
+    /**
+     * Choose, which CostEstimate to update.
+     */
+    where: CostEstimateWhereUniqueInput
+  }
+
+  /**
+   * CostEstimate updateMany
+   */
+  export type CostEstimateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CostEstimates.
+     */
+    data: XOR<CostEstimateUpdateManyMutationInput, CostEstimateUncheckedUpdateManyInput>
+    /**
+     * Filter which CostEstimates to update
+     */
+    where?: CostEstimateWhereInput
+    /**
+     * Limit how many CostEstimates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CostEstimate updateManyAndReturn
+   */
+  export type CostEstimateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * The data used to update CostEstimates.
+     */
+    data: XOR<CostEstimateUpdateManyMutationInput, CostEstimateUncheckedUpdateManyInput>
+    /**
+     * Filter which CostEstimates to update
+     */
+    where?: CostEstimateWhereInput
+    /**
+     * Limit how many CostEstimates to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CostEstimate upsert
+   */
+  export type CostEstimateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CostEstimate to update in case it exists.
+     */
+    where: CostEstimateWhereUniqueInput
+    /**
+     * In case the CostEstimate found by the `where` argument doesn't exist, create a new CostEstimate with this data.
+     */
+    create: XOR<CostEstimateCreateInput, CostEstimateUncheckedCreateInput>
+    /**
+     * In case the CostEstimate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CostEstimateUpdateInput, CostEstimateUncheckedUpdateInput>
+  }
+
+  /**
+   * CostEstimate delete
+   */
+  export type CostEstimateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+    /**
+     * Filter which CostEstimate to delete.
+     */
+    where: CostEstimateWhereUniqueInput
+  }
+
+  /**
+   * CostEstimate deleteMany
+   */
+  export type CostEstimateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CostEstimates to delete
+     */
+    where?: CostEstimateWhereInput
+    /**
+     * Limit how many CostEstimates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CostEstimate without action
+   */
+  export type CostEstimateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CostEstimate
+     */
+    select?: CostEstimateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CostEstimate
+     */
+    omit?: CostEstimateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CostEstimateInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -8205,6 +9536,23 @@ export namespace Prisma {
   };
 
   export type MaterialBreakdownScalarFieldEnum = (typeof MaterialBreakdownScalarFieldEnum)[keyof typeof MaterialBreakdownScalarFieldEnum]
+
+
+  export const CostEstimateScalarFieldEnum: {
+    id: 'id',
+    projectId: 'projectId',
+    materialCost: 'materialCost',
+    labourCost: 'labourCost',
+    deliveryCost: 'deliveryCost',
+    overhead: 'overhead',
+    subtotal: 'subtotal',
+    profitMarginPercent: 'profitMarginPercent',
+    profitAmount: 'profitAmount',
+    grandTotal: 'grandTotal',
+    createdAt: 'createdAt'
+  };
+
+  export type CostEstimateScalarFieldEnum = (typeof CostEstimateScalarFieldEnum)[keyof typeof CostEstimateScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -8409,6 +9757,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Project"> | Date | string
     owner?: XOR<UserScalarRelationFilter, UserWhereInput>
     designs?: DesignListRelationFilter
+    costEstimates?: CostEstimateListRelationFilter
   }
 
   export type ProjectOrderByWithRelationInput = {
@@ -8425,6 +9774,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     owner?: UserOrderByWithRelationInput
     designs?: DesignOrderByRelationAggregateInput
+    costEstimates?: CostEstimateOrderByRelationAggregateInput
   }
 
   export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -8444,6 +9794,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Project"> | Date | string
     owner?: XOR<UserScalarRelationFilter, UserWhereInput>
     designs?: DesignListRelationFilter
+    costEstimates?: CostEstimateListRelationFilter
   }, "id">
 
   export type ProjectOrderByWithAggregationInput = {
@@ -8737,6 +10088,93 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"MaterialBreakdown"> | Date | string
   }
 
+  export type CostEstimateWhereInput = {
+    AND?: CostEstimateWhereInput | CostEstimateWhereInput[]
+    OR?: CostEstimateWhereInput[]
+    NOT?: CostEstimateWhereInput | CostEstimateWhereInput[]
+    id?: StringFilter<"CostEstimate"> | string
+    projectId?: StringFilter<"CostEstimate"> | string
+    materialCost?: FloatFilter<"CostEstimate"> | number
+    labourCost?: FloatFilter<"CostEstimate"> | number
+    deliveryCost?: FloatFilter<"CostEstimate"> | number
+    overhead?: FloatFilter<"CostEstimate"> | number
+    subtotal?: FloatFilter<"CostEstimate"> | number
+    profitMarginPercent?: FloatFilter<"CostEstimate"> | number
+    profitAmount?: FloatFilter<"CostEstimate"> | number
+    grandTotal?: FloatFilter<"CostEstimate"> | number
+    createdAt?: DateTimeFilter<"CostEstimate"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }
+
+  export type CostEstimateOrderByWithRelationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    materialCost?: SortOrder
+    labourCost?: SortOrder
+    deliveryCost?: SortOrder
+    overhead?: SortOrder
+    subtotal?: SortOrder
+    profitMarginPercent?: SortOrder
+    profitAmount?: SortOrder
+    grandTotal?: SortOrder
+    createdAt?: SortOrder
+    project?: ProjectOrderByWithRelationInput
+  }
+
+  export type CostEstimateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CostEstimateWhereInput | CostEstimateWhereInput[]
+    OR?: CostEstimateWhereInput[]
+    NOT?: CostEstimateWhereInput | CostEstimateWhereInput[]
+    projectId?: StringFilter<"CostEstimate"> | string
+    materialCost?: FloatFilter<"CostEstimate"> | number
+    labourCost?: FloatFilter<"CostEstimate"> | number
+    deliveryCost?: FloatFilter<"CostEstimate"> | number
+    overhead?: FloatFilter<"CostEstimate"> | number
+    subtotal?: FloatFilter<"CostEstimate"> | number
+    profitMarginPercent?: FloatFilter<"CostEstimate"> | number
+    profitAmount?: FloatFilter<"CostEstimate"> | number
+    grandTotal?: FloatFilter<"CostEstimate"> | number
+    createdAt?: DateTimeFilter<"CostEstimate"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }, "id">
+
+  export type CostEstimateOrderByWithAggregationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    materialCost?: SortOrder
+    labourCost?: SortOrder
+    deliveryCost?: SortOrder
+    overhead?: SortOrder
+    subtotal?: SortOrder
+    profitMarginPercent?: SortOrder
+    profitAmount?: SortOrder
+    grandTotal?: SortOrder
+    createdAt?: SortOrder
+    _count?: CostEstimateCountOrderByAggregateInput
+    _avg?: CostEstimateAvgOrderByAggregateInput
+    _max?: CostEstimateMaxOrderByAggregateInput
+    _min?: CostEstimateMinOrderByAggregateInput
+    _sum?: CostEstimateSumOrderByAggregateInput
+  }
+
+  export type CostEstimateScalarWhereWithAggregatesInput = {
+    AND?: CostEstimateScalarWhereWithAggregatesInput | CostEstimateScalarWhereWithAggregatesInput[]
+    OR?: CostEstimateScalarWhereWithAggregatesInput[]
+    NOT?: CostEstimateScalarWhereWithAggregatesInput | CostEstimateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CostEstimate"> | string
+    projectId?: StringWithAggregatesFilter<"CostEstimate"> | string
+    materialCost?: FloatWithAggregatesFilter<"CostEstimate"> | number
+    labourCost?: FloatWithAggregatesFilter<"CostEstimate"> | number
+    deliveryCost?: FloatWithAggregatesFilter<"CostEstimate"> | number
+    overhead?: FloatWithAggregatesFilter<"CostEstimate"> | number
+    subtotal?: FloatWithAggregatesFilter<"CostEstimate"> | number
+    profitMarginPercent?: FloatWithAggregatesFilter<"CostEstimate"> | number
+    profitAmount?: FloatWithAggregatesFilter<"CostEstimate"> | number
+    grandTotal?: FloatWithAggregatesFilter<"CostEstimate"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"CostEstimate"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -8817,6 +10255,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     owner: UserCreateNestedOneWithoutProjectsInput
     designs?: DesignCreateNestedManyWithoutProjectInput
+    costEstimates?: CostEstimateCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateInput = {
@@ -8832,6 +10271,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     designs?: DesignUncheckedCreateNestedManyWithoutProjectInput
+    costEstimates?: CostEstimateUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUpdateInput = {
@@ -8847,6 +10287,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
     designs?: DesignUpdateManyWithoutProjectNestedInput
+    costEstimates?: CostEstimateUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateInput = {
@@ -8862,6 +10303,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     designs?: DesignUncheckedUpdateManyWithoutProjectNestedInput
+    costEstimates?: CostEstimateUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectCreateManyInput = {
@@ -9176,6 +10618,103 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CostEstimateCreateInput = {
+    id?: string
+    materialCost: number
+    labourCost: number
+    deliveryCost: number
+    overhead: number
+    subtotal: number
+    profitMarginPercent: number
+    profitAmount: number
+    grandTotal: number
+    createdAt?: Date | string
+    project: ProjectCreateNestedOneWithoutCostEstimatesInput
+  }
+
+  export type CostEstimateUncheckedCreateInput = {
+    id?: string
+    projectId: string
+    materialCost: number
+    labourCost: number
+    deliveryCost: number
+    overhead: number
+    subtotal: number
+    profitMarginPercent: number
+    profitAmount: number
+    grandTotal: number
+    createdAt?: Date | string
+  }
+
+  export type CostEstimateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    materialCost?: FloatFieldUpdateOperationsInput | number
+    labourCost?: FloatFieldUpdateOperationsInput | number
+    deliveryCost?: FloatFieldUpdateOperationsInput | number
+    overhead?: FloatFieldUpdateOperationsInput | number
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    profitMarginPercent?: FloatFieldUpdateOperationsInput | number
+    profitAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutCostEstimatesNestedInput
+  }
+
+  export type CostEstimateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    materialCost?: FloatFieldUpdateOperationsInput | number
+    labourCost?: FloatFieldUpdateOperationsInput | number
+    deliveryCost?: FloatFieldUpdateOperationsInput | number
+    overhead?: FloatFieldUpdateOperationsInput | number
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    profitMarginPercent?: FloatFieldUpdateOperationsInput | number
+    profitAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CostEstimateCreateManyInput = {
+    id?: string
+    projectId: string
+    materialCost: number
+    labourCost: number
+    deliveryCost: number
+    overhead: number
+    subtotal: number
+    profitMarginPercent: number
+    profitAmount: number
+    grandTotal: number
+    createdAt?: Date | string
+  }
+
+  export type CostEstimateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    materialCost?: FloatFieldUpdateOperationsInput | number
+    labourCost?: FloatFieldUpdateOperationsInput | number
+    deliveryCost?: FloatFieldUpdateOperationsInput | number
+    overhead?: FloatFieldUpdateOperationsInput | number
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    profitMarginPercent?: FloatFieldUpdateOperationsInput | number
+    profitAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CostEstimateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    materialCost?: FloatFieldUpdateOperationsInput | number
+    labourCost?: FloatFieldUpdateOperationsInput | number
+    deliveryCost?: FloatFieldUpdateOperationsInput | number
+    overhead?: FloatFieldUpdateOperationsInput | number
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    profitMarginPercent?: FloatFieldUpdateOperationsInput | number
+    profitAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -9331,7 +10870,17 @@ export namespace Prisma {
     none?: DesignWhereInput
   }
 
+  export type CostEstimateListRelationFilter = {
+    every?: CostEstimateWhereInput
+    some?: CostEstimateWhereInput
+    none?: CostEstimateWhereInput
+  }
+
   export type DesignOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CostEstimateOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -9629,6 +11178,97 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type CostEstimateCountOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    materialCost?: SortOrder
+    labourCost?: SortOrder
+    deliveryCost?: SortOrder
+    overhead?: SortOrder
+    subtotal?: SortOrder
+    profitMarginPercent?: SortOrder
+    profitAmount?: SortOrder
+    grandTotal?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CostEstimateAvgOrderByAggregateInput = {
+    materialCost?: SortOrder
+    labourCost?: SortOrder
+    deliveryCost?: SortOrder
+    overhead?: SortOrder
+    subtotal?: SortOrder
+    profitMarginPercent?: SortOrder
+    profitAmount?: SortOrder
+    grandTotal?: SortOrder
+  }
+
+  export type CostEstimateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    materialCost?: SortOrder
+    labourCost?: SortOrder
+    deliveryCost?: SortOrder
+    overhead?: SortOrder
+    subtotal?: SortOrder
+    profitMarginPercent?: SortOrder
+    profitAmount?: SortOrder
+    grandTotal?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CostEstimateMinOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    materialCost?: SortOrder
+    labourCost?: SortOrder
+    deliveryCost?: SortOrder
+    overhead?: SortOrder
+    subtotal?: SortOrder
+    profitMarginPercent?: SortOrder
+    profitAmount?: SortOrder
+    grandTotal?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CostEstimateSumOrderByAggregateInput = {
+    materialCost?: SortOrder
+    labourCost?: SortOrder
+    deliveryCost?: SortOrder
+    overhead?: SortOrder
+    subtotal?: SortOrder
+    profitMarginPercent?: SortOrder
+    profitAmount?: SortOrder
+    grandTotal?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
   export type ProjectCreateNestedManyWithoutOwnerInput = {
     create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
@@ -9696,11 +11336,25 @@ export namespace Prisma {
     connect?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
   }
 
+  export type CostEstimateCreateNestedManyWithoutProjectInput = {
+    create?: XOR<CostEstimateCreateWithoutProjectInput, CostEstimateUncheckedCreateWithoutProjectInput> | CostEstimateCreateWithoutProjectInput[] | CostEstimateUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: CostEstimateCreateOrConnectWithoutProjectInput | CostEstimateCreateOrConnectWithoutProjectInput[]
+    createMany?: CostEstimateCreateManyProjectInputEnvelope
+    connect?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+  }
+
   export type DesignUncheckedCreateNestedManyWithoutProjectInput = {
     create?: XOR<DesignCreateWithoutProjectInput, DesignUncheckedCreateWithoutProjectInput> | DesignCreateWithoutProjectInput[] | DesignUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: DesignCreateOrConnectWithoutProjectInput | DesignCreateOrConnectWithoutProjectInput[]
     createMany?: DesignCreateManyProjectInputEnvelope
     connect?: DesignWhereUniqueInput | DesignWhereUniqueInput[]
+  }
+
+  export type CostEstimateUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<CostEstimateCreateWithoutProjectInput, CostEstimateUncheckedCreateWithoutProjectInput> | CostEstimateCreateWithoutProjectInput[] | CostEstimateUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: CostEstimateCreateOrConnectWithoutProjectInput | CostEstimateCreateOrConnectWithoutProjectInput[]
+    createMany?: CostEstimateCreateManyProjectInputEnvelope
+    connect?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
   }
 
   export type NullableFloatFieldUpdateOperationsInput = {
@@ -9733,6 +11387,20 @@ export namespace Prisma {
     deleteMany?: DesignScalarWhereInput | DesignScalarWhereInput[]
   }
 
+  export type CostEstimateUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<CostEstimateCreateWithoutProjectInput, CostEstimateUncheckedCreateWithoutProjectInput> | CostEstimateCreateWithoutProjectInput[] | CostEstimateUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: CostEstimateCreateOrConnectWithoutProjectInput | CostEstimateCreateOrConnectWithoutProjectInput[]
+    upsert?: CostEstimateUpsertWithWhereUniqueWithoutProjectInput | CostEstimateUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: CostEstimateCreateManyProjectInputEnvelope
+    set?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+    disconnect?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+    delete?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+    connect?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+    update?: CostEstimateUpdateWithWhereUniqueWithoutProjectInput | CostEstimateUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: CostEstimateUpdateManyWithWhereWithoutProjectInput | CostEstimateUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: CostEstimateScalarWhereInput | CostEstimateScalarWhereInput[]
+  }
+
   export type DesignUncheckedUpdateManyWithoutProjectNestedInput = {
     create?: XOR<DesignCreateWithoutProjectInput, DesignUncheckedCreateWithoutProjectInput> | DesignCreateWithoutProjectInput[] | DesignUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: DesignCreateOrConnectWithoutProjectInput | DesignCreateOrConnectWithoutProjectInput[]
@@ -9745,6 +11413,20 @@ export namespace Prisma {
     update?: DesignUpdateWithWhereUniqueWithoutProjectInput | DesignUpdateWithWhereUniqueWithoutProjectInput[]
     updateMany?: DesignUpdateManyWithWhereWithoutProjectInput | DesignUpdateManyWithWhereWithoutProjectInput[]
     deleteMany?: DesignScalarWhereInput | DesignScalarWhereInput[]
+  }
+
+  export type CostEstimateUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<CostEstimateCreateWithoutProjectInput, CostEstimateUncheckedCreateWithoutProjectInput> | CostEstimateCreateWithoutProjectInput[] | CostEstimateUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: CostEstimateCreateOrConnectWithoutProjectInput | CostEstimateCreateOrConnectWithoutProjectInput[]
+    upsert?: CostEstimateUpsertWithWhereUniqueWithoutProjectInput | CostEstimateUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: CostEstimateCreateManyProjectInputEnvelope
+    set?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+    disconnect?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+    delete?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+    connect?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
+    update?: CostEstimateUpdateWithWhereUniqueWithoutProjectInput | CostEstimateUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: CostEstimateUpdateManyWithWhereWithoutProjectInput | CostEstimateUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: CostEstimateScalarWhereInput | CostEstimateScalarWhereInput[]
   }
 
   export type FurnitureTypeCreatevalidMaterialsInput = {
@@ -9884,6 +11566,28 @@ export namespace Prisma {
     upsert?: DesignUpsertWithoutMaterialBreakdownInput
     connect?: DesignWhereUniqueInput
     update?: XOR<XOR<DesignUpdateToOneWithWhereWithoutMaterialBreakdownInput, DesignUpdateWithoutMaterialBreakdownInput>, DesignUncheckedUpdateWithoutMaterialBreakdownInput>
+  }
+
+  export type ProjectCreateNestedOneWithoutCostEstimatesInput = {
+    create?: XOR<ProjectCreateWithoutCostEstimatesInput, ProjectUncheckedCreateWithoutCostEstimatesInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutCostEstimatesInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type ProjectUpdateOneRequiredWithoutCostEstimatesNestedInput = {
+    create?: XOR<ProjectCreateWithoutCostEstimatesInput, ProjectUncheckedCreateWithoutCostEstimatesInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutCostEstimatesInput
+    upsert?: ProjectUpsertWithoutCostEstimatesInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutCostEstimatesInput, ProjectUpdateWithoutCostEstimatesInput>, ProjectUncheckedUpdateWithoutCostEstimatesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -10058,6 +11762,33 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
   export type ProjectCreateWithoutOwnerInput = {
     id?: string
     clientName?: string | null
@@ -10070,6 +11801,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     designs?: DesignCreateNestedManyWithoutProjectInput
+    costEstimates?: CostEstimateCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutOwnerInput = {
@@ -10084,6 +11816,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     designs?: DesignUncheckedCreateNestedManyWithoutProjectInput
+    costEstimates?: CostEstimateUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutOwnerInput = {
@@ -10184,6 +11917,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CostEstimateCreateWithoutProjectInput = {
+    id?: string
+    materialCost: number
+    labourCost: number
+    deliveryCost: number
+    overhead: number
+    subtotal: number
+    profitMarginPercent: number
+    profitAmount: number
+    grandTotal: number
+    createdAt?: Date | string
+  }
+
+  export type CostEstimateUncheckedCreateWithoutProjectInput = {
+    id?: string
+    materialCost: number
+    labourCost: number
+    deliveryCost: number
+    overhead: number
+    subtotal: number
+    profitMarginPercent: number
+    profitAmount: number
+    grandTotal: number
+    createdAt?: Date | string
+  }
+
+  export type CostEstimateCreateOrConnectWithoutProjectInput = {
+    where: CostEstimateWhereUniqueInput
+    create: XOR<CostEstimateCreateWithoutProjectInput, CostEstimateUncheckedCreateWithoutProjectInput>
+  }
+
+  export type CostEstimateCreateManyProjectInputEnvelope = {
+    data: CostEstimateCreateManyProjectInput | CostEstimateCreateManyProjectInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutProjectsInput = {
     update: XOR<UserUpdateWithoutProjectsInput, UserUncheckedUpdateWithoutProjectsInput>
     create: XOR<UserCreateWithoutProjectsInput, UserUncheckedCreateWithoutProjectsInput>
@@ -10242,6 +12011,39 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Design"> | Date | string
   }
 
+  export type CostEstimateUpsertWithWhereUniqueWithoutProjectInput = {
+    where: CostEstimateWhereUniqueInput
+    update: XOR<CostEstimateUpdateWithoutProjectInput, CostEstimateUncheckedUpdateWithoutProjectInput>
+    create: XOR<CostEstimateCreateWithoutProjectInput, CostEstimateUncheckedCreateWithoutProjectInput>
+  }
+
+  export type CostEstimateUpdateWithWhereUniqueWithoutProjectInput = {
+    where: CostEstimateWhereUniqueInput
+    data: XOR<CostEstimateUpdateWithoutProjectInput, CostEstimateUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type CostEstimateUpdateManyWithWhereWithoutProjectInput = {
+    where: CostEstimateScalarWhereInput
+    data: XOR<CostEstimateUpdateManyMutationInput, CostEstimateUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type CostEstimateScalarWhereInput = {
+    AND?: CostEstimateScalarWhereInput | CostEstimateScalarWhereInput[]
+    OR?: CostEstimateScalarWhereInput[]
+    NOT?: CostEstimateScalarWhereInput | CostEstimateScalarWhereInput[]
+    id?: StringFilter<"CostEstimate"> | string
+    projectId?: StringFilter<"CostEstimate"> | string
+    materialCost?: FloatFilter<"CostEstimate"> | number
+    labourCost?: FloatFilter<"CostEstimate"> | number
+    deliveryCost?: FloatFilter<"CostEstimate"> | number
+    overhead?: FloatFilter<"CostEstimate"> | number
+    subtotal?: FloatFilter<"CostEstimate"> | number
+    profitMarginPercent?: FloatFilter<"CostEstimate"> | number
+    profitAmount?: FloatFilter<"CostEstimate"> | number
+    grandTotal?: FloatFilter<"CostEstimate"> | number
+    createdAt?: DateTimeFilter<"CostEstimate"> | Date | string
+  }
+
   export type ProjectCreateWithoutDesignsInput = {
     id?: string
     clientName?: string | null
@@ -10254,6 +12056,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     owner: UserCreateNestedOneWithoutProjectsInput
+    costEstimates?: CostEstimateCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectUncheckedCreateWithoutDesignsInput = {
@@ -10268,6 +12071,7 @@ export namespace Prisma {
     status?: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    costEstimates?: CostEstimateUncheckedCreateNestedManyWithoutProjectInput
   }
 
   export type ProjectCreateOrConnectWithoutDesignsInput = {
@@ -10346,6 +12150,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    costEstimates?: CostEstimateUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutDesignsInput = {
@@ -10360,6 +12165,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    costEstimates?: CostEstimateUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type EditHistoryUpsertWithWhereUniqueWithoutDesignInput = {
@@ -10536,6 +12342,82 @@ export namespace Prisma {
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
   }
 
+  export type ProjectCreateWithoutCostEstimatesInput = {
+    id?: string
+    clientName?: string | null
+    furnitureType?: string | null
+    material?: string | null
+    roomWidth?: number | null
+    roomHeight?: number | null
+    roomDepth?: number | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    owner: UserCreateNestedOneWithoutProjectsInput
+    designs?: DesignCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutCostEstimatesInput = {
+    id?: string
+    ownerId: string
+    clientName?: string | null
+    furnitureType?: string | null
+    material?: string | null
+    roomWidth?: number | null
+    roomHeight?: number | null
+    roomDepth?: number | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    designs?: DesignUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutCostEstimatesInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutCostEstimatesInput, ProjectUncheckedCreateWithoutCostEstimatesInput>
+  }
+
+  export type ProjectUpsertWithoutCostEstimatesInput = {
+    update: XOR<ProjectUpdateWithoutCostEstimatesInput, ProjectUncheckedUpdateWithoutCostEstimatesInput>
+    create: XOR<ProjectCreateWithoutCostEstimatesInput, ProjectUncheckedCreateWithoutCostEstimatesInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutCostEstimatesInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutCostEstimatesInput, ProjectUncheckedUpdateWithoutCostEstimatesInput>
+  }
+
+  export type ProjectUpdateWithoutCostEstimatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
+    roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    designs?: DesignUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutCostEstimatesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
+    material?: NullableStringFieldUpdateOperationsInput | string | null
+    roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomHeight?: NullableFloatFieldUpdateOperationsInput | number | null
+    roomDepth?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    designs?: DesignUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
   export type ProjectCreateManyOwnerInput = {
     id?: string
     clientName?: string | null
@@ -10561,6 +12443,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     designs?: DesignUpdateManyWithoutProjectNestedInput
+    costEstimates?: CostEstimateUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutOwnerInput = {
@@ -10575,6 +12458,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     designs?: DesignUncheckedUpdateManyWithoutProjectNestedInput
+    costEstimates?: CostEstimateUncheckedUpdateManyWithoutProjectNestedInput
   }
 
   export type ProjectUncheckedUpdateManyWithoutOwnerInput = {
@@ -10596,6 +12480,19 @@ export namespace Prisma {
     imageUrl?: string | null
     furnitureType?: string | null
     isConfirmed?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CostEstimateCreateManyProjectInput = {
+    id?: string
+    materialCost: number
+    labourCost: number
+    deliveryCost: number
+    overhead: number
+    subtotal: number
+    profitMarginPercent: number
+    profitAmount: number
+    grandTotal: number
     createdAt?: Date | string
   }
 
@@ -10627,6 +12524,45 @@ export namespace Prisma {
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CostEstimateUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    materialCost?: FloatFieldUpdateOperationsInput | number
+    labourCost?: FloatFieldUpdateOperationsInput | number
+    deliveryCost?: FloatFieldUpdateOperationsInput | number
+    overhead?: FloatFieldUpdateOperationsInput | number
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    profitMarginPercent?: FloatFieldUpdateOperationsInput | number
+    profitAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CostEstimateUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    materialCost?: FloatFieldUpdateOperationsInput | number
+    labourCost?: FloatFieldUpdateOperationsInput | number
+    deliveryCost?: FloatFieldUpdateOperationsInput | number
+    overhead?: FloatFieldUpdateOperationsInput | number
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    profitMarginPercent?: FloatFieldUpdateOperationsInput | number
+    profitAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CostEstimateUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    materialCost?: FloatFieldUpdateOperationsInput | number
+    labourCost?: FloatFieldUpdateOperationsInput | number
+    deliveryCost?: FloatFieldUpdateOperationsInput | number
+    overhead?: FloatFieldUpdateOperationsInput | number
+    subtotal?: FloatFieldUpdateOperationsInput | number
+    profitMarginPercent?: FloatFieldUpdateOperationsInput | number
+    profitAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
