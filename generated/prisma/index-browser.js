@@ -126,7 +126,9 @@ exports.Prisma.UserScalarFieldEnum = {
   password: 'password',
   fullName: 'fullName',
   businessName: 'businessName',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  creditBalance: 'creditBalance',
+  isAdmin: 'isAdmin'
 };
 
 exports.Prisma.ProjectScalarFieldEnum = {
@@ -195,6 +197,14 @@ exports.Prisma.CostEstimateScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.CreditTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  amount: 'amount',
+  reason: 'reason',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -228,7 +238,8 @@ exports.Prisma.ModelName = {
   Design: 'Design',
   EditHistory: 'EditHistory',
   MaterialBreakdown: 'MaterialBreakdown',
-  CostEstimate: 'CostEstimate'
+  CostEstimate: 'CostEstimate',
+  CreditTransaction: 'CreditTransaction'
 };
 
 /**

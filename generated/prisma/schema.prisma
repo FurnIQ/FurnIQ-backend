@@ -13,13 +13,16 @@ datasource db {
 }
 
 model User {
-  id           String    @id @default(uuid())
-  email        String    @unique
-  password     String
-  fullName     String?
-  businessName String?
-  createdAt    DateTime  @default(now())
-  projects     Project[]
+  id                 String              @id @default(uuid())
+  email              String              @unique
+  password           String
+  fullName           String?
+  businessName       String?
+  createdAt          DateTime            @default(now())
+  projects           Project[]
+  creditBalance      Int                 @default(30)
+  isAdmin            Boolean             @default(false)
+  creditTransactions CreditTransaction[]
 }
 
 model Project {
@@ -97,4 +100,13 @@ model CostEstimate {
   profitAmount        Float
   grandTotal          Float
   createdAt           DateTime @default(now())
+}
+
+model CreditTransaction {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  amount    Int // negative for deduction, positive for top-up/refund
+  reason    String // e.g. "generate_image", "edit_design", "refund", "manual_topup"
+  createdAt DateTime @default(now())
 }

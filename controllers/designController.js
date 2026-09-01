@@ -5,6 +5,8 @@ const { runAllChecks } = require('../services/validationService');
 const { buildDescription } = require('../services/descriptionBuilder');
 const { generateImage } = require('../services/imageGenService');
 const { uploadToCloudinary } = require('../services/imageService');
+const { checkAndDeductCredits, refundCredits } = require('../services/creditService');
+
 
 
 const MAX_RETRIES = 2;
@@ -105,40 +107,54 @@ const generateDesign = async (req, res) => {
   }
 };
 
+const GENERATE_IMAGE_COST = 20;
+
 const generateDesignImage = async (req, res) => {
   try {
-    const { id } = req.params; // this is the projectId
+    const { id } = req.params;
 
     const project = await prisma.project.findUnique({ where: { id } });
-
     if (!project || project.ownerId !== req.userId) {
       return res.status(404).json({ message: 'Project not found' });
     }
 
-    // Get the most recent design for this project
     const design = await prisma.design.findFirst({
       where: { projectId: id },
       orderBy: { createdAt: 'desc' },
     });
-
     if (!design) {
       return res.status(404).json({ message: 'No design found for this project. Generate a design first.' });
     }
 
-    const description = buildDescription(design.componentJson);
-    const base64Image = await generateImage(description);
-    const imageUrl = await uploadToCloudinary(base64Image);
+    // deduct BEFORE calling OpenAI
+    try {
+      await checkAndDeductCredits(req.userId, GENERATE_IMAGE_COST, 'generate_image');
+    } catch (creditError) {
+      return res.status(402).json({ message: creditError.message });
+    }
 
-    const updatedDesign = await prisma.design.update({
-      where: { id: design.id },
-      data: { imageUrl },
-    });
+    try {
+      const description = buildDescription(design.componentJson);
+      const base64Image = await generateImage(description);
+      const imageUrl = await uploadToCloudinary(base64Image);
 
-    return res.status(200).json({
-      message: 'Image generated successfully',
-      designId: updatedDesign.id,
-      imageUrl: updatedDesign.imageUrl,
-    });
+      const updatedDesign = await prisma.design.update({
+        where: { id: design.id },
+        data: { imageUrl },
+      });
+
+      return res.status(200).json({
+        message: 'Image generated successfully',
+        designId: updatedDesign.id,
+        imageUrl: updatedDesign.imageUrl,
+      });
+
+    } catch (aiError) {
+      // refund since the paid action actually failed
+      await refundCredits(req.userId, GENERATE_IMAGE_COST, 'generate_image_failed');
+      console.error(aiError);
+      return res.status(500).json({ message: 'Something went wrong generating the image. Your credits have been refunded.' });
+    }
 
   } catch (error) {
     console.error(error);
