@@ -1,9 +1,12 @@
 const prisma = require('../prisma/client');
 const { calculateMaterials } = require('../services/materialCalculator');
+const { checkAndDeductCredits, refundCredits } = require('../services/creditService');
+
+const CONFIRM_COST = 5;
 
 const confirmDesign = async (req, res) => {
   try {
-    const { id } = req.params; // projectId
+    const { id } = req.params;
 
     const project = await prisma.project.findUnique({ where: { id } });
     if (!project || project.ownerId !== req.userId) {
@@ -18,13 +21,24 @@ const confirmDesign = async (req, res) => {
       return res.status(404).json({ message: 'No design found for this project.' });
     }
 
-    const breakdown = calculateMaterials(design.componentJson);
+    try {
+      await checkAndDeductCredits(req.userId, CONFIRM_COST, 'confirm_design');
+    } catch (creditError) {
+      return res.status(402).json({ message: creditError.message });
+    }
+
+    let breakdown;
+    try {
+      breakdown = calculateMaterials(design.componentJson);
+    } catch (calcError) {
+      // refund — calculation itself failed (e.g. missing board size)
+      await refundCredits(req.userId, CONFIRM_COST, 'confirm_design_failed');
+      console.error(calcError);
+      return res.status(400).json({ message: calcError.message });
+    }
 
     const materialBreakdown = await prisma.materialBreakdown.create({
-      data: {
-        designId: design.id,
-        breakdown,
-      },
+      data: { designId: design.id, breakdown },
     });
 
     return res.status(201).json({
@@ -39,9 +53,10 @@ const confirmDesign = async (req, res) => {
   }
 };
 
+// getMaterials stays exactly as before, unchanged — no credit cost, just a read
 const getMaterials = async (req, res) => {
   try {
-    const { id } = req.params; // projectId
+    const { id } = req.params;
 
     const project = await prisma.project.findUnique({ where: { id } });
     if (!project || project.ownerId !== req.userId) {

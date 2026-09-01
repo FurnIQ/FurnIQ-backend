@@ -202,6 +202,8 @@ exports.Prisma.CreditTransactionScalarFieldEnum = {
   userId: 'userId',
   amount: 'amount',
   reason: 'reason',
+  status: 'status',
+  note: 'note',
   createdAt: 'createdAt'
 };
 

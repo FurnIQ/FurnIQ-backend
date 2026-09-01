@@ -1,5 +1,8 @@
 const prisma = require('../prisma/client');
 const { calculateCostEstimate } = require('../services/costEstimator');
+const { checkAndDeductCredits, refundCredits } = require('../services/creditService');
+
+const ESTIMATE_COST = 5;
 
 const estimateCost = async (req, res) => {
   try {
@@ -31,24 +34,24 @@ const estimateCost = async (req, res) => {
       return res.status(400).json({ message: 'No material breakdown found — confirm the design first.' });
     }
 
+    try {
+      await checkAndDeductCredits(req.userId, ESTIMATE_COST, 'cost_estimate');
+    } catch (creditError) {
+      return res.status(402).json({ message: creditError.message });
+    }
+
     let result;
     try {
       result = calculateCostEstimate(materialBreakdownRow.breakdown, {
-        materialPrices,
-        labourCost,
-        deliveryCost,
-        overheadPercent,
-        profitMarginPercent,
+        materialPrices, labourCost, deliveryCost, overheadPercent, profitMarginPercent,
       });
     } catch (calcError) {
+      await refundCredits(req.userId, ESTIMATE_COST, 'cost_estimate_failed');
       return res.status(400).json({ message: calcError.message });
     }
 
     const costEstimate = await prisma.costEstimate.create({
-      data: {
-        projectId: id,
-        ...result,
-      },
+      data: { projectId: id, ...result },
     });
 
     return res.status(201).json({

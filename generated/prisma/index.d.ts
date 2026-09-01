@@ -9658,6 +9658,8 @@ export namespace Prisma {
     userId: string | null
     amount: number | null
     reason: string | null
+    status: string | null
+    note: string | null
     createdAt: Date | null
   }
 
@@ -9666,6 +9668,8 @@ export namespace Prisma {
     userId: string | null
     amount: number | null
     reason: string | null
+    status: string | null
+    note: string | null
     createdAt: Date | null
   }
 
@@ -9674,6 +9678,8 @@ export namespace Prisma {
     userId: number
     amount: number
     reason: number
+    status: number
+    note: number
     createdAt: number
     _all: number
   }
@@ -9692,6 +9698,8 @@ export namespace Prisma {
     userId?: true
     amount?: true
     reason?: true
+    status?: true
+    note?: true
     createdAt?: true
   }
 
@@ -9700,6 +9708,8 @@ export namespace Prisma {
     userId?: true
     amount?: true
     reason?: true
+    status?: true
+    note?: true
     createdAt?: true
   }
 
@@ -9708,6 +9718,8 @@ export namespace Prisma {
     userId?: true
     amount?: true
     reason?: true
+    status?: true
+    note?: true
     createdAt?: true
     _all?: true
   }
@@ -9803,6 +9815,8 @@ export namespace Prisma {
     userId: string
     amount: number
     reason: string
+    status: string
+    note: string | null
     createdAt: Date
     _count: CreditTransactionCountAggregateOutputType | null
     _avg: CreditTransactionAvgAggregateOutputType | null
@@ -9830,6 +9844,8 @@ export namespace Prisma {
     userId?: boolean
     amount?: boolean
     reason?: boolean
+    status?: boolean
+    note?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["creditTransaction"]>
@@ -9839,6 +9855,8 @@ export namespace Prisma {
     userId?: boolean
     amount?: boolean
     reason?: boolean
+    status?: boolean
+    note?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["creditTransaction"]>
@@ -9848,6 +9866,8 @@ export namespace Prisma {
     userId?: boolean
     amount?: boolean
     reason?: boolean
+    status?: boolean
+    note?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["creditTransaction"]>
@@ -9857,10 +9877,12 @@ export namespace Prisma {
     userId?: boolean
     amount?: boolean
     reason?: boolean
+    status?: boolean
+    note?: boolean
     createdAt?: boolean
   }
 
-  export type CreditTransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "amount" | "reason" | "createdAt", ExtArgs["result"]["creditTransaction"]>
+  export type CreditTransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "amount" | "reason" | "status" | "note" | "createdAt", ExtArgs["result"]["creditTransaction"]>
   export type CreditTransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -9881,6 +9903,8 @@ export namespace Prisma {
       userId: string
       amount: number
       reason: string
+      status: string
+      note: string | null
       createdAt: Date
     }, ExtArgs["result"]["creditTransaction"]>
     composites: {}
@@ -10310,6 +10334,8 @@ export namespace Prisma {
     readonly userId: FieldRef<"CreditTransaction", 'String'>
     readonly amount: FieldRef<"CreditTransaction", 'Int'>
     readonly reason: FieldRef<"CreditTransaction", 'String'>
+    readonly status: FieldRef<"CreditTransaction", 'String'>
+    readonly note: FieldRef<"CreditTransaction", 'String'>
     readonly createdAt: FieldRef<"CreditTransaction", 'DateTime'>
   }
     
@@ -10847,6 +10873,8 @@ export namespace Prisma {
     userId: 'userId',
     amount: 'amount',
     reason: 'reason',
+    status: 'status',
+    note: 'note',
     createdAt: 'createdAt'
   };
 
@@ -11496,6 +11524,8 @@ export namespace Prisma {
     userId?: StringFilter<"CreditTransaction"> | string
     amount?: IntFilter<"CreditTransaction"> | number
     reason?: StringFilter<"CreditTransaction"> | string
+    status?: StringFilter<"CreditTransaction"> | string
+    note?: StringNullableFilter<"CreditTransaction"> | string | null
     createdAt?: DateTimeFilter<"CreditTransaction"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
@@ -11505,6 +11535,8 @@ export namespace Prisma {
     userId?: SortOrder
     amount?: SortOrder
     reason?: SortOrder
+    status?: SortOrder
+    note?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
   }
@@ -11517,6 +11549,8 @@ export namespace Prisma {
     userId?: StringFilter<"CreditTransaction"> | string
     amount?: IntFilter<"CreditTransaction"> | number
     reason?: StringFilter<"CreditTransaction"> | string
+    status?: StringFilter<"CreditTransaction"> | string
+    note?: StringNullableFilter<"CreditTransaction"> | string | null
     createdAt?: DateTimeFilter<"CreditTransaction"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
   }, "id">
@@ -11526,6 +11560,8 @@ export namespace Prisma {
     userId?: SortOrder
     amount?: SortOrder
     reason?: SortOrder
+    status?: SortOrder
+    note?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: CreditTransactionCountOrderByAggregateInput
     _avg?: CreditTransactionAvgOrderByAggregateInput
@@ -11542,6 +11578,8 @@ export namespace Prisma {
     userId?: StringWithAggregatesFilter<"CreditTransaction"> | string
     amount?: IntWithAggregatesFilter<"CreditTransaction"> | number
     reason?: StringWithAggregatesFilter<"CreditTransaction"> | string
+    status?: StringWithAggregatesFilter<"CreditTransaction"> | string
+    note?: StringNullableWithAggregatesFilter<"CreditTransaction"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"CreditTransaction"> | Date | string
   }
 
@@ -12107,6 +12145,8 @@ export namespace Prisma {
     id?: string
     amount: number
     reason: string
+    status?: string
+    note?: string | null
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutCreditTransactionsInput
   }
@@ -12116,6 +12156,8 @@ export namespace Prisma {
     userId: string
     amount: number
     reason: string
+    status?: string
+    note?: string | null
     createdAt?: Date | string
   }
 
@@ -12123,6 +12165,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCreditTransactionsNestedInput
   }
@@ -12132,6 +12176,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -12140,6 +12186,8 @@ export namespace Prisma {
     userId: string
     amount: number
     reason: string
+    status?: string
+    note?: string | null
     createdAt?: Date | string
   }
 
@@ -12147,6 +12195,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -12155,6 +12205,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -12768,6 +12820,8 @@ export namespace Prisma {
     userId?: SortOrder
     amount?: SortOrder
     reason?: SortOrder
+    status?: SortOrder
+    note?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -12780,6 +12834,8 @@ export namespace Prisma {
     userId?: SortOrder
     amount?: SortOrder
     reason?: SortOrder
+    status?: SortOrder
+    note?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -12788,6 +12844,8 @@ export namespace Prisma {
     userId?: SortOrder
     amount?: SortOrder
     reason?: SortOrder
+    status?: SortOrder
+    note?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -13439,6 +13497,8 @@ export namespace Prisma {
     id?: string
     amount: number
     reason: string
+    status?: string
+    note?: string | null
     createdAt?: Date | string
   }
 
@@ -13446,6 +13506,8 @@ export namespace Prisma {
     id?: string
     amount: number
     reason: string
+    status?: string
+    note?: string | null
     createdAt?: Date | string
   }
 
@@ -13516,6 +13578,8 @@ export namespace Prisma {
     userId?: StringFilter<"CreditTransaction"> | string
     amount?: IntFilter<"CreditTransaction"> | number
     reason?: StringFilter<"CreditTransaction"> | string
+    status?: StringFilter<"CreditTransaction"> | string
+    note?: StringNullableFilter<"CreditTransaction"> | string | null
     createdAt?: DateTimeFilter<"CreditTransaction"> | Date | string
   }
 
@@ -14168,6 +14232,8 @@ export namespace Prisma {
     id?: string
     amount: number
     reason: string
+    status?: string
+    note?: string | null
     createdAt?: Date | string
   }
 
@@ -14218,6 +14284,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -14225,6 +14293,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -14232,6 +14302,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     amount?: IntFieldUpdateOperationsInput | number
     reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
