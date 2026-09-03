@@ -148,6 +148,7 @@ exports.Prisma.ProjectScalarFieldEnum = {
 exports.Prisma.FurnitureTypeScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  category: 'category',
   validMaterials: 'validMaterials',
   minWidth: 'minWidth',
   maxWidth: 'maxWidth',

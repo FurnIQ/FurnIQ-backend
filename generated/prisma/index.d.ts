@@ -4100,6 +4100,7 @@ export namespace Prisma {
   export type FurnitureTypeMinAggregateOutputType = {
     id: string | null
     name: string | null
+    category: string | null
     minWidth: number | null
     maxWidth: number | null
     minHeight: number | null
@@ -4111,6 +4112,7 @@ export namespace Prisma {
   export type FurnitureTypeMaxAggregateOutputType = {
     id: string | null
     name: string | null
+    category: string | null
     minWidth: number | null
     maxWidth: number | null
     minHeight: number | null
@@ -4122,6 +4124,7 @@ export namespace Prisma {
   export type FurnitureTypeCountAggregateOutputType = {
     id: number
     name: number
+    category: number
     validMaterials: number
     minWidth: number
     maxWidth: number
@@ -4154,6 +4157,7 @@ export namespace Prisma {
   export type FurnitureTypeMinAggregateInputType = {
     id?: true
     name?: true
+    category?: true
     minWidth?: true
     maxWidth?: true
     minHeight?: true
@@ -4165,6 +4169,7 @@ export namespace Prisma {
   export type FurnitureTypeMaxAggregateInputType = {
     id?: true
     name?: true
+    category?: true
     minWidth?: true
     maxWidth?: true
     minHeight?: true
@@ -4176,6 +4181,7 @@ export namespace Prisma {
   export type FurnitureTypeCountAggregateInputType = {
     id?: true
     name?: true
+    category?: true
     validMaterials?: true
     minWidth?: true
     maxWidth?: true
@@ -4275,6 +4281,7 @@ export namespace Prisma {
   export type FurnitureTypeGroupByOutputType = {
     id: string
     name: string
+    category: string
     validMaterials: string[]
     minWidth: number | null
     maxWidth: number | null
@@ -4306,6 +4313,7 @@ export namespace Prisma {
   export type FurnitureTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    category?: boolean
     validMaterials?: boolean
     minWidth?: boolean
     maxWidth?: boolean
@@ -4318,6 +4326,7 @@ export namespace Prisma {
   export type FurnitureTypeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    category?: boolean
     validMaterials?: boolean
     minWidth?: boolean
     maxWidth?: boolean
@@ -4330,6 +4339,7 @@ export namespace Prisma {
   export type FurnitureTypeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    category?: boolean
     validMaterials?: boolean
     minWidth?: boolean
     maxWidth?: boolean
@@ -4342,6 +4352,7 @@ export namespace Prisma {
   export type FurnitureTypeSelectScalar = {
     id?: boolean
     name?: boolean
+    category?: boolean
     validMaterials?: boolean
     minWidth?: boolean
     maxWidth?: boolean
@@ -4351,7 +4362,7 @@ export namespace Prisma {
     maxDepth?: boolean
   }
 
-  export type FurnitureTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "validMaterials" | "minWidth" | "maxWidth" | "minHeight" | "maxHeight" | "minDepth" | "maxDepth", ExtArgs["result"]["furnitureType"]>
+  export type FurnitureTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "category" | "validMaterials" | "minWidth" | "maxWidth" | "minHeight" | "maxHeight" | "minDepth" | "maxDepth", ExtArgs["result"]["furnitureType"]>
 
   export type $FurnitureTypePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "FurnitureType"
@@ -4359,6 +4370,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
+      category: string
       validMaterials: string[]
       minWidth: number | null
       maxWidth: number | null
@@ -4791,6 +4803,7 @@ export namespace Prisma {
   interface FurnitureTypeFieldRefs {
     readonly id: FieldRef<"FurnitureType", 'String'>
     readonly name: FieldRef<"FurnitureType", 'String'>
+    readonly category: FieldRef<"FurnitureType", 'String'>
     readonly validMaterials: FieldRef<"FurnitureType", 'String[]'>
     readonly minWidth: FieldRef<"FurnitureType", 'Float'>
     readonly maxWidth: FieldRef<"FurnitureType", 'Float'>
@@ -10804,6 +10817,7 @@ export namespace Prisma {
   export const FurnitureTypeScalarFieldEnum: {
     id: 'id',
     name: 'name',
+    category: 'category',
     validMaterials: 'validMaterials',
     minWidth: 'minWidth',
     maxWidth: 'maxWidth',
@@ -11180,6 +11194,7 @@ export namespace Prisma {
     NOT?: FurnitureTypeWhereInput | FurnitureTypeWhereInput[]
     id?: StringFilter<"FurnitureType"> | string
     name?: StringFilter<"FurnitureType"> | string
+    category?: StringFilter<"FurnitureType"> | string
     validMaterials?: StringNullableListFilter<"FurnitureType">
     minWidth?: FloatNullableFilter<"FurnitureType"> | number | null
     maxWidth?: FloatNullableFilter<"FurnitureType"> | number | null
@@ -11192,6 +11207,7 @@ export namespace Prisma {
   export type FurnitureTypeOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
+    category?: SortOrder
     validMaterials?: SortOrder
     minWidth?: SortOrderInput | SortOrder
     maxWidth?: SortOrderInput | SortOrder
@@ -11207,6 +11223,7 @@ export namespace Prisma {
     AND?: FurnitureTypeWhereInput | FurnitureTypeWhereInput[]
     OR?: FurnitureTypeWhereInput[]
     NOT?: FurnitureTypeWhereInput | FurnitureTypeWhereInput[]
+    category?: StringFilter<"FurnitureType"> | string
     validMaterials?: StringNullableListFilter<"FurnitureType">
     minWidth?: FloatNullableFilter<"FurnitureType"> | number | null
     maxWidth?: FloatNullableFilter<"FurnitureType"> | number | null
@@ -11219,6 +11236,7 @@ export namespace Prisma {
   export type FurnitureTypeOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
+    category?: SortOrder
     validMaterials?: SortOrder
     minWidth?: SortOrderInput | SortOrder
     maxWidth?: SortOrderInput | SortOrder
@@ -11239,6 +11257,7 @@ export namespace Prisma {
     NOT?: FurnitureTypeScalarWhereWithAggregatesInput | FurnitureTypeScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"FurnitureType"> | string
     name?: StringWithAggregatesFilter<"FurnitureType"> | string
+    category?: StringWithAggregatesFilter<"FurnitureType"> | string
     validMaterials?: StringNullableListFilter<"FurnitureType">
     minWidth?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
     maxWidth?: FloatNullableWithAggregatesFilter<"FurnitureType"> | number | null
@@ -11776,6 +11795,7 @@ export namespace Prisma {
   export type FurnitureTypeCreateInput = {
     id?: string
     name: string
+    category?: string
     validMaterials?: FurnitureTypeCreatevalidMaterialsInput | string[]
     minWidth?: number | null
     maxWidth?: number | null
@@ -11788,6 +11808,7 @@ export namespace Prisma {
   export type FurnitureTypeUncheckedCreateInput = {
     id?: string
     name: string
+    category?: string
     validMaterials?: FurnitureTypeCreatevalidMaterialsInput | string[]
     minWidth?: number | null
     maxWidth?: number | null
@@ -11800,6 +11821,7 @@ export namespace Prisma {
   export type FurnitureTypeUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
     validMaterials?: FurnitureTypeUpdatevalidMaterialsInput | string[]
     minWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     maxWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -11812,6 +11834,7 @@ export namespace Prisma {
   export type FurnitureTypeUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
     validMaterials?: FurnitureTypeUpdatevalidMaterialsInput | string[]
     minWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     maxWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -11824,6 +11847,7 @@ export namespace Prisma {
   export type FurnitureTypeCreateManyInput = {
     id?: string
     name: string
+    category?: string
     validMaterials?: FurnitureTypeCreatevalidMaterialsInput | string[]
     minWidth?: number | null
     maxWidth?: number | null
@@ -11836,6 +11860,7 @@ export namespace Prisma {
   export type FurnitureTypeUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
     validMaterials?: FurnitureTypeUpdatevalidMaterialsInput | string[]
     minWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     maxWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -11848,6 +11873,7 @@ export namespace Prisma {
   export type FurnitureTypeUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
     validMaterials?: FurnitureTypeUpdatevalidMaterialsInput | string[]
     minWidth?: NullableFloatFieldUpdateOperationsInput | number | null
     maxWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -12524,6 +12550,7 @@ export namespace Prisma {
   export type FurnitureTypeCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    category?: SortOrder
     validMaterials?: SortOrder
     minWidth?: SortOrder
     maxWidth?: SortOrder
@@ -12545,6 +12572,7 @@ export namespace Prisma {
   export type FurnitureTypeMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    category?: SortOrder
     minWidth?: SortOrder
     maxWidth?: SortOrder
     minHeight?: SortOrder
@@ -12556,6 +12584,7 @@ export namespace Prisma {
   export type FurnitureTypeMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    category?: SortOrder
     minWidth?: SortOrder
     maxWidth?: SortOrder
     minHeight?: SortOrder

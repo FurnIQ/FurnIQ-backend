@@ -46,6 +46,7 @@ model Project {
 model FurnitureType {
   id             String   @id @default(uuid())
   name           String   @unique
+  category       String @default("Uncategorized")
   validMaterials String[]
   minWidth       Float?
   maxWidth       Float?

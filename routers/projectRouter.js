@@ -6,6 +6,8 @@ const { generateDesign, generateDesignImage } = require('../controllers/designCo
 const editRouter = require('./editRouter');
 const { confirmDesign, getMaterials } = require('../controllers/materialController');
 const { estimateCost } = require('../controllers/costController');
+const { getQuotePdf } = require('../controllers/costController');
+const { getMaterialsPdf } = require('../controllers/materialController');
 
 router.get('/', verifyToken, getMyProjects);
 router.post('/', verifyToken, createProject);
@@ -17,5 +19,7 @@ router.use('/:id', editRouter);
 router.post('/:id/confirm', verifyToken, confirmDesign);
 router.get('/:id/materials', verifyToken, getMaterials);
 router.post('/:id/estimate', verifyToken, estimateCost);
+router.get('/:id/quote-pdf', verifyToken, getQuotePdf);
+router.get('/:id/materials-pdf', verifyToken, getMaterialsPdf);
 
 module.exports = router;

@@ -1,6 +1,7 @@
 const prisma = require('../prisma/client');
 const { calculateCostEstimate } = require('../services/costEstimator');
 const { checkAndDeductCredits, refundCredits } = require('../services/creditService');
+const { generateQuotePdf } = require('../services/quotePdfService');
 
 const ESTIMATE_COST = 5;
 
@@ -66,4 +67,32 @@ const estimateCost = async (req, res) => {
   }
 };
 
-module.exports = { estimateCost };
+const getQuotePdf = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const project = await prisma.project.findUnique({ where: { id } });
+    if (!project || project.ownerId !== req.userId) {
+      return res.status(404).json({ message: 'Project not found' });
+    }
+
+    const costEstimate = await prisma.costEstimate.findFirst({
+      where: { projectId: id },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (!costEstimate) {
+      return res.status(404).json({ message: 'No cost estimate found — run an estimate first.' });
+    }
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename=quote.pdf');
+
+    const doc = generateQuotePdf(project, costEstimate);
+    doc.pipe(res);
+
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Something went wrong generating the quote PDF' });
+  }
+};
+module.exports = { estimateCost, getQuotePdf };

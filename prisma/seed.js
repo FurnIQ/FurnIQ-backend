@@ -1,8 +1,10 @@
+require('dotenv').config();
 const prisma = require('./client');
 
 const furnitureTypes = [
   {
     name: 'Wardrobe',
+    category: 'Bedroom',
     validMaterials: ['Mahogany', 'MDF', 'Plywood', 'Melamine'],
     minWidth: 60, maxWidth: 250,
     minHeight: 150, maxHeight: 240,
@@ -10,6 +12,7 @@ const furnitureTypes = [
   },
   {
     name: 'Full Wall Wardrobe',
+    category: 'Bedroom',
     validMaterials: ['Mahogany', 'MDF', 'Plywood', 'Melamine'],
     minWidth: 200, maxWidth: 400,
     minHeight: 220, maxHeight: 280,
@@ -17,6 +20,7 @@ const furnitureTypes = [
   },
   {
     name: 'TV Console',
+    category: 'Living Room',
     validMaterials: ['MDF', 'Plywood', 'Melamine', 'Glass'],
     minWidth: 100, maxWidth: 220,
     minHeight: 40, maxHeight: 65,
@@ -24,6 +28,7 @@ const furnitureTypes = [
   },
   {
     name: 'Bookshelf',
+    category: 'Storage',
     validMaterials: ['Mahogany', 'MDF', 'Plywood'],
     minWidth: 60, maxWidth: 150,
     minHeight: 120, maxHeight: 210,
@@ -31,6 +36,7 @@ const furnitureTypes = [
   },
   {
     name: 'Kitchen Cabinet',
+    category: 'Kitchen',
     validMaterials: ['MDF', 'Plywood', 'Melamine', 'Formica'],
     minWidth: 60, maxWidth: 350,
     minHeight: 70, maxHeight: 220,
@@ -38,6 +44,7 @@ const furnitureTypes = [
   },
   {
     name: 'Office Desk',
+    category: 'Office',
     validMaterials: ['MDF', 'Plywood', 'Melamine', 'Glass'],
     minWidth: 100, maxWidth: 180,
     minHeight: 70, maxHeight: 80,

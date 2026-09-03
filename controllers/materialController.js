@@ -1,6 +1,7 @@
 const prisma = require('../prisma/client');
 const { calculateMaterials } = require('../services/materialCalculator');
 const { checkAndDeductCredits, refundCredits } = require('../services/creditService');
+const { generateMaterialsPdf } = require('../services/materialsPdfService');
 
 const CONFIRM_COST = 5;
 
@@ -90,4 +91,41 @@ const getMaterials = async (req, res) => {
   }
 };
 
-module.exports = { confirmDesign, getMaterials };
+const getMaterialsPdf = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const project = await prisma.project.findUnique({ where: { id } });
+    if (!project || project.ownerId !== req.userId) {
+      return res.status(404).json({ message: 'Project not found' });
+    }
+
+    const design = await prisma.design.findFirst({
+      where: { projectId: id },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (!design) {
+      return res.status(404).json({ message: 'No design found for this project.' });
+    }
+
+    const materialBreakdown = await prisma.materialBreakdown.findFirst({
+      where: { designId: design.id },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (!materialBreakdown) {
+      return res.status(404).json({ message: 'No material breakdown found — confirm the design first.' });
+    }
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename=materials.pdf');
+
+    const doc = generateMaterialsPdf(project, materialBreakdown.breakdown);
+    doc.pipe(res);
+
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Something went wrong generating the materials PDF' });
+  }
+};
+
+module.exports = { confirmDesign, getMaterials,getMaterialsPdf  };
