@@ -11,7 +11,7 @@ const getMyProjects = async (req, res) => {
 
 const createProject = async (req, res) => {
   try {
-    const { projectName, clientName, furnitureType, roomWidth, roomHeight, roomDepth } = req.body;
+    const { projectName, clientName, furnitureType, roomWidth, roomHeight, roomDepth,material } = req.body;
 
     // find this user's highest existing project number, so a new one is always next in line
     const lastProject = await prisma.project.findFirst({
@@ -30,6 +30,7 @@ const createProject = async (req, res) => {
         roomWidth,
         roomHeight,
         roomDepth,
+        material
       },
     });
 
