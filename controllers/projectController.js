@@ -10,41 +10,36 @@ const getMyProjects = async (req, res) => {
 };
 
 const createProject = async (req, res) => {
-    try{
-        const {clientName, furnitureType,material, roomWidth, roomHeight, roomDepth} = req.body;
-        if (!furnitureType || !material) {
-      return res.status(400).json({ message: 'furnitureType and material are required' });
-    }
-    const matchedFurnitureType = await prisma.furnitureType.findUnique({
-      where: { name: furnitureType },
+  try {
+    const { projectName, clientName, furnitureType, roomWidth, roomHeight, roomDepth } = req.body;
+
+    // find this user's highest existing project number, so a new one is always next in line
+    const lastProject = await prisma.project.findFirst({
+      where: { ownerId: req.userId },
+      orderBy: { projectNumber: 'desc' },
+    });
+    const nextNumber = lastProject ? lastProject.projectNumber + 1 : 1;
+
+    const project = await prisma.project.create({
+      data: {
+        ownerId: req.userId,
+        projectName,
+        clientName,
+        projectNumber: nextNumber,
+        furnitureType,
+        roomWidth,
+        roomHeight,
+        roomDepth,
+      },
     });
 
-    if (!matchedFurnitureType) {
-      return res.status(400).json({ message: `"${furnitureType}" is not a valid furniture type` });
-    }
+    return res.status(201).json(project);
 
-    if (!matchedFurnitureType.validMaterials.includes(material)) {
-      return res.status(400).json({
-        message: `"${material}" is not a valid material for "${furnitureType}"`,
-      });
-    }
-        const newProject = await prisma.project.create({
-            data: {
-                ownerId: req.userId,
-                clientName,
-                furnitureType,
-                material,
-                roomWidth,
-                roomHeight,
-                roomDepth,
-            },
-        });
-        return res.status(201).json({project: newProject});
-    } catch(error){
-        console.error(error);
-        return res.status(500).json({message: 'Something went wrong'})
-    }
-}
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Something went wrong creating the project' });
+  }
+};
 
 // in controllers/projectController.js — replace getProjectById
 
