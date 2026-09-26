@@ -2839,12 +2839,14 @@ export namespace Prisma {
   }
 
   export type ProjectAvgAggregateOutputType = {
+    projectNumber: number | null
     roomWidth: number | null
     roomHeight: number | null
     roomDepth: number | null
   }
 
   export type ProjectSumAggregateOutputType = {
+    projectNumber: number | null
     roomWidth: number | null
     roomHeight: number | null
     roomDepth: number | null
@@ -2854,6 +2856,8 @@ export namespace Prisma {
     id: string | null
     ownerId: string | null
     clientName: string | null
+    projectName: string | null
+    projectNumber: number | null
     furnitureType: string | null
     material: string | null
     roomWidth: number | null
@@ -2868,6 +2872,8 @@ export namespace Prisma {
     id: string | null
     ownerId: string | null
     clientName: string | null
+    projectName: string | null
+    projectNumber: number | null
     furnitureType: string | null
     material: string | null
     roomWidth: number | null
@@ -2882,6 +2888,8 @@ export namespace Prisma {
     id: number
     ownerId: number
     clientName: number
+    projectName: number
+    projectNumber: number
     furnitureType: number
     material: number
     roomWidth: number
@@ -2895,12 +2903,14 @@ export namespace Prisma {
 
 
   export type ProjectAvgAggregateInputType = {
+    projectNumber?: true
     roomWidth?: true
     roomHeight?: true
     roomDepth?: true
   }
 
   export type ProjectSumAggregateInputType = {
+    projectNumber?: true
     roomWidth?: true
     roomHeight?: true
     roomDepth?: true
@@ -2910,6 +2920,8 @@ export namespace Prisma {
     id?: true
     ownerId?: true
     clientName?: true
+    projectName?: true
+    projectNumber?: true
     furnitureType?: true
     material?: true
     roomWidth?: true
@@ -2924,6 +2936,8 @@ export namespace Prisma {
     id?: true
     ownerId?: true
     clientName?: true
+    projectName?: true
+    projectNumber?: true
     furnitureType?: true
     material?: true
     roomWidth?: true
@@ -2938,6 +2952,8 @@ export namespace Prisma {
     id?: true
     ownerId?: true
     clientName?: true
+    projectName?: true
+    projectNumber?: true
     furnitureType?: true
     material?: true
     roomWidth?: true
@@ -3039,6 +3055,8 @@ export namespace Prisma {
     id: string
     ownerId: string
     clientName: string | null
+    projectName: string | null
+    projectNumber: number
     furnitureType: string | null
     material: string | null
     roomWidth: number | null
@@ -3072,6 +3090,8 @@ export namespace Prisma {
     id?: boolean
     ownerId?: boolean
     clientName?: boolean
+    projectName?: boolean
+    projectNumber?: boolean
     furnitureType?: boolean
     material?: boolean
     roomWidth?: boolean
@@ -3090,6 +3110,8 @@ export namespace Prisma {
     id?: boolean
     ownerId?: boolean
     clientName?: boolean
+    projectName?: boolean
+    projectNumber?: boolean
     furnitureType?: boolean
     material?: boolean
     roomWidth?: boolean
@@ -3105,6 +3127,8 @@ export namespace Prisma {
     id?: boolean
     ownerId?: boolean
     clientName?: boolean
+    projectName?: boolean
+    projectNumber?: boolean
     furnitureType?: boolean
     material?: boolean
     roomWidth?: boolean
@@ -3120,6 +3144,8 @@ export namespace Prisma {
     id?: boolean
     ownerId?: boolean
     clientName?: boolean
+    projectName?: boolean
+    projectNumber?: boolean
     furnitureType?: boolean
     material?: boolean
     roomWidth?: boolean
@@ -3130,7 +3156,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerId" | "clientName" | "furnitureType" | "material" | "roomWidth" | "roomHeight" | "roomDepth" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerId" | "clientName" | "projectName" | "projectNumber" | "furnitureType" | "material" | "roomWidth" | "roomHeight" | "roomDepth" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
   export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     owner?: boolean | UserDefaultArgs<ExtArgs>
     designs?: boolean | Project$designsArgs<ExtArgs>
@@ -3155,6 +3181,8 @@ export namespace Prisma {
       id: string
       ownerId: string
       clientName: string | null
+      projectName: string | null
+      projectNumber: number
       furnitureType: string | null
       material: string | null
       roomWidth: number | null
@@ -3592,6 +3620,8 @@ export namespace Prisma {
     readonly id: FieldRef<"Project", 'String'>
     readonly ownerId: FieldRef<"Project", 'String'>
     readonly clientName: FieldRef<"Project", 'String'>
+    readonly projectName: FieldRef<"Project", 'String'>
+    readonly projectNumber: FieldRef<"Project", 'Int'>
     readonly furnitureType: FieldRef<"Project", 'String'>
     readonly material: FieldRef<"Project", 'String'>
     readonly roomWidth: FieldRef<"Project", 'Float'>
@@ -10801,6 +10831,8 @@ export namespace Prisma {
     id: 'id',
     ownerId: 'ownerId',
     clientName: 'clientName',
+    projectName: 'projectName',
+    projectNumber: 'projectNumber',
     furnitureType: 'furnitureType',
     material: 'material',
     roomWidth: 'roomWidth',
@@ -11102,6 +11134,8 @@ export namespace Prisma {
     id?: StringFilter<"Project"> | string
     ownerId?: StringFilter<"Project"> | string
     clientName?: StringNullableFilter<"Project"> | string | null
+    projectName?: StringNullableFilter<"Project"> | string | null
+    projectNumber?: IntFilter<"Project"> | number
     furnitureType?: StringNullableFilter<"Project"> | string | null
     material?: StringNullableFilter<"Project"> | string | null
     roomWidth?: FloatNullableFilter<"Project"> | number | null
@@ -11119,6 +11153,8 @@ export namespace Prisma {
     id?: SortOrder
     ownerId?: SortOrder
     clientName?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
+    projectNumber?: SortOrder
     furnitureType?: SortOrderInput | SortOrder
     material?: SortOrderInput | SortOrder
     roomWidth?: SortOrderInput | SortOrder
@@ -11139,6 +11175,8 @@ export namespace Prisma {
     NOT?: ProjectWhereInput | ProjectWhereInput[]
     ownerId?: StringFilter<"Project"> | string
     clientName?: StringNullableFilter<"Project"> | string | null
+    projectName?: StringNullableFilter<"Project"> | string | null
+    projectNumber?: IntFilter<"Project"> | number
     furnitureType?: StringNullableFilter<"Project"> | string | null
     material?: StringNullableFilter<"Project"> | string | null
     roomWidth?: FloatNullableFilter<"Project"> | number | null
@@ -11156,6 +11194,8 @@ export namespace Prisma {
     id?: SortOrder
     ownerId?: SortOrder
     clientName?: SortOrderInput | SortOrder
+    projectName?: SortOrderInput | SortOrder
+    projectNumber?: SortOrder
     furnitureType?: SortOrderInput | SortOrder
     material?: SortOrderInput | SortOrder
     roomWidth?: SortOrderInput | SortOrder
@@ -11178,6 +11218,8 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Project"> | string
     ownerId?: StringWithAggregatesFilter<"Project"> | string
     clientName?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    projectName?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    projectNumber?: IntWithAggregatesFilter<"Project"> | number
     furnitureType?: StringNullableWithAggregatesFilter<"Project"> | string | null
     material?: StringNullableWithAggregatesFilter<"Project"> | string | null
     roomWidth?: FloatNullableWithAggregatesFilter<"Project"> | number | null
@@ -11690,6 +11732,8 @@ export namespace Prisma {
   export type ProjectCreateInput = {
     id?: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -11707,6 +11751,8 @@ export namespace Prisma {
     id?: string
     ownerId: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -11722,6 +11768,8 @@ export namespace Prisma {
   export type ProjectUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -11739,6 +11787,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     ownerId?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -11755,6 +11805,8 @@ export namespace Prisma {
     id?: string
     ownerId: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -11768,6 +11820,8 @@ export namespace Prisma {
   export type ProjectUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -11782,6 +11836,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     ownerId?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -12473,6 +12529,8 @@ export namespace Prisma {
     id?: SortOrder
     ownerId?: SortOrder
     clientName?: SortOrder
+    projectName?: SortOrder
+    projectNumber?: SortOrder
     furnitureType?: SortOrder
     material?: SortOrder
     roomWidth?: SortOrder
@@ -12484,6 +12542,7 @@ export namespace Prisma {
   }
 
   export type ProjectAvgOrderByAggregateInput = {
+    projectNumber?: SortOrder
     roomWidth?: SortOrder
     roomHeight?: SortOrder
     roomDepth?: SortOrder
@@ -12493,6 +12552,8 @@ export namespace Prisma {
     id?: SortOrder
     ownerId?: SortOrder
     clientName?: SortOrder
+    projectName?: SortOrder
+    projectNumber?: SortOrder
     furnitureType?: SortOrder
     material?: SortOrder
     roomWidth?: SortOrder
@@ -12507,6 +12568,8 @@ export namespace Prisma {
     id?: SortOrder
     ownerId?: SortOrder
     clientName?: SortOrder
+    projectName?: SortOrder
+    projectNumber?: SortOrder
     furnitureType?: SortOrder
     material?: SortOrder
     roomWidth?: SortOrder
@@ -12518,6 +12581,7 @@ export namespace Prisma {
   }
 
   export type ProjectSumOrderByAggregateInput = {
+    projectNumber?: SortOrder
     roomWidth?: SortOrder
     roomHeight?: SortOrder
     roomDepth?: SortOrder
@@ -13485,6 +13549,8 @@ export namespace Prisma {
   export type ProjectCreateWithoutOwnerInput = {
     id?: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -13500,6 +13566,8 @@ export namespace Prisma {
   export type ProjectUncheckedCreateWithoutOwnerInput = {
     id?: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -13573,6 +13641,8 @@ export namespace Prisma {
     id?: StringFilter<"Project"> | string
     ownerId?: StringFilter<"Project"> | string
     clientName?: StringNullableFilter<"Project"> | string | null
+    projectName?: StringNullableFilter<"Project"> | string | null
+    projectNumber?: IntFilter<"Project"> | number
     furnitureType?: StringNullableFilter<"Project"> | string | null
     material?: StringNullableFilter<"Project"> | string | null
     roomWidth?: FloatNullableFilter<"Project"> | number | null
@@ -13809,6 +13879,8 @@ export namespace Prisma {
   export type ProjectCreateWithoutDesignsInput = {
     id?: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -13825,6 +13897,8 @@ export namespace Prisma {
     id?: string
     ownerId: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -13903,6 +13977,8 @@ export namespace Prisma {
   export type ProjectUpdateWithoutDesignsInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -13919,6 +13995,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     ownerId?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -14107,6 +14185,8 @@ export namespace Prisma {
   export type ProjectCreateWithoutCostEstimatesInput = {
     id?: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -14123,6 +14203,8 @@ export namespace Prisma {
     id?: string
     ownerId: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -14153,6 +14235,8 @@ export namespace Prisma {
   export type ProjectUpdateWithoutCostEstimatesInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -14169,6 +14253,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     ownerId?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -14247,6 +14333,8 @@ export namespace Prisma {
   export type ProjectCreateManyOwnerInput = {
     id?: string
     clientName?: string | null
+    projectName?: string | null
+    projectNumber?: number
     furnitureType?: string | null
     material?: string | null
     roomWidth?: number | null
@@ -14269,6 +14357,8 @@ export namespace Prisma {
   export type ProjectUpdateWithoutOwnerInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -14284,6 +14374,8 @@ export namespace Prisma {
   export type ProjectUncheckedUpdateWithoutOwnerInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -14299,6 +14391,8 @@ export namespace Prisma {
   export type ProjectUncheckedUpdateManyWithoutOwnerInput = {
     id?: StringFieldUpdateOperationsInput | string
     clientName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectName?: NullableStringFieldUpdateOperationsInput | string | null
+    projectNumber?: IntFieldUpdateOperationsInput | number
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     material?: NullableStringFieldUpdateOperationsInput | string | null
     roomWidth?: NullableFloatFieldUpdateOperationsInput | number | null

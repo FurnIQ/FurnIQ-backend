@@ -135,6 +135,8 @@ exports.Prisma.ProjectScalarFieldEnum = {
   id: 'id',
   ownerId: 'ownerId',
   clientName: 'clientName',
+  projectName: 'projectName',
+  projectNumber: 'projectNumber',
   furnitureType: 'furnitureType',
   material: 'material',
   roomWidth: 'roomWidth',
