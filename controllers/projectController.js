@@ -27,10 +27,10 @@ const createProject = async (req, res) => {
         clientName,
         projectNumber: nextNumber,
         furnitureType,
+        material,
         roomWidth,
         roomHeight,
         roomDepth,
-        material
       },
     });
 
