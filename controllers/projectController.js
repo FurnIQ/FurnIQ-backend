@@ -2,19 +2,71 @@ const prisma = require('../prisma/client');
 const getMyProjects = async (req, res) => {
     try {
         const projects = await prisma.project.findMany({ where: { ownerId: req.userId } });
-        return res.status(200).json({ projects });
+
+        const formattedProjects = projects.map((project) => ({
+            ...project,
+            projectNumber: String(project.projectNumber).padStart(3, '0'),
+        }));
+
+        return res.status(200).json({ projects: formattedProjects });
     } catch(error) {
         console.error(error);
         return res.status(500).json({message: 'Something went wrong'})
     }
 };
 
+// const createProject = async (req, res) => {
+//     try{
+//         const {clientName,projectName, furnitureType,material, roomWidth, roomHeight, roomDepth} = req.body;
+//         if (!furnitureType || !material) {
+//       return res.status(400).json({ message: 'furnitureType and material are required' });
+//     }
+//     const matchedFurnitureType = await prisma.furnitureType.findUnique({
+//       where: { name: furnitureType },
+//     });
+
+//     if (!matchedFurnitureType) {
+//       return res.status(400).json({ message: `"${furnitureType}" is not a valid furniture type` });
+//     }
+
+//     if (!matchedFurnitureType.validMaterials.includes(material)) {
+//       return res.status(400).json({
+//         message: `"${material}" is not a valid material for "${furnitureType}"`,
+//       });
+//     }
+
+//     const lastProject = await prisma.project.findFirst({
+//       where: { ownerId: req.userId },
+//       orderBy: { projectNumber: 'desc' },
+//     });
+//     const nextNumber = lastProject ? lastProject.projectNumber + 1 : 1;
+//         const newProject = await prisma.project.create({
+//             data: {
+//                 ownerId: req.userId,
+//                 clientName,
+//                 projectName,
+//                 furnitureType,
+//                 material,
+//                 projectNumber: nextNumber,
+//                 roomWidth,
+//                 roomHeight,
+//                 roomDepth,
+//             },
+//         });
+//         return res.status(201).json({project: newProject});
+//     } catch(error){
+//         console.error(error);
+//         return res.status(500).json({message: 'Something went wrong'})
+//     }
+// }
 const createProject = async (req, res) => {
-    try{
-        const {clientName,projectName, furnitureType,material, roomWidth, roomHeight, roomDepth} = req.body;
-        if (!furnitureType || !material) {
+  try {
+    const { projectName, clientName, furnitureType, material, roomWidth, roomHeight, roomDepth } = req.body;
+
+    if (!furnitureType || !material) {
       return res.status(400).json({ message: 'furnitureType and material are required' });
     }
+
     const matchedFurnitureType = await prisma.furnitureType.findUnique({
       where: { name: furnitureType },
     });
@@ -34,26 +86,34 @@ const createProject = async (req, res) => {
       orderBy: { projectNumber: 'desc' },
     });
     const nextNumber = lastProject ? lastProject.projectNumber + 1 : 1;
-        const newProject = await prisma.project.create({
-            data: {
-                ownerId: req.userId,
-                clientName,
-                projectName,
-                furnitureType,
-                material,
-                projectNumber: nextNumber,
-                roomWidth,
-                roomHeight,
-                roomDepth,
-            },
-        });
-        return res.status(201).json({project: newProject});
-    } catch(error){
-        console.error(error);
-        return res.status(500).json({message: 'Something went wrong'})
-    }
-}
 
+    const newProject = await prisma.project.create({
+      data: {
+        ownerId: req.userId,
+        projectName,
+        clientName,
+        projectNumber: nextNumber,
+        furnitureType,
+        material,
+        roomWidth,
+        roomHeight,
+        roomDepth,
+      },
+    });
+
+    // format for display — pads to 3 digits, e.g. 1 -> "001", 42 -> "042", 100 -> "100"
+    const formattedProject = {
+      ...newProject,
+      projectNumber: String(newProject.projectNumber).padStart(3, '0'),
+    };
+
+    return res.status(201).json({ project: formattedProject });
+
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Something went wrong' });
+  }
+};
 // in controllers/projectController.js — replace getProjectById
 
 const getProjectById = async (req, res) => {
@@ -84,14 +144,18 @@ const getProjectById = async (req, res) => {
       return res.status(404).json({ message: 'Project not found' });
     }
 
-    return res.status(200).json({ project });
+    const formattedProject = {
+      ...project,
+      projectNumber: String(project.projectNumber).padStart(3, '0'),
+    };
+
+    return res.status(200).json({ project: formattedProject });
 
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: 'Something went wrong fetching the project' });
   }
 };
-
 
 const updateProject = async (req, res) => {
   try {
