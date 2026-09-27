@@ -11,7 +11,7 @@ const getMyProjects = async (req, res) => {
 
 const createProject = async (req, res) => {
     try{
-        const {clientName, furnitureType,material, roomWidth, roomHeight, roomDepth} = req.body;
+        const {clientName,projectName, furnitureType,material, roomWidth, roomHeight, roomDepth} = req.body;
         if (!furnitureType || !material) {
       return res.status(400).json({ message: 'furnitureType and material are required' });
     }
@@ -38,6 +38,7 @@ const createProject = async (req, res) => {
             data: {
                 ownerId: req.userId,
                 clientName,
+                projectName,
                 furnitureType,
                 material,
                 projectNumber: nextNumber,
