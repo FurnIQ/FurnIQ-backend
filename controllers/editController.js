@@ -82,8 +82,7 @@ const editDesign = async (req, res) => {
       attempts++;
 
       const prompt = buildEditPrompt(design.componentJson, roomDimensions, furnitureType, instruction, recentInstructions);
-      const rawResponse = await generateComponentJson(prompt);
-
+      const rawResponse = await generateComponentJson(prompt, { temperature: 0.1 });
       let parsed;
       try {
         parsed = JSON.parse(stripJsonFences(rawResponse));

@@ -89,7 +89,7 @@ const generateDesign = async (req, res) => {
     const design = await prisma.design.create({
       data: {
         projectId: id,
-         furnitureType: project.furnitureType,
+        furnitureType: project.furnitureType,
         componentJson: validatedJson,
       },
     });
@@ -134,9 +134,22 @@ const generateDesignImage = async (req, res) => {
     }
 
     try {
-      const description = buildDescription(design.componentJson);
-      const base64Image = await generateImage(description);
-      const imageUrl = await uploadToCloudinary(base64Image);
+      const furnitureType = await prisma.furnitureType.findUnique({
+        where: { name: design.furnitureType },
+      });
+
+//       const description = buildDescription(design.componentJson, furnitureType.category);
+//       // const base64Image = await generateImage(description);
+//       const imageB64 = await generateImage(description, {
+//   w: componentJson.totalWidth,
+//   h: componentJson.totalHeight,
+//   d: componentJson.totalDepth,
+// });
+//       const imageUrl = await uploadToCloudinary(imageB64);
+
+const description = buildDescription(design.componentJson, furnitureType?.category);
+const base64Image = await generateImage(description);
+const imageUrl = await uploadToCloudinary(base64Image);
 
       const updatedDesign = await prisma.design.update({
         where: { id: design.id },
@@ -162,4 +175,4 @@ const generateDesignImage = async (req, res) => {
   }
 };
 
-module.exports = { generateDesign,generateDesignImage  };
+module.exports = { generateDesign, generateDesignImage };
