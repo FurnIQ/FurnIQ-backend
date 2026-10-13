@@ -38,9 +38,20 @@ const confirmDesign = async (req, res) => {
       return res.status(400).json({ message: calcError.message });
     }
 
-    const materialBreakdown = await prisma.materialBreakdown.create({
-      data: { designId: design.id, breakdown },
-    });
+    // const materialBreakdown = await prisma.materialBreakdown.create({
+    //   data: { designId: design.id, breakdown },
+    // });
+        // save the breakdown and move the project to "confirmed" together,
+    // so both succeed or neither does
+    const [materialBreakdown] = await prisma.$transaction([
+      prisma.materialBreakdown.create({
+        data: { designId: design.id, breakdown },
+      }),
+      prisma.project.update({
+        where: { id },
+        data: { status: 'confirmed' },
+      }),
+    ]);
 
     return res.status(201).json({
       message: 'Design confirmed and materials calculated',

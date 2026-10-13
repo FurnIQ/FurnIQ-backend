@@ -15,15 +15,16 @@ const calculateCostEstimate = (materialBreakdown, pricingInputs) => {
   const profitAmount = subtotal * (profitMarginPercent / 100);
   const grandTotal = subtotal + profitAmount;
 
+  // round ONLY here, at the very end, on every output field — never mid-calculation
   return {
-    materialCost,
-    labourCost,
-    deliveryCost,
-    overhead,
-    subtotal,
+    materialCost: Math.round(materialCost),
+    labourCost: Math.round(labourCost),
+    deliveryCost: Math.round(deliveryCost),
+    overhead: Math.round(overhead),
+    subtotal: Math.round(subtotal),
     profitMarginPercent,
-    profitAmount,
-    grandTotal,
+    profitAmount: Math.round(profitAmount),
+    grandTotal: Math.round(grandTotal),
   };
 };
 

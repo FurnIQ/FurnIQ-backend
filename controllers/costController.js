@@ -51,9 +51,13 @@ const estimateCost = async (req, res) => {
       return res.status(400).json({ message: calcError.message });
     }
 
-    const costEstimate = await prisma.costEstimate.create({
-      data: { projectId: id, ...result },
-    });
+    // const costEstimate = await prisma.costEstimate.create({
+    //   data: { projectId: id, ...result },
+    // });
+    const [costEstimate] = await prisma.$transaction([
+  prisma.costEstimate.create({ data: { projectId: id, ...result } }),
+  prisma.project.update({ where: { id }, data: { status: 'quoted' } }),
+]);
 
     return res.status(201).json({
       message: 'Cost estimate calculated',

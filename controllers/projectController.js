@@ -217,4 +217,27 @@ const updateProject = async (req, res) => {
   }
 };
 
-module.exports = {getMyProjects, createProject, getProjectById,updateProject}
+const deleteProject = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const project = await prisma.project.findUnique({ where: { id } });
+
+    if (!project) {
+      return res.status(404).json({ message: 'Project not found' });
+    }
+
+    if (project.ownerId !== req.user.id) {
+      return res.status(403).json({ message: 'Not authorized to delete this project' });
+    }
+
+    await prisma.project.delete({ where: { id } });
+
+    return res.status(200).json({ message: 'Project deleted successfully' });
+  } catch (error) {
+    console.error('deleteProject error:', error);
+    return res.status(500).json({ message: 'Failed to delete project' });
+  }
+};
+
+module.exports = {getMyProjects, createProject, getProjectById,updateProject, deleteProject}

@@ -62,7 +62,7 @@ model FurnitureType {
 model Design {
   id                String              @id @default(uuid())
   projectId         String
-  project           Project             @relation(fields: [projectId], references: [id])
+  project           Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
   componentJson     Json
   imageUrl          String?
   furnitureType     String?
@@ -75,7 +75,7 @@ model Design {
 model EditHistory {
   id                    String   @id @default(uuid())
   designId              String
-  design                Design   @relation(fields: [designId], references: [id])
+  design                Design   @relation(fields: [designId], references: [id], onDelete: Cascade)
   previousComponentJson Json
   previousImageUrl      String?
   instruction           String
@@ -93,7 +93,7 @@ model MaterialBreakdown {
 model CostEstimate {
   id                  String   @id @default(uuid())
   projectId           String
-  project             Project  @relation(fields: [projectId], references: [id])
+  project             Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   materialCost        Float
   labourCost          Float
   deliveryCost        Float
@@ -108,7 +108,7 @@ model CostEstimate {
 model CreditTransaction {
   id        String   @id @default(uuid())
   userId    String
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   amount    Int
   reason    String
   status    String   @default("completed")
