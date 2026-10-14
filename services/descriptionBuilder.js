@@ -746,15 +746,194 @@
 
 // services/descriptionBuilder.js
 
+// const PLURALS = {
+//   shelf: 'shelves',
+// };
+
+// const pluralize = (word, count) => {
+//   if (count === 1) return word;
+//   return PLURALS[word] || `${word}s`;
+// };
+
+// const MATERIAL_TONES = {
+//   Mahogany: ['deep espresso-brown wood with rich visible grain and a polished sheen', 'dark walnut-toned wood with a glossy lacquered finish', 'dark chocolate wood veneer with gold-veined inlay accents'],
+//   MDF: ['glossy two-tone lacquer — warm beige paired with dark charcoal — with brushed gold trim', 'high-gloss off-white lacquer with bronze edge detailing', 'matte graphite finish with polished brass accents'],
+//   Plywood: ['natural light oak veneer with a satin finish and subtle gold trim', 'Scandinavian blonde wood tone with a warm lacquered sheen', 'honey-toned wood finish with brushed metal inlay'],
+//   Melamine: ['high-gloss white lacquer with brushed gold trim and integrated LED edging', 'matte graphite finish with polished chrome accents', 'soft ivory lacquer with warm brass hardware'],
+//   Glass: ['smoked tempered glass framed in brushed gold metal', 'crystal-clear glass paired with a dark walnut and brass frame', 'bronze-tinted glass framed in matte black metal'],
+//   Formica: ['deep bronze-toned laminate with a mirror-glossy finish', 'warm cream laminate with dark wood and gold trim', 'matte black laminate with polished brass edging'],
+// };
+
+// // One styling profile per furniture category — matched to real luxury interior references,
+// // each with its own strong visual identity, not interchangeable with the others.
+// const STYLE_PROFILES = {
+//   Bedroom: {
+//     hardware: ['sleek elongated vertical bar handles in brushed gold, running nearly the full height of the door', 'slim vertical bar handles in matte black with brass tips', 'fully integrated recessed handles with a continuous LED-lit groove instead of visible hardware'],
+//     lighting: 'extensive warm gold LED strip lighting tracing every panel edge and interior shelf, creating a dramatic glowing outline across the entire piece, paired with soft recessed ceiling downlights',
+//     roomContext: [
+//       'an opulent modern bedroom with a plush neutral-toned bed, a thick designer area rug, and a backlit mirror nook built into the wardrobe itself',
+//       'a dramatic luxury bedroom with layered warm lighting, a tufted bench seat at the foot of the bed, and polished marble-look flooring reflecting the glow',
+//       'a high-end bedroom suite with a dressing nook, a small upholstered vanity stool, and warm ambient lighting spilling across a glossy floor',
+//     ],
+//     mood: 'dramatic, opulent, and architectural — exactly the standard of a luxury real estate showcase or a high-end custom wardrobe brand\'s hero shot, with rich layered gold lighting throughout',
+//   },
+//   'Living Room': {
+//     hardware: ['sculptural integrated handles with a brushed gold or chrome inlay', 'fully recessed finger-pull edges lit with a thin LED line'],
+//     lighting: 'warm layered ambient lighting with a glowing LED strip along the base and edges, reflected softly on a polished floor',
+//     roomContext: [
+//       'an opulent living room with a sculptural pendant light overhead, a plush area rug, and soft gold accent lighting along the walls',
+//       'a dramatic contemporary lounge with marble-look flooring, warm layered lighting, and curated decor objects styled nearby',
+//       'a high-end media lounge with ambient evening lighting, a low designer sofa, and reflective polished surfaces throughout',
+//     ],
+//     mood: 'polished, dramatic, and high-end — the kind of piece photographed for a luxury furniture brand\'s flagship collection',
+//   },
+//   Storage: {
+//     hardware: ['slim black metal door frames in a glazed display-cabinet style', 'integrated brass-lined edges with no visible external hardware'],
+//     lighting: 'strong warm LED backlighting built directly into every shelf cavity, making each compartment glow from within, with additional ambient lighting in the surrounding space',
+//     roomContext: [
+//       'a striking modern interior with a bold geometric shelf arrangement, each compartment individually backlit, curated with books, ceramics, and decor objects',
+//       'a dramatic home library corner with warm glowing shelving, a reading chair nearby, and polished dark flooring',
+//       'an architecturally bold room with sculptural shelving silhouettes, rich warm backlighting, and tastefully curated objects filling each lit compartment',
+//     ],
+//     mood: 'bold, sculptural, and dramatic — every shelf individually backlit like a luxury retail display or a high-end architectural feature wall',
+//   },
+//   Kitchen: {
+//     hardware: ['slim brushed-gold bar handles', 'fully integrated finger-pull edges lined with a warm LED strip'],
+//     lighting: 'bright gold-toned LED strips built into every cabinet edge and under each upper cabinet, paired with warm pendant lighting and reflective polished stone surfaces',
+//     roomContext: [
+//       'a opulent modern kitchen with a polished marble countertop and island, warm gold under-cabinet lighting, and a tiled or marble floor reflecting the glow',
+//       'a high-end kitchen with a coffered gold-trimmed ceiling, layered warm lighting, and premium countertop styling with fresh produce and ceramics',
+//       'a dramatic luxury kitchen with two-tone cabinetry, warm ambient and under-cabinet lighting, and a glossy marble backsplash',
+//     ],
+//     mood: 'bright, opulent, and polished — the standard of a high-end kitchen showroom or luxury home renovation showcase, with gold-trimmed lighting throughout',
+//   },
+//   Office: {
+//     hardware: ['sculptural brushed-gold edge trim along the desk profile', 'integrated brass inlay lines along every seam, no visible external hardware'],
+//     lighting: 'dramatic warm ambient lighting with a glowing LED strip beneath the desk silhouette and along any attached shelving, set against a moodier, low-lit backdrop',
+//     roomContext: [
+//       'a dramatic executive office with a sculptural curved desk silhouette, a backlit shelf wall behind it, and deep ambient lighting throughout',
+//       'a high-end office with dark wood paneling, warm gold accent lighting, and a leather executive chair nearby',
+//       'a moody, upscale workspace with polished dark flooring, warm layered lighting, and a floor-to-ceiling backlit shelving wall',
+//     ],
+//     mood: 'bold, executive, and dramatic — the standard of a CEO office or a high-end furniture brand\'s flagship desk campaign, with sculptural form and rich ambient gold lighting',
+//   },
+// };
+
+// const DEFAULT_PROFILE = {
+//   hardware: ['brushed gold bar handles'],
+//   lighting: 'warm integrated LED edge lighting throughout',
+//   roomContext: ['a dramatic, opulent interior space with polished flooring and warm ambient lighting'],
+//   mood: 'dramatic, luxurious, and premium',
+// };
+
+// const STYLING_OBJECTS = [
+//   'a few stacked hardcover books, a small ceramic vase, and a framed photo',
+//   'neatly folded linens, a textured vase, and a small decorative bowl',
+//   'a curated row of books, a pair of sculptural objects, and a small potted plant',
+//   'a ceramic vase, a woven basket, and a small stack of designer books',
+// ];
+
+// const pickFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+// const pickTone = (material) => pickFrom(MATERIAL_TONES[material] || ['a premium gold-accented finish']);
+// const getProfile = (category) => STYLE_PROFILES[category] || DEFAULT_PROFILE;
+
+// const buildStructuralDescription = (components, totalWidth, totalHeight) => {
+//   const doors = components.filter((c) => c.componentType === 'door');
+//   const shelves = components.filter((c) => c.componentType === 'shelf');
+//   const dividers = components.filter((c) => c.componentType === 'divider');
+//   const drawers = components.filter((c) => c.componentType === 'drawer');
+//   const carcassPieces = components.filter((c) => c.componentType === 'carcass');
+//   const panels = components.filter((c) => c.componentType === 'panel');
+
+//   const parts = [];
+
+//   if (carcassPieces.length > 0) {
+//     parts.push('a solid, seamless carcass frame forming the main body');
+//   }
+
+//   if (doors.length > 0) {
+//     const hasGlassDoors = doors.some((d) => d.material === 'Glass');
+//     const doorWord = hasGlassDoors ? 'glass-paneled doors framed in brushed gold metal' : 'doors';
+
+//     if (doors.length === 1) {
+//       parts.push(`a single full-height ${doorWord.replace('doors', 'door')}`);
+//     } else if (doors.length === 2) {
+//       parts.push(`2 symmetrical ${doorWord} mounted side by side`);
+//     } else {
+//       parts.push(`${doors.length} evenly spaced ${doorWord} spanning the full width`);
+//     }
+//   }
+
+//   if (shelves.length > 0) {
+//     const totalShelfQty = shelves.reduce((sum, s) => sum + s.qty, 0);
+//     parts.push(`${totalShelfQty} individually backlit open ${pluralize('shelf', totalShelfQty)}, styled with ${pickFrom(STYLING_OBJECTS)}`);
+//   }
+
+//   if (dividers.length > 0) {
+//     const totalDividerQty = dividers.reduce((sum, d) => sum + d.qty, 0);
+//     parts.push(`${totalDividerQty + 1} distinct vertical compartments created by internal ${pluralize('divider', totalDividerQty)}`);
+//   }
+
+//   if (drawers.length > 0) {
+//     const totalDrawerQty = drawers.reduce((sum, d) => sum + d.qty, 0);
+//     parts.push(`${totalDrawerQty} pull-out ${pluralize('drawer', totalDrawerQty)} at the base with brushed gold trim`);
+//   }
+
+//   if (panels.length > 0 && carcassPieces.length === 0) {
+//     parts.push(`${panels.length} flat structural ${pluralize('panel', panels.length)} forming the visible surfaces`);
+//   }
+
+//   const aspectRatio = totalWidth / totalHeight;
+//   let proportionDescriptor;
+//   if (aspectRatio > 1.8) {
+//     proportionDescriptor = 'an expansive, wide horizontal silhouette';
+//   } else if (aspectRatio < 0.8) {
+//     proportionDescriptor = 'a tall, narrow vertical silhouette';
+//   } else {
+//     proportionDescriptor = 'a balanced, proportional silhouette';
+//   }
+
+//   const layoutDescription = parts.length > 0 ? parts.join(', ') : 'a clean, sculptural structural design';
+
+//   return { layoutDescription, proportionDescriptor };
+// };
+
+// // category comes from FurnitureType.category — "Bedroom", "Kitchen", etc.
+// const buildDescription = (componentJson, category) => {
+//   const { layoutName, totalWidth, totalHeight, totalDepth, components } = componentJson;
+
+//   const materialsUsed = new Set(components.map((c) => c.material));
+//   const primaryMaterial = Array.from(materialsUsed)[0];
+//   const styledTone = pickTone(primaryMaterial);
+
+//   const profile = getProfile(category);
+//   const hardware = pickFrom(profile.hardware);
+//   const roomContext = pickFrom(profile.roomContext);
+
+//   const { layoutDescription, proportionDescriptor } = buildStructuralDescription(components, totalWidth, totalHeight);
+
+//    return `A ${layoutName.toLowerCase()} with ${proportionDescriptor}, ${totalWidth}cm wide, ${totalHeight}cm tall and ${totalDepth}cm deep. ` +
+//     `It contains exactly: ${layoutDescription}. ` +
+//     `Do not add any extra doors, drawers, shelves, handles or compartments beyond these. ` +
+//     `No text, labels, watermarks, dimension lines or people anywhere in the image. ` +
+//     `Finished in ${styledTone}, with ${hardware}. ` +
+//     `Lighting: ${profile.lighting}. ` +
+//     `Photographed at a natural three-quarter angle showing the front and one side of the piece, inside ${roomContext}. ` +
+//     `Mood: ${profile.mood}. ` +
+//     `Sharp, realistic, professionally photographed, with clean, precisely aligned seams.`;
+// };
+
+// module.exports = { buildDescription };
+
 const PLURALS = {
   shelf: 'shelves',
 };
-
+ 
 const pluralize = (word, count) => {
   if (count === 1) return word;
   return PLURALS[word] || `${word}s`;
 };
-
+ 
 const MATERIAL_TONES = {
   Mahogany: ['deep espresso-brown wood with rich visible grain and a polished sheen', 'dark walnut-toned wood with a glossy lacquered finish', 'dark chocolate wood veneer with gold-veined inlay accents'],
   MDF: ['glossy two-tone lacquer — warm beige paired with dark charcoal — with brushed gold trim', 'high-gloss off-white lacquer with bronze edge detailing', 'matte graphite finish with polished brass accents'],
@@ -763,9 +942,8 @@ const MATERIAL_TONES = {
   Glass: ['smoked tempered glass framed in brushed gold metal', 'crystal-clear glass paired with a dark walnut and brass frame', 'bronze-tinted glass framed in matte black metal'],
   Formica: ['deep bronze-toned laminate with a mirror-glossy finish', 'warm cream laminate with dark wood and gold trim', 'matte black laminate with polished brass edging'],
 };
-
-// One styling profile per furniture category — matched to real luxury interior references,
-// each with its own strong visual identity, not interchangeable with the others.
+ 
+// Styling layer: one profile per furniture CATEGORY (lighting, hardware, room, mood).
 const STYLE_PROFILES = {
   Bedroom: {
     hardware: ['sleek elongated vertical bar handles in brushed gold, running nearly the full height of the door', 'slim vertical bar handles in matte black with brass tips', 'fully integrated recessed handles with a continuous LED-lit groove instead of visible hardware'],
@@ -801,7 +979,7 @@ const STYLE_PROFILES = {
     hardware: ['slim brushed-gold bar handles', 'fully integrated finger-pull edges lined with a warm LED strip'],
     lighting: 'bright gold-toned LED strips built into every cabinet edge and under each upper cabinet, paired with warm pendant lighting and reflective polished stone surfaces',
     roomContext: [
-      'a opulent modern kitchen with a polished marble countertop and island, warm gold under-cabinet lighting, and a tiled or marble floor reflecting the glow',
+      'an opulent modern kitchen with a polished marble countertop and island, warm gold under-cabinet lighting, and a tiled or marble floor reflecting the glow',
       'a high-end kitchen with a coffered gold-trimmed ceiling, layered warm lighting, and premium countertop styling with fresh produce and ceramics',
       'a dramatic luxury kitchen with two-tone cabinetry, warm ambient and under-cabinet lighting, and a glossy marble backsplash',
     ],
@@ -818,25 +996,70 @@ const STYLE_PROFILES = {
     mood: 'bold, executive, and dramatic — the standard of a CEO office or a high-end furniture brand\'s flagship desk campaign, with sculptural form and rich ambient gold lighting',
   },
 };
-
+ 
 const DEFAULT_PROFILE = {
   hardware: ['brushed gold bar handles'],
   lighting: 'warm integrated LED edge lighting throughout',
   roomContext: ['a dramatic, opulent interior space with polished flooring and warm ambient lighting'],
   mood: 'dramatic, luxurious, and premium',
 };
-
+ 
+// Type layer: one rule set per furniture TYPE NAME (identity, camera, construction detail).
+// This is what separates a Wardrobe from a Full Wall Wardrobe even though both are "Bedroom".
+const TYPE_RULES = {
+  Wardrobe: {
+    identity: 'a freestanding bespoke wardrobe cabinet that keeps its own individual silhouette, shown complete from plinth to top and NOT extended across the wall',
+    camera: 'a straight-on, very slightly angled view at standing eye height, with space visible on both sides of the piece',
+    detail: 'Consistent panel gaps, a recessed plinth base, door handles all seated at one uniform height',
+  },
+  'Full Wall Wardrobe': {
+    identity: 'a floor-to-ceiling fitted wardrobe that reads as an integrated architectural installation spanning the whole wall, not a freestanding cupboard',
+    camera: 'a near front-on view at standing eye height that shows the entire wall installation and its relationship to the room',
+    detail: 'Full-height doors aligned precisely, one continuous plinth, no visible gap at the ceiling, module widths distributed proportionally',
+  },
+  'TV Console': {
+    identity: 'a low, horizontal media console or entertainment unit with balanced compartments; do not add a television',
+    camera: 'a slightly angled front view at seated eye height that shows the top surface, the front, and the base clearly',
+    detail: 'A credible base (recessed plinth, slim legs, or wall-mounted with visible clearance beneath), accurately aligned doors and drawer fronts, no floating components',
+  },
+  Bookshelf: {
+    identity: 'a structurally credible bookshelf with carefully proportioned shelves and clean vertical supports',
+    camera: 'a straight-on view at standing eye height with the complete unit, including base and top, inside the frame',
+    detail: 'Shelf thickness and spans that look able to carry books, no unsupported long shelves or impossible cantilevers, realistic book proportions with varied spine colours',
+  },
+  'Kitchen Cabinet': {
+    identity: 'custom-fitted kitchen cabinetry showing exactly the units described, not an invented full kitchen beyond them',
+    camera: 'a slightly angled front view at standing eye height that shows the doors, drawers and worktop together',
+    detail: 'Practical worktop height, realistic cabinet depth, consistent door and drawer alignment, a stone worktop with real thickness and a refined edge',
+  },
+  'Office Desk': {
+    identity: 'a premium, ergonomic office desk with a stable, physically plausible base',
+    camera: 'a three-quarter view from slightly above desk height that clearly shows the desktop surface, the leg or pedestal structure, and any storage',
+    detail: 'A tabletop with believable thickness and a refined edge, a base that visibly supports the load, any chair kept secondary to the desk',
+  },
+};
+ 
+const DEFAULT_TYPE_RULES = {
+  identity: 'a premium bespoke furniture piece',
+  camera: 'a natural three-quarter view at standing eye height showing the front and one side of the piece',
+  detail: 'Consistent panel gaps and a credible base or support structure',
+};
+ 
+const REALISM =
+  'Materials behave like the real thing: wood grain at a believable scale running along each panel, lacquer softly reflective rather than flat or plastic, metal with subtle highlights, glass with true transparency and visible depth. Uniform panel thickness, even door and drawer gaps, handles correctly seated, every component physically buildable.';
+ 
 const STYLING_OBJECTS = [
   'a few stacked hardcover books, a small ceramic vase, and a framed photo',
   'neatly folded linens, a textured vase, and a small decorative bowl',
   'a curated row of books, a pair of sculptural objects, and a small potted plant',
   'a ceramic vase, a woven basket, and a small stack of designer books',
 ];
-
+ 
 const pickFrom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const pickTone = (material) => pickFrom(MATERIAL_TONES[material] || ['a premium gold-accented finish']);
 const getProfile = (category) => STYLE_PROFILES[category] || DEFAULT_PROFILE;
-
+const getTypeRules = (typeName) => TYPE_RULES[typeName] || DEFAULT_TYPE_RULES;
+ 
 const buildStructuralDescription = (components, totalWidth, totalHeight) => {
   const doors = components.filter((c) => c.componentType === 'door');
   const shelves = components.filter((c) => c.componentType === 'shelf');
@@ -844,45 +1067,62 @@ const buildStructuralDescription = (components, totalWidth, totalHeight) => {
   const drawers = components.filter((c) => c.componentType === 'drawer');
   const carcassPieces = components.filter((c) => c.componentType === 'carcass');
   const panels = components.filter((c) => c.componentType === 'panel');
-
+ 
+  const doorCount = doors.reduce((sum, d) => sum + (d.qty || 1), 0);
+  const hasDoors = doorCount > 0;
+  const hasGlassDoors = doors.some((d) => d.material === 'Glass');
+  // Solid doors hide whatever is behind them; glass doors show it.
+  const interiorHidden = hasDoors && !hasGlassDoors;
+ 
   const parts = [];
-
+ 
   if (carcassPieces.length > 0) {
     parts.push('a solid, seamless carcass frame forming the main body');
   }
-
-  if (doors.length > 0) {
-    const hasGlassDoors = doors.some((d) => d.material === 'Glass');
+ 
+  if (hasDoors) {
     const doorWord = hasGlassDoors ? 'glass-paneled doors framed in brushed gold metal' : 'doors';
-
-    if (doors.length === 1) {
+ 
+    if (doorCount === 1) {
       parts.push(`a single full-height ${doorWord.replace('doors', 'door')}`);
-    } else if (doors.length === 2) {
+    } else if (doorCount === 2) {
       parts.push(`2 symmetrical ${doorWord} mounted side by side`);
     } else {
-      parts.push(`${doors.length} evenly spaced ${doorWord} spanning the full width`);
+      parts.push(`${doorCount} evenly spaced ${doorWord} spanning the full width`);
     }
   }
-
+ 
   if (shelves.length > 0) {
     const totalShelfQty = shelves.reduce((sum, s) => sum + s.qty, 0);
-    parts.push(`${totalShelfQty} individually backlit open ${pluralize('shelf', totalShelfQty)}, styled with ${pickFrom(STYLING_OBJECTS)}`);
+    const shelfWord = pluralize('shelf', totalShelfQty);
+    if (interiorHidden) {
+      parts.push(`${totalShelfQty} internal ${shelfWord} behind the doors (not visible from outside)`);
+    } else if (hasGlassDoors) {
+      parts.push(`${totalShelfQty} ${shelfWord} visible through the glass doors, softly lit from within`);
+    } else {
+      parts.push(`${totalShelfQty} open ${shelfWord} with warm backlighting, styled with ${pickFrom(STYLING_OBJECTS)}`);
+    }
   }
-
+ 
   if (dividers.length > 0) {
     const totalDividerQty = dividers.reduce((sum, d) => sum + d.qty, 0);
-    parts.push(`${totalDividerQty + 1} distinct vertical compartments created by internal ${pluralize('divider', totalDividerQty)}`);
+    const dividerWord = pluralize('divider', totalDividerQty);
+    if (interiorHidden) {
+      parts.push(`${totalDividerQty + 1} internal compartments behind the doors, separated by ${dividerWord}`);
+    } else {
+      parts.push(`${totalDividerQty + 1} distinct vertical compartments created by internal ${dividerWord}`);
+    }
   }
-
+ 
   if (drawers.length > 0) {
     const totalDrawerQty = drawers.reduce((sum, d) => sum + d.qty, 0);
-    parts.push(`${totalDrawerQty} pull-out ${pluralize('drawer', totalDrawerQty)} at the base with brushed gold trim`);
+    parts.push(`${totalDrawerQty} pull-out ${pluralize('drawer', totalDrawerQty)} with fronts matching the cabinet finish`);
   }
-
+ 
   if (panels.length > 0 && carcassPieces.length === 0) {
     parts.push(`${panels.length} flat structural ${pluralize('panel', panels.length)} forming the visible surfaces`);
   }
-
+ 
   const aspectRatio = totalWidth / totalHeight;
   let proportionDescriptor;
   if (aspectRatio > 1.8) {
@@ -892,35 +1132,46 @@ const buildStructuralDescription = (components, totalWidth, totalHeight) => {
   } else {
     proportionDescriptor = 'a balanced, proportional silhouette';
   }
-
+ 
   const layoutDescription = parts.length > 0 ? parts.join(', ') : 'a clean, sculptural structural design';
-
-  return { layoutDescription, proportionDescriptor };
+ 
+  const hasHandles = hasDoors || drawers.length > 0;
+ 
+  return { layoutDescription, proportionDescriptor, hasHandles };
 };
-
-// category comes from FurnitureType.category — "Bedroom", "Kitchen", etc.
-const buildDescription = (componentJson, category) => {
+ 
+// category = FurnitureType.category ("Bedroom", "Kitchen", ...)
+// furnitureTypeName = FurnitureType.name ("Wardrobe", "Full Wall Wardrobe", ...) — optional 3rd arg
+const buildDescription = (componentJson, category, furnitureTypeName) => {
   const { layoutName, totalWidth, totalHeight, totalDepth, components } = componentJson;
-
+ 
   const materialsUsed = new Set(components.map((c) => c.material));
   const primaryMaterial = Array.from(materialsUsed)[0];
   const styledTone = pickTone(primaryMaterial);
-
+ 
   const profile = getProfile(category);
+  const rules = getTypeRules(furnitureTypeName);
   const hardware = pickFrom(profile.hardware);
   const roomContext = pickFrom(profile.roomContext);
-
-  const { layoutDescription, proportionDescriptor } = buildStructuralDescription(components, totalWidth, totalHeight);
-
-   return `A ${layoutName.toLowerCase()} with ${proportionDescriptor}, ${totalWidth}cm wide, ${totalHeight}cm tall and ${totalDepth}cm deep. ` +
+ 
+  const { layoutDescription, proportionDescriptor, hasHandles } = buildStructuralDescription(components, totalWidth, totalHeight);
+  const hardwareClause = hasHandles ? `, with ${hardware}` : '';
+ 
+  return (
+    `Subject: ${rules.identity}. ` +
+    `Layout: ${layoutName.toLowerCase()} with ${proportionDescriptor}, ${totalWidth}cm wide, ${totalHeight}cm tall and ${totalDepth}cm deep. ` +
     `It contains exactly: ${layoutDescription}. ` +
     `Do not add any extra doors, drawers, shelves, handles or compartments beyond these. ` +
-    `No text, labels, watermarks, dimension lines or people anywhere in the image. ` +
-    `Finished in ${styledTone}, with ${hardware}. ` +
+    `Finish: ${styledTone}${hardwareClause}. ${rules.detail}. ` +
     `Lighting: ${profile.lighting}. ` +
-    `Photographed at a natural three-quarter angle showing the front and one side of the piece, inside ${roomContext}. ` +
+    `Setting: ${roomContext}, kept secondary so the furniture stays the clear focal point and fills most of the frame. ` +
+    `Camera: ${rules.camera}, 35mm lens, vertical lines kept straight, no fisheye distortion, the entire piece inside the frame. ` +
     `Mood: ${profile.mood}. ` +
-    `Sharp, realistic, professionally photographed, with clean, precisely aligned seams.`;
+    `${REALISM} ` +
+    `No text, labels, watermarks, dimension lines, collage or people anywhere in the image. ` +
+    `Photorealistic, high-end architectural photography, crisp edges and precisely aligned seams.`
+  );
 };
-
+ 
 module.exports = { buildDescription };
+ 
