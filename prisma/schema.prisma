@@ -69,6 +69,7 @@ model Design {
   createdAt     DateTime @default(now())
   editHistory   EditHistory[]
    materialBreakdown MaterialBreakdown[]
+   view3dUnlocked Boolean @default(false)
 }
 
 model EditHistory {
@@ -114,3 +115,4 @@ model CreditTransaction {
   note      String?
   createdAt DateTime @default(now())
 }
+

@@ -5229,6 +5229,7 @@ export namespace Prisma {
     furnitureType: string | null
     isConfirmed: boolean | null
     createdAt: Date | null
+    view3dUnlocked: boolean | null
   }
 
   export type DesignMaxAggregateOutputType = {
@@ -5238,6 +5239,7 @@ export namespace Prisma {
     furnitureType: string | null
     isConfirmed: boolean | null
     createdAt: Date | null
+    view3dUnlocked: boolean | null
   }
 
   export type DesignCountAggregateOutputType = {
@@ -5248,6 +5250,7 @@ export namespace Prisma {
     furnitureType: number
     isConfirmed: number
     createdAt: number
+    view3dUnlocked: number
     _all: number
   }
 
@@ -5259,6 +5262,7 @@ export namespace Prisma {
     furnitureType?: true
     isConfirmed?: true
     createdAt?: true
+    view3dUnlocked?: true
   }
 
   export type DesignMaxAggregateInputType = {
@@ -5268,6 +5272,7 @@ export namespace Prisma {
     furnitureType?: true
     isConfirmed?: true
     createdAt?: true
+    view3dUnlocked?: true
   }
 
   export type DesignCountAggregateInputType = {
@@ -5278,6 +5283,7 @@ export namespace Prisma {
     furnitureType?: true
     isConfirmed?: true
     createdAt?: true
+    view3dUnlocked?: true
     _all?: true
   }
 
@@ -5361,6 +5367,7 @@ export namespace Prisma {
     furnitureType: string | null
     isConfirmed: boolean
     createdAt: Date
+    view3dUnlocked: boolean
     _count: DesignCountAggregateOutputType | null
     _min: DesignMinAggregateOutputType | null
     _max: DesignMaxAggregateOutputType | null
@@ -5388,6 +5395,7 @@ export namespace Prisma {
     furnitureType?: boolean
     isConfirmed?: boolean
     createdAt?: boolean
+    view3dUnlocked?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
     editHistory?: boolean | Design$editHistoryArgs<ExtArgs>
     materialBreakdown?: boolean | Design$materialBreakdownArgs<ExtArgs>
@@ -5402,6 +5410,7 @@ export namespace Prisma {
     furnitureType?: boolean
     isConfirmed?: boolean
     createdAt?: boolean
+    view3dUnlocked?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["design"]>
 
@@ -5413,6 +5422,7 @@ export namespace Prisma {
     furnitureType?: boolean
     isConfirmed?: boolean
     createdAt?: boolean
+    view3dUnlocked?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["design"]>
 
@@ -5424,9 +5434,10 @@ export namespace Prisma {
     furnitureType?: boolean
     isConfirmed?: boolean
     createdAt?: boolean
+    view3dUnlocked?: boolean
   }
 
-  export type DesignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "componentJson" | "imageUrl" | "furnitureType" | "isConfirmed" | "createdAt", ExtArgs["result"]["design"]>
+  export type DesignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "componentJson" | "imageUrl" | "furnitureType" | "isConfirmed" | "createdAt" | "view3dUnlocked", ExtArgs["result"]["design"]>
   export type DesignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
     editHistory?: boolean | Design$editHistoryArgs<ExtArgs>
@@ -5455,6 +5466,7 @@ export namespace Prisma {
       furnitureType: string | null
       isConfirmed: boolean
       createdAt: Date
+      view3dUnlocked: boolean
     }, ExtArgs["result"]["design"]>
     composites: {}
   }
@@ -5888,6 +5900,7 @@ export namespace Prisma {
     readonly furnitureType: FieldRef<"Design", 'String'>
     readonly isConfirmed: FieldRef<"Design", 'Boolean'>
     readonly createdAt: FieldRef<"Design", 'DateTime'>
+    readonly view3dUnlocked: FieldRef<"Design", 'Boolean'>
   }
     
 
@@ -10869,7 +10882,8 @@ export namespace Prisma {
     imageUrl: 'imageUrl',
     furnitureType: 'furnitureType',
     isConfirmed: 'isConfirmed',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    view3dUnlocked: 'view3dUnlocked'
   };
 
   export type DesignScalarFieldEnum = (typeof DesignScalarFieldEnum)[keyof typeof DesignScalarFieldEnum]
@@ -11320,6 +11334,7 @@ export namespace Prisma {
     furnitureType?: StringNullableFilter<"Design"> | string | null
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
+    view3dUnlocked?: BoolFilter<"Design"> | boolean
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     editHistory?: EditHistoryListRelationFilter
     materialBreakdown?: MaterialBreakdownListRelationFilter
@@ -11333,6 +11348,7 @@ export namespace Prisma {
     furnitureType?: SortOrderInput | SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
+    view3dUnlocked?: SortOrder
     project?: ProjectOrderByWithRelationInput
     editHistory?: EditHistoryOrderByRelationAggregateInput
     materialBreakdown?: MaterialBreakdownOrderByRelationAggregateInput
@@ -11349,6 +11365,7 @@ export namespace Prisma {
     furnitureType?: StringNullableFilter<"Design"> | string | null
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
+    view3dUnlocked?: BoolFilter<"Design"> | boolean
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     editHistory?: EditHistoryListRelationFilter
     materialBreakdown?: MaterialBreakdownListRelationFilter
@@ -11362,6 +11379,7 @@ export namespace Prisma {
     furnitureType?: SortOrderInput | SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
+    view3dUnlocked?: SortOrder
     _count?: DesignCountOrderByAggregateInput
     _max?: DesignMaxOrderByAggregateInput
     _min?: DesignMinOrderByAggregateInput
@@ -11378,6 +11396,7 @@ export namespace Prisma {
     furnitureType?: StringNullableWithAggregatesFilter<"Design"> | string | null
     isConfirmed?: BoolWithAggregatesFilter<"Design"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Design"> | Date | string
+    view3dUnlocked?: BoolWithAggregatesFilter<"Design"> | boolean
   }
 
   export type EditHistoryWhereInput = {
@@ -11946,6 +11965,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
     project: ProjectCreateNestedOneWithoutDesignsInput
     editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
     materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
@@ -11959,6 +11979,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
     editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
     materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
@@ -11970,6 +11991,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
     editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
     materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
@@ -11983,6 +12005,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
     materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
   }
@@ -11995,6 +12018,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
   }
 
   export type DesignUpdateManyMutationInput = {
@@ -12004,6 +12028,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type DesignUncheckedUpdateManyInput = {
@@ -12014,6 +12039,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type EditHistoryCreateInput = {
@@ -12722,6 +12748,7 @@ export namespace Prisma {
     furnitureType?: SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
+    view3dUnlocked?: SortOrder
   }
 
   export type DesignMaxOrderByAggregateInput = {
@@ -12731,6 +12758,7 @@ export namespace Prisma {
     furnitureType?: SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
+    view3dUnlocked?: SortOrder
   }
 
   export type DesignMinOrderByAggregateInput = {
@@ -12740,6 +12768,7 @@ export namespace Prisma {
     furnitureType?: SortOrder
     isConfirmed?: SortOrder
     createdAt?: SortOrder
+    view3dUnlocked?: SortOrder
   }
   export type JsonWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -13718,6 +13747,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
     editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
     materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
   }
@@ -13729,6 +13759,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
     editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
     materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
@@ -13841,6 +13872,7 @@ export namespace Prisma {
     furnitureType?: StringNullableFilter<"Design"> | string | null
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
+    view3dUnlocked?: BoolFilter<"Design"> | boolean
   }
 
   export type CostEstimateUpsertWithWhereUniqueWithoutProjectInput = {
@@ -14069,6 +14101,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
     project: ProjectCreateNestedOneWithoutDesignsInput
     materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
   }
@@ -14081,6 +14114,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
     materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
 
@@ -14107,6 +14141,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
     materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
   }
@@ -14119,6 +14154,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
     materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
   }
 
@@ -14129,6 +14165,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
     project: ProjectCreateNestedOneWithoutDesignsInput
     editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
   }
@@ -14141,6 +14178,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
     editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
   }
 
@@ -14167,6 +14205,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
     editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
   }
@@ -14179,6 +14218,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
   }
 
@@ -14437,6 +14477,7 @@ export namespace Prisma {
     furnitureType?: string | null
     isConfirmed?: boolean
     createdAt?: Date | string
+    view3dUnlocked?: boolean
   }
 
   export type CostEstimateCreateManyProjectInput = {
@@ -14459,6 +14500,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
     editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
     materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
   }
@@ -14470,6 +14512,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
     materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
   }
@@ -14481,6 +14524,7 @@ export namespace Prisma {
     furnitureType?: NullableStringFieldUpdateOperationsInput | string | null
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type CostEstimateUpdateWithoutProjectInput = {

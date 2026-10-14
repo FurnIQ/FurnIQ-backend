@@ -163,15 +163,28 @@ const updateProject = async (req, res) => {
 
     const project = await prisma.project.findUnique({ where: { id } });
 
-    if (!project) {
+    if (!project || project.ownerId !== req.userId) {
       return res.status(404).json({ message: 'Project not found' });
     }
 
-    if (project.ownerId !== req.userId) {
-      return res.status(404).json({ message: 'Project not found' });
+    const { projectName, clientName, furnitureType, material, roomWidth, roomHeight, roomDepth } = req.body;
+
+    // spec fields can only change before the project is confirmed/quoted,
+    // otherwise the saved breakdown and quote no longer match the project
+    const changingSpecs = [furnitureType, material, roomWidth, roomHeight, roomDepth]
+      .some((value) => value !== undefined);
+    if (changingSpecs && project.status !== 'in_progress') {
+      return res.status(400).json({
+        message: 'Furniture type, material and room size can only be changed while the project is in progress.',
+      });
     }
 
-    const { clientName, furnitureType, material, roomWidth, roomHeight, roomDepth } = req.body;
+    // dimensions must be positive numbers
+    for (const [name, value] of Object.entries({ roomWidth, roomHeight, roomDepth })) {
+      if (value !== undefined && (typeof value !== 'number' || value <= 0)) {
+        return res.status(400).json({ message: `${name} must be a positive number` });
+      }
+    }
 
     // Only run furnitureType/material validation if the request is actually
     // trying to change one of them — no point checking fields that weren't sent
@@ -207,10 +220,13 @@ const updateProject = async (req, res) => {
 
     const updatedProject = await prisma.project.update({
       where: { id },
-      data: { clientName, furnitureType, material, roomWidth, roomHeight, roomDepth },
+      data: { projectName, clientName, furnitureType, material, roomWidth, roomHeight, roomDepth },
     });
 
-    return res.status(200).json(updatedProject);
+    return res.status(200).json({
+      ...updatedProject,
+      projectNumber: String(updatedProject.projectNumber).padStart(3, '0'),
+    });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ message: 'Failed to update project' });

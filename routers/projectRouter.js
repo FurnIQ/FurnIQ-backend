@@ -8,6 +8,7 @@ const { confirmDesign, getMaterials } = require('../controllers/materialControll
 const { estimateCost } = require('../controllers/costController');
 const { getQuotePdf } = require('../controllers/costController');
 const { getMaterialsPdf } = require('../controllers/materialController');
+const { view3d } = require('../controllers/view3dController');
 
 router.get('/', verifyToken, getMyProjects);
 router.post('/', verifyToken, createProject);
@@ -22,5 +23,5 @@ router.get('/:id/materials', verifyToken, getMaterials);
 router.post('/:id/estimate', verifyToken, estimateCost);
 router.get('/:id/quote-pdf', verifyToken, getQuotePdf);
 router.get('/:id/materials-pdf', verifyToken, getMaterialsPdf);
-
+router.post('/:id/view-3d', verifyToken, view3d);
 module.exports = router;

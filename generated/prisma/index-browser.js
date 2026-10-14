@@ -167,7 +167,8 @@ exports.Prisma.DesignScalarFieldEnum = {
   imageUrl: 'imageUrl',
   furnitureType: 'furnitureType',
   isConfirmed: 'isConfirmed',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  view3dUnlocked: 'view3dUnlocked'
 };
 
 exports.Prisma.EditHistoryScalarFieldEnum = {

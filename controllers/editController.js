@@ -132,7 +132,7 @@ const editDesign = async (req, res) => {
       where: { id: design.id },
       data: {
         componentJson: validatedJson,
-        imageUrl,
+        imageUrl,view3dUnlocked: false,
       },
     });
 
@@ -179,7 +179,7 @@ const undoEdit = async (req, res) => {
       where: { id: design.id },
       data: {
         componentJson: lastEdit.previousComponentJson,
-        imageUrl: lastEdit.previousImageUrl,
+        imageUrl: lastEdit.previousImageUrl, view3dUnlocked: false,
       },
     });
 
