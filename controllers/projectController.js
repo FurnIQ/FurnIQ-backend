@@ -179,6 +179,12 @@ const updateProject = async (req, res) => {
       });
     }
 
+    for (const [name, value] of Object.entries({ furnitureType, material })) {
+  if (value !== undefined && (typeof value !== 'string' || !value.trim())) {
+    return res.status(400).json({ message: `${name} must be a non-empty string` });
+  }
+}
+
     // dimensions must be positive numbers
     for (const [name, value] of Object.entries({ roomWidth, roomHeight, roomDepth })) {
       if (value !== undefined && (typeof value !== 'number' || value <= 0)) {

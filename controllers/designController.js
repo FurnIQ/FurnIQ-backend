@@ -147,7 +147,7 @@ const generateDesignImage = async (req, res) => {
 // });
 //       const imageUrl = await uploadToCloudinary(imageB64);
 
-const description = buildDescription(design.componentJson, furnitureType?.category);
+const description = buildDescription(design.componentJson, furnitureType?.category, furnitureType.name);
 const base64Image = await generateImage(description);
 const imageUrl = await uploadToCloudinary(base64Image);
 
