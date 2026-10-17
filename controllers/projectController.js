@@ -249,7 +249,7 @@ const deleteProject = async (req, res) => {
       return res.status(404).json({ message: 'Project not found' });
     }
 
-    if (project.ownerId !== req.user.id) {
+    if (project.ownerId !==  req.userId) {
       return res.status(403).json({ message: 'Not authorized to delete this project' });
     }
 
