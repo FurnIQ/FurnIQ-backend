@@ -23,6 +23,9 @@ model User {
   creditBalance      Int    @default(30)
   isAdmin            Boolean @default(false)
   creditTransactions CreditTransaction[]
+  hub       String?
+city      String?
+hasSetHub Boolean @default(false)
 }
 
 model Project {
@@ -70,6 +73,9 @@ model Design {
   editHistory   EditHistory[]
    materialBreakdown MaterialBreakdown[]
    view3dUnlocked Boolean @default(false)
+   hub       String?
+city      String?
+hasSetHub Boolean @default(false)
 }
 
 model EditHistory {

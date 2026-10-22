@@ -1679,6 +1679,9 @@ export namespace Prisma {
     createdAt: Date | null
     creditBalance: number | null
     isAdmin: boolean | null
+    hub: string | null
+    city: string | null
+    hasSetHub: boolean | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1690,6 +1693,9 @@ export namespace Prisma {
     createdAt: Date | null
     creditBalance: number | null
     isAdmin: boolean | null
+    hub: string | null
+    city: string | null
+    hasSetHub: boolean | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1701,6 +1707,9 @@ export namespace Prisma {
     createdAt: number
     creditBalance: number
     isAdmin: number
+    hub: number
+    city: number
+    hasSetHub: number
     _all: number
   }
 
@@ -1722,6 +1731,9 @@ export namespace Prisma {
     createdAt?: true
     creditBalance?: true
     isAdmin?: true
+    hub?: true
+    city?: true
+    hasSetHub?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1733,6 +1745,9 @@ export namespace Prisma {
     createdAt?: true
     creditBalance?: true
     isAdmin?: true
+    hub?: true
+    city?: true
+    hasSetHub?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1744,6 +1759,9 @@ export namespace Prisma {
     createdAt?: true
     creditBalance?: true
     isAdmin?: true
+    hub?: true
+    city?: true
+    hasSetHub?: true
     _all?: true
   }
 
@@ -1842,6 +1860,9 @@ export namespace Prisma {
     createdAt: Date
     creditBalance: number
     isAdmin: boolean
+    hub: string | null
+    city: string | null
+    hasSetHub: boolean
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -1872,6 +1893,9 @@ export namespace Prisma {
     createdAt?: boolean
     creditBalance?: boolean
     isAdmin?: boolean
+    hub?: boolean
+    city?: boolean
+    hasSetHub?: boolean
     projects?: boolean | User$projectsArgs<ExtArgs>
     creditTransactions?: boolean | User$creditTransactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1886,6 +1910,9 @@ export namespace Prisma {
     createdAt?: boolean
     creditBalance?: boolean
     isAdmin?: boolean
+    hub?: boolean
+    city?: boolean
+    hasSetHub?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1897,6 +1924,9 @@ export namespace Prisma {
     createdAt?: boolean
     creditBalance?: boolean
     isAdmin?: boolean
+    hub?: boolean
+    city?: boolean
+    hasSetHub?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1908,9 +1938,12 @@ export namespace Prisma {
     createdAt?: boolean
     creditBalance?: boolean
     isAdmin?: boolean
+    hub?: boolean
+    city?: boolean
+    hasSetHub?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "fullName" | "businessName" | "createdAt" | "creditBalance" | "isAdmin", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "fullName" | "businessName" | "createdAt" | "creditBalance" | "isAdmin" | "hub" | "city" | "hasSetHub", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     projects?: boolean | User$projectsArgs<ExtArgs>
     creditTransactions?: boolean | User$creditTransactionsArgs<ExtArgs>
@@ -1934,6 +1967,9 @@ export namespace Prisma {
       createdAt: Date
       creditBalance: number
       isAdmin: boolean
+      hub: string | null
+      city: string | null
+      hasSetHub: boolean
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -2367,6 +2403,9 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly creditBalance: FieldRef<"User", 'Int'>
     readonly isAdmin: FieldRef<"User", 'Boolean'>
+    readonly hub: FieldRef<"User", 'String'>
+    readonly city: FieldRef<"User", 'String'>
+    readonly hasSetHub: FieldRef<"User", 'Boolean'>
   }
     
 
@@ -5230,6 +5269,9 @@ export namespace Prisma {
     isConfirmed: boolean | null
     createdAt: Date | null
     view3dUnlocked: boolean | null
+    hub: string | null
+    city: string | null
+    hasSetHub: boolean | null
   }
 
   export type DesignMaxAggregateOutputType = {
@@ -5240,6 +5282,9 @@ export namespace Prisma {
     isConfirmed: boolean | null
     createdAt: Date | null
     view3dUnlocked: boolean | null
+    hub: string | null
+    city: string | null
+    hasSetHub: boolean | null
   }
 
   export type DesignCountAggregateOutputType = {
@@ -5251,6 +5296,9 @@ export namespace Prisma {
     isConfirmed: number
     createdAt: number
     view3dUnlocked: number
+    hub: number
+    city: number
+    hasSetHub: number
     _all: number
   }
 
@@ -5263,6 +5311,9 @@ export namespace Prisma {
     isConfirmed?: true
     createdAt?: true
     view3dUnlocked?: true
+    hub?: true
+    city?: true
+    hasSetHub?: true
   }
 
   export type DesignMaxAggregateInputType = {
@@ -5273,6 +5324,9 @@ export namespace Prisma {
     isConfirmed?: true
     createdAt?: true
     view3dUnlocked?: true
+    hub?: true
+    city?: true
+    hasSetHub?: true
   }
 
   export type DesignCountAggregateInputType = {
@@ -5284,6 +5338,9 @@ export namespace Prisma {
     isConfirmed?: true
     createdAt?: true
     view3dUnlocked?: true
+    hub?: true
+    city?: true
+    hasSetHub?: true
     _all?: true
   }
 
@@ -5368,6 +5425,9 @@ export namespace Prisma {
     isConfirmed: boolean
     createdAt: Date
     view3dUnlocked: boolean
+    hub: string | null
+    city: string | null
+    hasSetHub: boolean
     _count: DesignCountAggregateOutputType | null
     _min: DesignMinAggregateOutputType | null
     _max: DesignMaxAggregateOutputType | null
@@ -5396,6 +5456,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: boolean
     view3dUnlocked?: boolean
+    hub?: boolean
+    city?: boolean
+    hasSetHub?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
     editHistory?: boolean | Design$editHistoryArgs<ExtArgs>
     materialBreakdown?: boolean | Design$materialBreakdownArgs<ExtArgs>
@@ -5411,6 +5474,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: boolean
     view3dUnlocked?: boolean
+    hub?: boolean
+    city?: boolean
+    hasSetHub?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["design"]>
 
@@ -5423,6 +5489,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: boolean
     view3dUnlocked?: boolean
+    hub?: boolean
+    city?: boolean
+    hasSetHub?: boolean
     project?: boolean | ProjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["design"]>
 
@@ -5435,9 +5504,12 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: boolean
     view3dUnlocked?: boolean
+    hub?: boolean
+    city?: boolean
+    hasSetHub?: boolean
   }
 
-  export type DesignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "componentJson" | "imageUrl" | "furnitureType" | "isConfirmed" | "createdAt" | "view3dUnlocked", ExtArgs["result"]["design"]>
+  export type DesignOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "componentJson" | "imageUrl" | "furnitureType" | "isConfirmed" | "createdAt" | "view3dUnlocked" | "hub" | "city" | "hasSetHub", ExtArgs["result"]["design"]>
   export type DesignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     project?: boolean | ProjectDefaultArgs<ExtArgs>
     editHistory?: boolean | Design$editHistoryArgs<ExtArgs>
@@ -5467,6 +5539,9 @@ export namespace Prisma {
       isConfirmed: boolean
       createdAt: Date
       view3dUnlocked: boolean
+      hub: string | null
+      city: string | null
+      hasSetHub: boolean
     }, ExtArgs["result"]["design"]>
     composites: {}
   }
@@ -5901,6 +5976,9 @@ export namespace Prisma {
     readonly isConfirmed: FieldRef<"Design", 'Boolean'>
     readonly createdAt: FieldRef<"Design", 'DateTime'>
     readonly view3dUnlocked: FieldRef<"Design", 'Boolean'>
+    readonly hub: FieldRef<"Design", 'String'>
+    readonly city: FieldRef<"Design", 'String'>
+    readonly hasSetHub: FieldRef<"Design", 'Boolean'>
   }
     
 
@@ -10834,7 +10912,10 @@ export namespace Prisma {
     businessName: 'businessName',
     createdAt: 'createdAt',
     creditBalance: 'creditBalance',
-    isAdmin: 'isAdmin'
+    isAdmin: 'isAdmin',
+    hub: 'hub',
+    city: 'city',
+    hasSetHub: 'hasSetHub'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -10883,7 +10964,10 @@ export namespace Prisma {
     furnitureType: 'furnitureType',
     isConfirmed: 'isConfirmed',
     createdAt: 'createdAt',
-    view3dUnlocked: 'view3dUnlocked'
+    view3dUnlocked: 'view3dUnlocked',
+    hub: 'hub',
+    city: 'city',
+    hasSetHub: 'hasSetHub'
   };
 
   export type DesignScalarFieldEnum = (typeof DesignScalarFieldEnum)[keyof typeof DesignScalarFieldEnum]
@@ -11078,6 +11162,9 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"User"> | Date | string
     creditBalance?: IntFilter<"User"> | number
     isAdmin?: BoolFilter<"User"> | boolean
+    hub?: StringNullableFilter<"User"> | string | null
+    city?: StringNullableFilter<"User"> | string | null
+    hasSetHub?: BoolFilter<"User"> | boolean
     projects?: ProjectListRelationFilter
     creditTransactions?: CreditTransactionListRelationFilter
   }
@@ -11091,6 +11178,9 @@ export namespace Prisma {
     createdAt?: SortOrder
     creditBalance?: SortOrder
     isAdmin?: SortOrder
+    hub?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    hasSetHub?: SortOrder
     projects?: ProjectOrderByRelationAggregateInput
     creditTransactions?: CreditTransactionOrderByRelationAggregateInput
   }
@@ -11107,6 +11197,9 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"User"> | Date | string
     creditBalance?: IntFilter<"User"> | number
     isAdmin?: BoolFilter<"User"> | boolean
+    hub?: StringNullableFilter<"User"> | string | null
+    city?: StringNullableFilter<"User"> | string | null
+    hasSetHub?: BoolFilter<"User"> | boolean
     projects?: ProjectListRelationFilter
     creditTransactions?: CreditTransactionListRelationFilter
   }, "id" | "email">
@@ -11120,6 +11213,9 @@ export namespace Prisma {
     createdAt?: SortOrder
     creditBalance?: SortOrder
     isAdmin?: SortOrder
+    hub?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    hasSetHub?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -11139,6 +11235,9 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     creditBalance?: IntWithAggregatesFilter<"User"> | number
     isAdmin?: BoolWithAggregatesFilter<"User"> | boolean
+    hub?: StringNullableWithAggregatesFilter<"User"> | string | null
+    city?: StringNullableWithAggregatesFilter<"User"> | string | null
+    hasSetHub?: BoolWithAggregatesFilter<"User"> | boolean
   }
 
   export type ProjectWhereInput = {
@@ -11335,6 +11434,9 @@ export namespace Prisma {
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
     view3dUnlocked?: BoolFilter<"Design"> | boolean
+    hub?: StringNullableFilter<"Design"> | string | null
+    city?: StringNullableFilter<"Design"> | string | null
+    hasSetHub?: BoolFilter<"Design"> | boolean
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     editHistory?: EditHistoryListRelationFilter
     materialBreakdown?: MaterialBreakdownListRelationFilter
@@ -11349,6 +11451,9 @@ export namespace Prisma {
     isConfirmed?: SortOrder
     createdAt?: SortOrder
     view3dUnlocked?: SortOrder
+    hub?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    hasSetHub?: SortOrder
     project?: ProjectOrderByWithRelationInput
     editHistory?: EditHistoryOrderByRelationAggregateInput
     materialBreakdown?: MaterialBreakdownOrderByRelationAggregateInput
@@ -11366,6 +11471,9 @@ export namespace Prisma {
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
     view3dUnlocked?: BoolFilter<"Design"> | boolean
+    hub?: StringNullableFilter<"Design"> | string | null
+    city?: StringNullableFilter<"Design"> | string | null
+    hasSetHub?: BoolFilter<"Design"> | boolean
     project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
     editHistory?: EditHistoryListRelationFilter
     materialBreakdown?: MaterialBreakdownListRelationFilter
@@ -11380,6 +11488,9 @@ export namespace Prisma {
     isConfirmed?: SortOrder
     createdAt?: SortOrder
     view3dUnlocked?: SortOrder
+    hub?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    hasSetHub?: SortOrder
     _count?: DesignCountOrderByAggregateInput
     _max?: DesignMaxOrderByAggregateInput
     _min?: DesignMinOrderByAggregateInput
@@ -11397,6 +11508,9 @@ export namespace Prisma {
     isConfirmed?: BoolWithAggregatesFilter<"Design"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Design"> | Date | string
     view3dUnlocked?: BoolWithAggregatesFilter<"Design"> | boolean
+    hub?: StringNullableWithAggregatesFilter<"Design"> | string | null
+    city?: StringNullableWithAggregatesFilter<"Design"> | string | null
+    hasSetHub?: BoolWithAggregatesFilter<"Design"> | boolean
   }
 
   export type EditHistoryWhereInput = {
@@ -11672,6 +11786,9 @@ export namespace Prisma {
     createdAt?: Date | string
     creditBalance?: number
     isAdmin?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     projects?: ProjectCreateNestedManyWithoutOwnerInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
   }
@@ -11685,6 +11802,9 @@ export namespace Prisma {
     createdAt?: Date | string
     creditBalance?: number
     isAdmin?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
   }
@@ -11698,6 +11818,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: IntFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     projects?: ProjectUpdateManyWithoutOwnerNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
   }
@@ -11711,6 +11834,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: IntFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -11724,6 +11850,9 @@ export namespace Prisma {
     createdAt?: Date | string
     creditBalance?: number
     isAdmin?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
   }
 
   export type UserUpdateManyMutationInput = {
@@ -11735,6 +11864,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: IntFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -11746,6 +11878,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: IntFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type ProjectCreateInput = {
@@ -11966,6 +12101,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     project: ProjectCreateNestedOneWithoutDesignsInput
     editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
     materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
@@ -11980,6 +12118,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
     materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
@@ -11992,6 +12133,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
     editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
     materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
@@ -12006,6 +12150,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
     materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
   }
@@ -12019,6 +12166,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
   }
 
   export type DesignUpdateManyMutationInput = {
@@ -12029,6 +12179,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type DesignUncheckedUpdateManyInput = {
@@ -12040,6 +12193,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type EditHistoryCreateInput = {
@@ -12409,6 +12565,9 @@ export namespace Prisma {
     createdAt?: SortOrder
     creditBalance?: SortOrder
     isAdmin?: SortOrder
+    hub?: SortOrder
+    city?: SortOrder
+    hasSetHub?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -12424,6 +12583,9 @@ export namespace Prisma {
     createdAt?: SortOrder
     creditBalance?: SortOrder
     isAdmin?: SortOrder
+    hub?: SortOrder
+    city?: SortOrder
+    hasSetHub?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -12435,6 +12597,9 @@ export namespace Prisma {
     createdAt?: SortOrder
     creditBalance?: SortOrder
     isAdmin?: SortOrder
+    hub?: SortOrder
+    city?: SortOrder
+    hasSetHub?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
@@ -12749,6 +12914,9 @@ export namespace Prisma {
     isConfirmed?: SortOrder
     createdAt?: SortOrder
     view3dUnlocked?: SortOrder
+    hub?: SortOrder
+    city?: SortOrder
+    hasSetHub?: SortOrder
   }
 
   export type DesignMaxOrderByAggregateInput = {
@@ -12759,6 +12927,9 @@ export namespace Prisma {
     isConfirmed?: SortOrder
     createdAt?: SortOrder
     view3dUnlocked?: SortOrder
+    hub?: SortOrder
+    city?: SortOrder
+    hasSetHub?: SortOrder
   }
 
   export type DesignMinOrderByAggregateInput = {
@@ -12769,6 +12940,9 @@ export namespace Prisma {
     isConfirmed?: SortOrder
     createdAt?: SortOrder
     view3dUnlocked?: SortOrder
+    hub?: SortOrder
+    city?: SortOrder
+    hasSetHub?: SortOrder
   }
   export type JsonWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -13720,6 +13894,9 @@ export namespace Prisma {
     createdAt?: Date | string
     creditBalance?: number
     isAdmin?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
   }
 
@@ -13732,6 +13909,9 @@ export namespace Prisma {
     createdAt?: Date | string
     creditBalance?: number
     isAdmin?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -13748,6 +13928,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
     materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
   }
@@ -13760,6 +13943,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
     materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
@@ -13830,6 +14016,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: IntFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
   }
 
@@ -13842,6 +14031,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: IntFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -13873,6 +14065,9 @@ export namespace Prisma {
     isConfirmed?: BoolFilter<"Design"> | boolean
     createdAt?: DateTimeFilter<"Design"> | Date | string
     view3dUnlocked?: BoolFilter<"Design"> | boolean
+    hub?: StringNullableFilter<"Design"> | string | null
+    city?: StringNullableFilter<"Design"> | string | null
+    hasSetHub?: BoolFilter<"Design"> | boolean
   }
 
   export type CostEstimateUpsertWithWhereUniqueWithoutProjectInput = {
@@ -14102,6 +14297,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     project: ProjectCreateNestedOneWithoutDesignsInput
     materialBreakdown?: MaterialBreakdownCreateNestedManyWithoutDesignInput
   }
@@ -14115,6 +14313,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     materialBreakdown?: MaterialBreakdownUncheckedCreateNestedManyWithoutDesignInput
   }
 
@@ -14142,6 +14343,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
     materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
   }
@@ -14155,6 +14359,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
   }
 
@@ -14166,6 +14373,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     project: ProjectCreateNestedOneWithoutDesignsInput
     editHistory?: EditHistoryCreateNestedManyWithoutDesignInput
   }
@@ -14179,6 +14389,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     editHistory?: EditHistoryUncheckedCreateNestedManyWithoutDesignInput
   }
 
@@ -14206,6 +14419,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     project?: ProjectUpdateOneRequiredWithoutDesignsNestedInput
     editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
   }
@@ -14219,6 +14435,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
   }
 
@@ -14315,6 +14534,9 @@ export namespace Prisma {
     createdAt?: Date | string
     creditBalance?: number
     isAdmin?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     projects?: ProjectCreateNestedManyWithoutOwnerInput
   }
 
@@ -14327,6 +14549,9 @@ export namespace Prisma {
     createdAt?: Date | string
     creditBalance?: number
     isAdmin?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
     projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
   }
 
@@ -14355,6 +14580,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: IntFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     projects?: ProjectUpdateManyWithoutOwnerNestedInput
   }
 
@@ -14367,6 +14595,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     creditBalance?: IntFieldUpdateOperationsInput | number
     isAdmin?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   }
 
@@ -14478,6 +14709,9 @@ export namespace Prisma {
     isConfirmed?: boolean
     createdAt?: Date | string
     view3dUnlocked?: boolean
+    hub?: string | null
+    city?: string | null
+    hasSetHub?: boolean
   }
 
   export type CostEstimateCreateManyProjectInput = {
@@ -14501,6 +14735,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     editHistory?: EditHistoryUpdateManyWithoutDesignNestedInput
     materialBreakdown?: MaterialBreakdownUpdateManyWithoutDesignNestedInput
   }
@@ -14513,6 +14750,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
     editHistory?: EditHistoryUncheckedUpdateManyWithoutDesignNestedInput
     materialBreakdown?: MaterialBreakdownUncheckedUpdateManyWithoutDesignNestedInput
   }
@@ -14525,6 +14765,9 @@ export namespace Prisma {
     isConfirmed?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     view3dUnlocked?: BoolFieldUpdateOperationsInput | boolean
+    hub?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    hasSetHub?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type CostEstimateUpdateWithoutProjectInput = {

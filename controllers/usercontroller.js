@@ -1,4 +1,5 @@
 const prisma = require('../prisma/client');
+const { HUBS } = require('../config/hubs');
 
 const getMyProfile = async (req, res) => {
     try {
@@ -62,4 +63,30 @@ const getMyCredits = async (req, res) => {
   }
 };
 
-module.exports = { getMyProfile,updateMyProfile, getMyCredits };
+const setHub = async (req, res) => {
+  try {
+    const { hub, city } = req.body;
+
+    if (!hub || !HUBS.includes(hub)) {
+      return res.status(400).json({ message: 'hub is required and must be one of the allowed values' });
+    }
+
+    if (city !== undefined && city !== null && typeof city !== 'string') {
+      return res.status(400).json({ message: 'city must be text' });
+    }
+    const cleanCity = typeof city === 'string' && city.trim() ? city.trim().slice(0, 100) : null;
+
+    const user = await prisma.user.update({
+      where: { id: req.userId },
+      data: { hub, city: cleanCity, hasSetHub: true },
+      select: { hub: true, city: true, hasSetHub: true },
+    });
+
+    return res.status(200).json(user);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Failed to save hub' });
+  }
+};
+
+module.exports = { getMyProfile,updateMyProfile, getMyCredits, setHub  };

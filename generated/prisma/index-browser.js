@@ -128,7 +128,10 @@ exports.Prisma.UserScalarFieldEnum = {
   businessName: 'businessName',
   createdAt: 'createdAt',
   creditBalance: 'creditBalance',
-  isAdmin: 'isAdmin'
+  isAdmin: 'isAdmin',
+  hub: 'hub',
+  city: 'city',
+  hasSetHub: 'hasSetHub'
 };
 
 exports.Prisma.ProjectScalarFieldEnum = {
@@ -168,7 +171,10 @@ exports.Prisma.DesignScalarFieldEnum = {
   furnitureType: 'furnitureType',
   isConfirmed: 'isConfirmed',
   createdAt: 'createdAt',
-  view3dUnlocked: 'view3dUnlocked'
+  view3dUnlocked: 'view3dUnlocked',
+  hub: 'hub',
+  city: 'city',
+  hasSetHub: 'hasSetHub'
 };
 
 exports.Prisma.EditHistoryScalarFieldEnum = {
