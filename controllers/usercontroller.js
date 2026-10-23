@@ -1,5 +1,12 @@
 const prisma = require('../prisma/client');
 const { HUBS } = require('../config/hubs');
+const DEFAULT_FIELDS = {
+  labourRate: 1_000_000_000,
+  deliveryWithinPrice: 1_000_000_000,
+  deliveryOutsidePrice: 1_000_000_000,
+  overheadPercent: 100,
+  profitMarginPercent: 100,
+};
 
 const getMyProfile = async (req, res) => {
     try {
@@ -89,4 +96,49 @@ const setHub = async (req, res) => {
   }
 };
 
-module.exports = { getMyProfile,updateMyProfile, getMyCredits, setHub  };
+const defaultsSelect = Object.fromEntries(Object.keys(DEFAULT_FIELDS).map((f) => [f, true]));
+
+const getDefaults = async (req, res) => {
+  try {
+    const defaults = await prisma.user.findUnique({
+      where: { id: req.userId },
+      select: defaultsSelect,
+    });
+    if (!defaults) return res.status(404).json({ message: 'User not found' });
+    return res.status(200).json(defaults);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Failed to load defaults' });
+  }
+};
+
+const updateDefaults = async (req, res) => {
+  try {
+    const data = {};
+    for (const [field, max] of Object.entries(DEFAULT_FIELDS)) {
+      const value = req.body[field];
+      if (value === undefined) continue;
+      if (value === null) { data[field] = null; continue; }
+      if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > max) {
+        return res.status(400).json({ message: `${field} must be a number between 0 and ${max}` });
+      }
+      data[field] = value;
+    }
+
+    if (Object.keys(data).length === 0) {
+      return res.status(400).json({ message: 'No valid fields to update' });
+    }
+
+    const defaults = await prisma.user.update({
+      where: { id: req.userId },
+      data,
+      select: defaultsSelect,
+    });
+    return res.status(200).json(defaults);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Failed to save defaults' });
+  }
+};
+
+module.exports = { getMyProfile,updateMyProfile, getMyCredits, setHub, defaultsSelect, updateDefaults };

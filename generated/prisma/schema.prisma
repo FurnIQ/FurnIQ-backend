@@ -13,19 +13,24 @@ datasource db {
 }
 
 model User {
-  id                 String              @id @default(uuid())
-  email              String              @unique
-  password           String
-  fullName           String?
-  businessName       String?
-  createdAt          DateTime            @default(now())
-  projects           Project[]
-  creditBalance      Int                 @default(30)
-  isAdmin            Boolean             @default(false)
-  creditTransactions CreditTransaction[]
-  hub                String?
-  city               String?
-  hasSetHub          Boolean             @default(false)
+  id                   String              @id @default(uuid())
+  email                String              @unique
+  password             String
+  fullName             String?
+  businessName         String?
+  createdAt            DateTime            @default(now())
+  projects             Project[]
+  creditBalance        Int                 @default(30)
+  isAdmin              Boolean             @default(false)
+  creditTransactions   CreditTransaction[]
+  hub                  String?
+  city                 String?
+  hasSetHub            Boolean             @default(false)
+  labourRate           Float?
+  deliveryWithinPrice  Float?
+  deliveryOutsidePrice Float?
+  overheadPercent      Float?
+  profitMarginPercent  Float?
 }
 
 model Project {

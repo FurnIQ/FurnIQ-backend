@@ -1664,10 +1664,20 @@ export namespace Prisma {
 
   export type UserAvgAggregateOutputType = {
     creditBalance: number | null
+    labourRate: number | null
+    deliveryWithinPrice: number | null
+    deliveryOutsidePrice: number | null
+    overheadPercent: number | null
+    profitMarginPercent: number | null
   }
 
   export type UserSumAggregateOutputType = {
     creditBalance: number | null
+    labourRate: number | null
+    deliveryWithinPrice: number | null
+    deliveryOutsidePrice: number | null
+    overheadPercent: number | null
+    profitMarginPercent: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -1682,6 +1692,11 @@ export namespace Prisma {
     hub: string | null
     city: string | null
     hasSetHub: boolean | null
+    labourRate: number | null
+    deliveryWithinPrice: number | null
+    deliveryOutsidePrice: number | null
+    overheadPercent: number | null
+    profitMarginPercent: number | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1696,6 +1711,11 @@ export namespace Prisma {
     hub: string | null
     city: string | null
     hasSetHub: boolean | null
+    labourRate: number | null
+    deliveryWithinPrice: number | null
+    deliveryOutsidePrice: number | null
+    overheadPercent: number | null
+    profitMarginPercent: number | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1710,16 +1730,31 @@ export namespace Prisma {
     hub: number
     city: number
     hasSetHub: number
+    labourRate: number
+    deliveryWithinPrice: number
+    deliveryOutsidePrice: number
+    overheadPercent: number
+    profitMarginPercent: number
     _all: number
   }
 
 
   export type UserAvgAggregateInputType = {
     creditBalance?: true
+    labourRate?: true
+    deliveryWithinPrice?: true
+    deliveryOutsidePrice?: true
+    overheadPercent?: true
+    profitMarginPercent?: true
   }
 
   export type UserSumAggregateInputType = {
     creditBalance?: true
+    labourRate?: true
+    deliveryWithinPrice?: true
+    deliveryOutsidePrice?: true
+    overheadPercent?: true
+    profitMarginPercent?: true
   }
 
   export type UserMinAggregateInputType = {
@@ -1734,6 +1769,11 @@ export namespace Prisma {
     hub?: true
     city?: true
     hasSetHub?: true
+    labourRate?: true
+    deliveryWithinPrice?: true
+    deliveryOutsidePrice?: true
+    overheadPercent?: true
+    profitMarginPercent?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1748,6 +1788,11 @@ export namespace Prisma {
     hub?: true
     city?: true
     hasSetHub?: true
+    labourRate?: true
+    deliveryWithinPrice?: true
+    deliveryOutsidePrice?: true
+    overheadPercent?: true
+    profitMarginPercent?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1762,6 +1807,11 @@ export namespace Prisma {
     hub?: true
     city?: true
     hasSetHub?: true
+    labourRate?: true
+    deliveryWithinPrice?: true
+    deliveryOutsidePrice?: true
+    overheadPercent?: true
+    profitMarginPercent?: true
     _all?: true
   }
 
@@ -1863,6 +1913,11 @@ export namespace Prisma {
     hub: string | null
     city: string | null
     hasSetHub: boolean
+    labourRate: number | null
+    deliveryWithinPrice: number | null
+    deliveryOutsidePrice: number | null
+    overheadPercent: number | null
+    profitMarginPercent: number | null
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -1896,6 +1951,11 @@ export namespace Prisma {
     hub?: boolean
     city?: boolean
     hasSetHub?: boolean
+    labourRate?: boolean
+    deliveryWithinPrice?: boolean
+    deliveryOutsidePrice?: boolean
+    overheadPercent?: boolean
+    profitMarginPercent?: boolean
     projects?: boolean | User$projectsArgs<ExtArgs>
     creditTransactions?: boolean | User$creditTransactionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1913,6 +1973,11 @@ export namespace Prisma {
     hub?: boolean
     city?: boolean
     hasSetHub?: boolean
+    labourRate?: boolean
+    deliveryWithinPrice?: boolean
+    deliveryOutsidePrice?: boolean
+    overheadPercent?: boolean
+    profitMarginPercent?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1927,6 +1992,11 @@ export namespace Prisma {
     hub?: boolean
     city?: boolean
     hasSetHub?: boolean
+    labourRate?: boolean
+    deliveryWithinPrice?: boolean
+    deliveryOutsidePrice?: boolean
+    overheadPercent?: boolean
+    profitMarginPercent?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1941,9 +2011,14 @@ export namespace Prisma {
     hub?: boolean
     city?: boolean
     hasSetHub?: boolean
+    labourRate?: boolean
+    deliveryWithinPrice?: boolean
+    deliveryOutsidePrice?: boolean
+    overheadPercent?: boolean
+    profitMarginPercent?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "fullName" | "businessName" | "createdAt" | "creditBalance" | "isAdmin" | "hub" | "city" | "hasSetHub", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "password" | "fullName" | "businessName" | "createdAt" | "creditBalance" | "isAdmin" | "hub" | "city" | "hasSetHub" | "labourRate" | "deliveryWithinPrice" | "deliveryOutsidePrice" | "overheadPercent" | "profitMarginPercent", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     projects?: boolean | User$projectsArgs<ExtArgs>
     creditTransactions?: boolean | User$creditTransactionsArgs<ExtArgs>
@@ -1970,6 +2045,11 @@ export namespace Prisma {
       hub: string | null
       city: string | null
       hasSetHub: boolean
+      labourRate: number | null
+      deliveryWithinPrice: number | null
+      deliveryOutsidePrice: number | null
+      overheadPercent: number | null
+      profitMarginPercent: number | null
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -2406,6 +2486,11 @@ export namespace Prisma {
     readonly hub: FieldRef<"User", 'String'>
     readonly city: FieldRef<"User", 'String'>
     readonly hasSetHub: FieldRef<"User", 'Boolean'>
+    readonly labourRate: FieldRef<"User", 'Float'>
+    readonly deliveryWithinPrice: FieldRef<"User", 'Float'>
+    readonly deliveryOutsidePrice: FieldRef<"User", 'Float'>
+    readonly overheadPercent: FieldRef<"User", 'Float'>
+    readonly profitMarginPercent: FieldRef<"User", 'Float'>
   }
     
 
@@ -10915,7 +11000,12 @@ export namespace Prisma {
     isAdmin: 'isAdmin',
     hub: 'hub',
     city: 'city',
-    hasSetHub: 'hasSetHub'
+    hasSetHub: 'hasSetHub',
+    labourRate: 'labourRate',
+    deliveryWithinPrice: 'deliveryWithinPrice',
+    deliveryOutsidePrice: 'deliveryOutsidePrice',
+    overheadPercent: 'overheadPercent',
+    profitMarginPercent: 'profitMarginPercent'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -11165,6 +11255,11 @@ export namespace Prisma {
     hub?: StringNullableFilter<"User"> | string | null
     city?: StringNullableFilter<"User"> | string | null
     hasSetHub?: BoolFilter<"User"> | boolean
+    labourRate?: FloatNullableFilter<"User"> | number | null
+    deliveryWithinPrice?: FloatNullableFilter<"User"> | number | null
+    deliveryOutsidePrice?: FloatNullableFilter<"User"> | number | null
+    overheadPercent?: FloatNullableFilter<"User"> | number | null
+    profitMarginPercent?: FloatNullableFilter<"User"> | number | null
     projects?: ProjectListRelationFilter
     creditTransactions?: CreditTransactionListRelationFilter
   }
@@ -11181,6 +11276,11 @@ export namespace Prisma {
     hub?: SortOrderInput | SortOrder
     city?: SortOrderInput | SortOrder
     hasSetHub?: SortOrder
+    labourRate?: SortOrderInput | SortOrder
+    deliveryWithinPrice?: SortOrderInput | SortOrder
+    deliveryOutsidePrice?: SortOrderInput | SortOrder
+    overheadPercent?: SortOrderInput | SortOrder
+    profitMarginPercent?: SortOrderInput | SortOrder
     projects?: ProjectOrderByRelationAggregateInput
     creditTransactions?: CreditTransactionOrderByRelationAggregateInput
   }
@@ -11200,6 +11300,11 @@ export namespace Prisma {
     hub?: StringNullableFilter<"User"> | string | null
     city?: StringNullableFilter<"User"> | string | null
     hasSetHub?: BoolFilter<"User"> | boolean
+    labourRate?: FloatNullableFilter<"User"> | number | null
+    deliveryWithinPrice?: FloatNullableFilter<"User"> | number | null
+    deliveryOutsidePrice?: FloatNullableFilter<"User"> | number | null
+    overheadPercent?: FloatNullableFilter<"User"> | number | null
+    profitMarginPercent?: FloatNullableFilter<"User"> | number | null
     projects?: ProjectListRelationFilter
     creditTransactions?: CreditTransactionListRelationFilter
   }, "id" | "email">
@@ -11216,6 +11321,11 @@ export namespace Prisma {
     hub?: SortOrderInput | SortOrder
     city?: SortOrderInput | SortOrder
     hasSetHub?: SortOrder
+    labourRate?: SortOrderInput | SortOrder
+    deliveryWithinPrice?: SortOrderInput | SortOrder
+    deliveryOutsidePrice?: SortOrderInput | SortOrder
+    overheadPercent?: SortOrderInput | SortOrder
+    profitMarginPercent?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -11238,6 +11348,11 @@ export namespace Prisma {
     hub?: StringNullableWithAggregatesFilter<"User"> | string | null
     city?: StringNullableWithAggregatesFilter<"User"> | string | null
     hasSetHub?: BoolWithAggregatesFilter<"User"> | boolean
+    labourRate?: FloatNullableWithAggregatesFilter<"User"> | number | null
+    deliveryWithinPrice?: FloatNullableWithAggregatesFilter<"User"> | number | null
+    deliveryOutsidePrice?: FloatNullableWithAggregatesFilter<"User"> | number | null
+    overheadPercent?: FloatNullableWithAggregatesFilter<"User"> | number | null
+    profitMarginPercent?: FloatNullableWithAggregatesFilter<"User"> | number | null
   }
 
   export type ProjectWhereInput = {
@@ -11789,6 +11904,11 @@ export namespace Prisma {
     hub?: string | null
     city?: string | null
     hasSetHub?: boolean
+    labourRate?: number | null
+    deliveryWithinPrice?: number | null
+    deliveryOutsidePrice?: number | null
+    overheadPercent?: number | null
+    profitMarginPercent?: number | null
     projects?: ProjectCreateNestedManyWithoutOwnerInput
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
   }
@@ -11805,6 +11925,11 @@ export namespace Prisma {
     hub?: string | null
     city?: string | null
     hasSetHub?: boolean
+    labourRate?: number | null
+    deliveryWithinPrice?: number | null
+    deliveryOutsidePrice?: number | null
+    overheadPercent?: number | null
+    profitMarginPercent?: number | null
     projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
   }
@@ -11821,6 +11946,11 @@ export namespace Prisma {
     hub?: NullableStringFieldUpdateOperationsInput | string | null
     city?: NullableStringFieldUpdateOperationsInput | string | null
     hasSetHub?: BoolFieldUpdateOperationsInput | boolean
+    labourRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryWithinPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryOutsidePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    overheadPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    profitMarginPercent?: NullableFloatFieldUpdateOperationsInput | number | null
     projects?: ProjectUpdateManyWithoutOwnerNestedInput
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
   }
@@ -11837,6 +11967,11 @@ export namespace Prisma {
     hub?: NullableStringFieldUpdateOperationsInput | string | null
     city?: NullableStringFieldUpdateOperationsInput | string | null
     hasSetHub?: BoolFieldUpdateOperationsInput | boolean
+    labourRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryWithinPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryOutsidePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    overheadPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    profitMarginPercent?: NullableFloatFieldUpdateOperationsInput | number | null
     projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -11853,6 +11988,11 @@ export namespace Prisma {
     hub?: string | null
     city?: string | null
     hasSetHub?: boolean
+    labourRate?: number | null
+    deliveryWithinPrice?: number | null
+    deliveryOutsidePrice?: number | null
+    overheadPercent?: number | null
+    profitMarginPercent?: number | null
   }
 
   export type UserUpdateManyMutationInput = {
@@ -11867,6 +12007,11 @@ export namespace Prisma {
     hub?: NullableStringFieldUpdateOperationsInput | string | null
     city?: NullableStringFieldUpdateOperationsInput | string | null
     hasSetHub?: BoolFieldUpdateOperationsInput | boolean
+    labourRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryWithinPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryOutsidePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    overheadPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    profitMarginPercent?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -11881,6 +12026,11 @@ export namespace Prisma {
     hub?: NullableStringFieldUpdateOperationsInput | string | null
     city?: NullableStringFieldUpdateOperationsInput | string | null
     hasSetHub?: BoolFieldUpdateOperationsInput | boolean
+    labourRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryWithinPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryOutsidePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    overheadPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    profitMarginPercent?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type ProjectCreateInput = {
@@ -12531,6 +12681,17 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
   export type ProjectListRelationFilter = {
     every?: ProjectWhereInput
     some?: ProjectWhereInput
@@ -12568,10 +12729,20 @@ export namespace Prisma {
     hub?: SortOrder
     city?: SortOrder
     hasSetHub?: SortOrder
+    labourRate?: SortOrder
+    deliveryWithinPrice?: SortOrder
+    deliveryOutsidePrice?: SortOrder
+    overheadPercent?: SortOrder
+    profitMarginPercent?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
     creditBalance?: SortOrder
+    labourRate?: SortOrder
+    deliveryWithinPrice?: SortOrder
+    deliveryOutsidePrice?: SortOrder
+    overheadPercent?: SortOrder
+    profitMarginPercent?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -12586,6 +12757,11 @@ export namespace Prisma {
     hub?: SortOrder
     city?: SortOrder
     hasSetHub?: SortOrder
+    labourRate?: SortOrder
+    deliveryWithinPrice?: SortOrder
+    deliveryOutsidePrice?: SortOrder
+    overheadPercent?: SortOrder
+    profitMarginPercent?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -12600,10 +12776,20 @@ export namespace Prisma {
     hub?: SortOrder
     city?: SortOrder
     hasSetHub?: SortOrder
+    labourRate?: SortOrder
+    deliveryWithinPrice?: SortOrder
+    deliveryOutsidePrice?: SortOrder
+    overheadPercent?: SortOrder
+    profitMarginPercent?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
     creditBalance?: SortOrder
+    labourRate?: SortOrder
+    deliveryWithinPrice?: SortOrder
+    deliveryOutsidePrice?: SortOrder
+    overheadPercent?: SortOrder
+    profitMarginPercent?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -12680,7 +12866,7 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type FloatNullableFilter<$PrismaModel = never> = {
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
     in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
@@ -12688,7 +12874,12 @@ export namespace Prisma {
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type UserScalarRelationFilter = {
@@ -12776,22 +12967,6 @@ export namespace Prisma {
     roomWidth?: SortOrder
     roomHeight?: SortOrder
     roomDepth?: SortOrder
-  }
-
-  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type StringNullableListFilter<$PrismaModel = never> = {
@@ -13201,6 +13376,14 @@ export namespace Prisma {
     set?: boolean
   }
 
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type ProjectUpdateManyWithoutOwnerNestedInput = {
     create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
     connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
@@ -13289,14 +13472,6 @@ export namespace Prisma {
     connectOrCreate?: CostEstimateCreateOrConnectWithoutProjectInput | CostEstimateCreateOrConnectWithoutProjectInput[]
     createMany?: CostEstimateCreateManyProjectInputEnvelope
     connect?: CostEstimateWhereUniqueInput | CostEstimateWhereUniqueInput[]
-  }
-
-  export type NullableFloatFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type UserUpdateOneRequiredWithoutProjectsNestedInput = {
@@ -13589,6 +13764,17 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -13681,17 +13867,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -13897,6 +14072,11 @@ export namespace Prisma {
     hub?: string | null
     city?: string | null
     hasSetHub?: boolean
+    labourRate?: number | null
+    deliveryWithinPrice?: number | null
+    deliveryOutsidePrice?: number | null
+    overheadPercent?: number | null
+    profitMarginPercent?: number | null
     creditTransactions?: CreditTransactionCreateNestedManyWithoutUserInput
   }
 
@@ -13912,6 +14092,11 @@ export namespace Prisma {
     hub?: string | null
     city?: string | null
     hasSetHub?: boolean
+    labourRate?: number | null
+    deliveryWithinPrice?: number | null
+    deliveryOutsidePrice?: number | null
+    overheadPercent?: number | null
+    profitMarginPercent?: number | null
     creditTransactions?: CreditTransactionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -14019,6 +14204,11 @@ export namespace Prisma {
     hub?: NullableStringFieldUpdateOperationsInput | string | null
     city?: NullableStringFieldUpdateOperationsInput | string | null
     hasSetHub?: BoolFieldUpdateOperationsInput | boolean
+    labourRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryWithinPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryOutsidePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    overheadPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    profitMarginPercent?: NullableFloatFieldUpdateOperationsInput | number | null
     creditTransactions?: CreditTransactionUpdateManyWithoutUserNestedInput
   }
 
@@ -14034,6 +14224,11 @@ export namespace Prisma {
     hub?: NullableStringFieldUpdateOperationsInput | string | null
     city?: NullableStringFieldUpdateOperationsInput | string | null
     hasSetHub?: BoolFieldUpdateOperationsInput | boolean
+    labourRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryWithinPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryOutsidePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    overheadPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    profitMarginPercent?: NullableFloatFieldUpdateOperationsInput | number | null
     creditTransactions?: CreditTransactionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -14537,6 +14732,11 @@ export namespace Prisma {
     hub?: string | null
     city?: string | null
     hasSetHub?: boolean
+    labourRate?: number | null
+    deliveryWithinPrice?: number | null
+    deliveryOutsidePrice?: number | null
+    overheadPercent?: number | null
+    profitMarginPercent?: number | null
     projects?: ProjectCreateNestedManyWithoutOwnerInput
   }
 
@@ -14552,6 +14752,11 @@ export namespace Prisma {
     hub?: string | null
     city?: string | null
     hasSetHub?: boolean
+    labourRate?: number | null
+    deliveryWithinPrice?: number | null
+    deliveryOutsidePrice?: number | null
+    overheadPercent?: number | null
+    profitMarginPercent?: number | null
     projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
   }
 
@@ -14583,6 +14788,11 @@ export namespace Prisma {
     hub?: NullableStringFieldUpdateOperationsInput | string | null
     city?: NullableStringFieldUpdateOperationsInput | string | null
     hasSetHub?: BoolFieldUpdateOperationsInput | boolean
+    labourRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryWithinPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryOutsidePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    overheadPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    profitMarginPercent?: NullableFloatFieldUpdateOperationsInput | number | null
     projects?: ProjectUpdateManyWithoutOwnerNestedInput
   }
 
@@ -14598,6 +14808,11 @@ export namespace Prisma {
     hub?: NullableStringFieldUpdateOperationsInput | string | null
     city?: NullableStringFieldUpdateOperationsInput | string | null
     hasSetHub?: BoolFieldUpdateOperationsInput | boolean
+    labourRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryWithinPrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    deliveryOutsidePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    overheadPercent?: NullableFloatFieldUpdateOperationsInput | number | null
+    profitMarginPercent?: NullableFloatFieldUpdateOperationsInput | number | null
     projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   }
 

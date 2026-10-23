@@ -131,7 +131,12 @@ exports.Prisma.UserScalarFieldEnum = {
   isAdmin: 'isAdmin',
   hub: 'hub',
   city: 'city',
-  hasSetHub: 'hasSetHub'
+  hasSetHub: 'hasSetHub',
+  labourRate: 'labourRate',
+  deliveryWithinPrice: 'deliveryWithinPrice',
+  deliveryOutsidePrice: 'deliveryOutsidePrice',
+  overheadPercent: 'overheadPercent',
+  profitMarginPercent: 'profitMarginPercent'
 };
 
 exports.Prisma.ProjectScalarFieldEnum = {

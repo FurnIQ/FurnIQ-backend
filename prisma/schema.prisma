@@ -26,6 +26,11 @@ model User {
   hub       String?
 city      String?
 hasSetHub Boolean @default(false)
+labourRate           Float?
+deliveryWithinPrice  Float?
+deliveryOutsidePrice Float?
+overheadPercent      Float?
+profitMarginPercent  Float?
 }
 
 model Project {
